@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-29T18:39:11.972Z",
+  "fetched_at": "2026-11-30T03:17:36.639Z",
   "topics": {
     "overview": [
       {
@@ -351,6 +351,18 @@
     ],
     "public": [
       {
+        "t": "OPINION : In Trump America, everything has a price",
+        "u": "https://www.juneauempire.com/2026/11/29/opinion-in-trumps-america-everything-has-a-price/",
+        "d": "juneauempire.com",
+        "s": "20261130T004500Z"
+      },
+      {
+        "t": "Iran Weighs Force to Break Blockade, Rial Hits Record Low",
+        "u": "https://www.hngn.com/articles/273992/20261129/iran-weighs-force-break-blockade-rial-hits-record-low.htm",
+        "d": "hngn.com",
+        "s": "20261129T211500Z"
+      },
+      {
         "t": "How North Korea built the world best army of hackers",
         "u": "https://kesq.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
         "d": "kesq.com",
@@ -445,18 +457,6 @@
         "u": "https://cointelegraph.com/magazine/binances-65b-freeze-order-hong-kong-suspicious-of-hype-asia-express",
         "d": "cointelegraph.com",
         "s": "20261120T024500Z"
-      },
-      {
-        "t": "Netcoins Appoints Andrew Leigh as Chief Compliance Officer – IT Business Net",
-        "u": "https://itbusinessnet.com/2026/11/netcoins-appoints-andrew-leigh-as-chief-compliance-officer/",
-        "d": "itbusinessnet.com",
-        "s": "20261112T064500Z"
-      },
-      {
-        "t": "Ondo Claims $4B in Tokenized Assets as RWA Market Gains",
-        "u": "https://www.newsbtc.com/news/ondo-claims-4b-in-tokenized-assets-as-rwa-market-gains-institutional-depth/",
-        "d": "newsbtc.com",
-        "s": "20261110T023000Z"
       }
     ]
   }
