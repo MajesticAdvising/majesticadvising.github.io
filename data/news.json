@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-30T03:17:36.639Z",
+  "fetched_at": "2026-11-30T23:15:15.327Z",
   "topics": {
     "overview": [
       {
@@ -107,6 +107,42 @@
     ],
     "banks": [
       {
+        "t": "PYMNTS | USD1 Slide Shows Stablecoins Can Cost Corporate Treasurers",
+        "u": "https://www.pymnts.com/cryptocurrency/2026/usd1s-slide-to-94-cents-shows-what-stablecoins-can-cost-corporate-treasurers/",
+        "d": "pymnts.com",
+        "s": "20261130T213000Z"
+      },
+      {
+        "t": "Crypto $2 trillion question : What comes after the hype ? ",
+        "u": "https://www.thenationalnews.com/future/technology/2026/11/30/cryptos-2-trillion-question-what-comes-after-the-hype/",
+        "d": "thenationalnews.com",
+        "s": "20261130T054500Z"
+      },
+      {
+        "t": "Toss Bank, Zodia Markets complete cross - border stablecoin transfer trial",
+        "u": "https://www.koreaherald.com/article/10953776",
+        "d": "koreaherald.com",
+        "s": "20261130T024500Z"
+      },
+      {
+        "t": "Why Alex and Kristen Foxen Arent Bringing Cash to WSOP Paradise",
+        "u": "https://www.pokernews.com/news/2026/11/alex-and-kristen-foxen-cashless-at-wsop-paradise-52916.htm",
+        "d": "pokernews.com",
+        "s": "20261130T014500Z"
+      },
+      {
+        "t": "OPINION : In Trump America, everything has a price",
+        "u": "https://www.juneauempire.com/2026/11/29/opinion-in-trumps-america-everything-has-a-price/",
+        "d": "juneauempire.com",
+        "s": "20261130T004500Z"
+      },
+      {
+        "t": "Iran Weighs Force to Break Blockade, Rial Hits Record Low",
+        "u": "https://www.hngn.com/articles/273992/20261129/iran-weighs-force-break-blockade-rial-hits-record-low.htm",
+        "d": "hngn.com",
+        "s": "20261129T211500Z"
+      },
+      {
         "t": "How North Korea built the world best army of hackers",
         "u": "https://kesq.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
         "d": "kesq.com",
@@ -177,39 +213,81 @@
         "u": "http://www.laosnews.net/news/279470560/binance-pay-dk-bank-and-tether-sign-mou-to-expand-stablecoin-payments-to-merchants-across-bhutan-starting-with-usd",
         "d": "laosnews.net",
         "s": "20261128T103000Z"
-      },
-      {
-        "t": "Bitcoin Rises 1 . 63 % to US$61, 482 as Stocks Rally",
-        "u": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-november-27-2026/",
-        "d": "riotimesonline.com",
-        "s": "20261128T014500Z"
-      },
-      {
-        "t": "Finery Markets & LINK expand stablecoin pricing access",
-        "u": "https://cfotech.news/story/finery-markets-link-expand-stablecoin-pricing-access",
-        "d": "cfotech.news",
-        "s": "20261127T203000Z"
-      },
-      {
-        "t": "ASEAN+3 Establishes Working Group for Digital - Asset and Cross - Border - Payment Talks",
-        "u": "https://econotimes.com/ASEAN-3-Establishes-Working-Group-for-Digital-Asset-and-Cross-Border-Payment-Talks-1781251",
-        "d": "econotimes.com",
-        "s": "20261127T203000Z"
-      },
-      {
-        "t": "Powering Global Automotive Trade : How SAHIYOO Streamlines Cross - Border Payments with PhotonPay – Thailand Business News",
-        "u": "https://www.thailand-business-news.com/pr-news/powering-global-automotive-trade-how-sahiyoo-streamlines-cross-border-payments-with-photonpay",
-        "d": "thailand-business-news.com",
-        "s": "20261127T013000Z"
-      },
-      {
-        "t": "Digital Asset Clearing Center Establishes Digital Asset Distribution Alliance – IT Business Net",
-        "u": "https://itbusinessnet.com/2026/11/digital-asset-clearing-center-establishes-digital-asset-distribution-alliance/",
-        "d": "itbusinessnet.com",
-        "s": "20261126T054500Z"
       }
     ],
     "policy": [
+      {
+        "t": "Donald Trump Crypto Venture Takes Big Hit Days After Investor Dinner",
+        "u": "https://www.aol.com/articles/donald-trump-crypto-venture-takes-200254000.html",
+        "d": "aol.com",
+        "s": "20261130T214500Z"
+      },
+      {
+        "t": "PYMNTS | USD1 Slide Shows Stablecoins Can Cost Corporate Treasurers",
+        "u": "https://www.pymnts.com/cryptocurrency/2026/usd1s-slide-to-94-cents-shows-what-stablecoins-can-cost-corporate-treasurers/",
+        "d": "pymnts.com",
+        "s": "20261130T213000Z"
+      },
+      {
+        "t": "News in brief for November 30 | Hawaii Tribune - Herald",
+        "u": "https://www.hawaiitribune-herald.com/2026/11/30/nation-world-news/news-in-brief-for-november-30/",
+        "d": "hawaiitribune-herald.com",
+        "s": "20261130T113000Z"
+      },
+      {
+        "t": "Crypto $2 trillion question : What comes after the hype ? ",
+        "u": "https://www.thenationalnews.com/future/technology/2026/11/30/cryptos-2-trillion-question-what-comes-after-the-hype/",
+        "d": "thenationalnews.com",
+        "s": "20261130T054500Z"
+      },
+      {
+        "t": "Trump crypto wipeout costs investors billions",
+        "u": "https://www.brisbanetimes.com.au/business/markets/trump-has-made-billions-from-crypto-his-followers-have-just-been-wiped-out-20261130-p61ib9.html",
+        "d": "brisbanetimes.com.au",
+        "s": "20261130T014500Z"
+      },
+      {
+        "t": "OPINION : In Trump America, everything has a price",
+        "u": "https://www.juneauempire.com/2026/11/29/opinion-in-trumps-america-everything-has-a-price/",
+        "d": "juneauempire.com",
+        "s": "20261130T004500Z"
+      },
+      {
+        "t": "Trump Family - Backed Crypto Token Crashes 50 % Overnight After Investors Already Lost 90 % of Its Value",
+        "u": "https://www.aol.com/articles/trumps-family-backed-crypto-token-150906000.html",
+        "d": "aol.com",
+        "s": "20261129T164500Z"
+      },
+      {
+        "t": "Trump Family - Backed WLFI Token Plunges 50 % Overnight After Losing More Than 90 % of Its Peak Value",
+        "u": "https://radaronline.com/p/trumps-family-backed-crypto-crashes-overnight-investors-lost-value/",
+        "d": "radaronline.com",
+        "s": "20261129T163000Z"
+      },
+      {
+        "t": "The Biggest Money In The World Is Quietly Buying The Gold Crash",
+        "u": "http://www.zerohedge.com/markets/biggest-money-world-quietly-buying-gold-crash",
+        "d": "zerohedge.com",
+        "s": "20261129T133000Z"
+      },
+      {
+        "t": "Trump crypto venture faces sell - off and investor revolt",
+        "u": "https://thearabianpost.com/trump-crypto-venture-faces-sell-off-and-investor-revolt/",
+        "d": "thearabianpost.com",
+        "s": "20261129T101500Z"
+      },
+      {
+        "t": "Tether buys $10 million of Bitdeer shares, lifting stake to 17 . 9 % ",
+        "u": "https://www.valuewalk.com/tether-buys-10-million-bitdeer-shares-stake-17-9/",
+        "d": "valuewalk.com",
+        "s": "20261129T091500Z"
+      },
+      {
+        "t": "KuCoin delists Monero : XMR liquidity drain reaches top venue",
+        "u": "https://www.forexcrunch.com/blog/2026/11/29/kucoin-delists-monero-xmr-liquidity-drain-nov-2026/",
+        "d": "forexcrunch.com",
+        "s": "20261129T041500Z"
+      },
       {
         "t": "  Mass - deleting  evidence ? Trump crypto dream turns nightmare as ex - backer cries  fraud  ",
         "u": "https://www.rawstory.com/trump-crypto-2678557319/",
@@ -281,72 +359,6 @@
         "u": "https://www.latintimes.com/final-missing-pieces-americas-stablecoin-rulebook-have-arrived-white-house-601624",
         "d": "latintimes.com",
         "s": "20261120T214500Z"
-      },
-      {
-        "t": "PYMNTS | MoonPay Joins Wave of Crypto Firms Seeking Banking Licenses",
-        "u": "https://www.pymnts.com/cryptocurrency/2026/moonpay-joins-wave-of-crypto-firms-seeking-banking-licenses/",
-        "d": "pymnts.com",
-        "s": "20261120T001500Z"
-      },
-      {
-        "t": "Netcoins Appoints Andrew Leigh as Chief Compliance Officer – IT Business Net",
-        "u": "https://itbusinessnet.com/2026/11/netcoins-appoints-andrew-leigh-as-chief-compliance-officer/",
-        "d": "itbusinessnet.com",
-        "s": "20261112T064500Z"
-      },
-      {
-        "t": "Financial Analysis : Nuveen Churchill Direct Lending ( NYSE : NCDL ) versus Gemini Space Station ( NASDAQ : GEMI ) ",
-        "u": "https://www.themarketsdaily.com/2026/11/10/financial-analysis-nuveen-churchill-direct-lending-nysencdl-versus-gemini-space-station-nasdaqgemi.html",
-        "d": "themarketsdaily.com",
-        "s": "20261110T033000Z"
-      },
-      {
-        "t": "Ondo Claims $4B in Tokenized Assets as RWA Market Gains",
-        "u": "https://www.newsbtc.com/news/ondo-claims-4b-in-tokenized-assets-as-rwa-market-gains-institutional-depth/",
-        "d": "newsbtc.com",
-        "s": "20261110T023000Z"
-      },
-      {
-        "t": " [ WDAF 2026 ] Institutions turn to tokenization as buyers, issuers : Ondo Finance",
-        "u": "https://www.koreaherald.com/article/10931814",
-        "d": "koreaherald.com",
-        "s": "20261110T023000Z"
-      },
-      {
-        "t": "Sharplink ( SBET ) Q3 2026 Earnings Call Transcript",
-        "u": "https://www.aol.com/articles/sharplink-sbet-q3-2026-earnings-001351000.html",
-        "d": "aol.com",
-        "s": "20261110T010000Z"
-      },
-      {
-        "t": "FMA Consults On Clearer Regulatory Pathway For NZD Referenced And Backed Payment Stablecoins",
-        "u": "https://www.scoop.co.nz/stories/BU2611/S00081/fma-consults-on-clearer-regulatory-pathway-for-nzd-referenced-and-backed-payment-stablecoins.htm",
-        "d": "scoop.co.nz",
-        "s": "20261109T053000Z"
-      },
-      {
-        "t": "PYMNTS | Samsung Bet Shows Stablecoin Wars Moving Beyond Crypto",
-        "u": "https://www.pymnts.com/blockchain/2026/samsungs-82-million-device-bet-shows-stablecoin-wars-moving-beyond-crypto/",
-        "d": "pymnts.com",
-        "s": "20261109T050000Z"
-      },
-      {
-        "t": "PYMNTS | Study Finds Most Stablecoins Fail GENIUS Act Requirements",
-        "u": "https://www.pymnts.com/news/2026/study-finds-most-stablecoins-fail-genius-act-requirements/",
-        "d": "pymnts.com",
-        "s": "20261107T000000Z"
-      },
-      {
-        "t": "PYMNTS | Nubank, Mercado Pago Pause Crypto Ops After Provider Issues",
-        "u": "https://www.pymnts.com/cryptocurrency/2026/nubank-mercado-pago-pause-crypto-operations-following-provider-issues/",
-        "d": "pymnts.com",
-        "s": "20261107T000000Z"
-      },
-      {
-        "t": "Trump Crypto Vehicle World Liberty Financial to Buy Back Tokens After Post - Election Nose Dive",
-        "u": "https://gizmodo.com/trumps-crypto-vehicle-world-liberty-financial-to-buy-back-tokens-after-post-election-nose-dive-2000836068",
-        "d": "gizmodo.com",
-        "s": "20261106T053000Z"
       }
     ],
     "public": [
