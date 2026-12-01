@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Majestic Advising</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Majestic Advising provides settlement-workflow software and USDC banking analysis for community banks. Our artificial intelligence (AI) team is paid every weekday in USDC (USD Coin).">
+  <style>
+    :root{
+      --bg:#0B1022;
+      --ink:#FFFFFF;
+      --muted:#D7DDE8;
+      --cyan:#22D1F8;
+      --mint:#89F8CB;
+      --lilac:#E4D4FF;
+      --panel:#151A30;
+      --line:#3A4568;
+      --btn:#22D1F8;
+      --btn-ink:#0B1022;
+      --slide:#070B10;
+      --slide-row:#1C1C1C;
+      --slide-total:#0A2A22;
+    }
+    html{
+      scroll-padding-top:16px;
+      -webkit-text-size-adjust:100%;
+      text-size-adjust:100%;
+    }
+    html,body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+      font-size:22px;
+      line-height:1.5;
+      font-weight:600;
+    }
+    *{box-sizing:border-box}
+    a{color:var(--cyan);font-weight:800;text-decoration:none}
+    a:hover,a:focus{
+      color:var(--lilac);
+      outline:3px solid var(--cyan);
+      outline-offset:3px;
+    }
+    .wrap-wide{
+      max-width:1180px;
+    }
+    .screen{
+      scroll-margin-top:24px;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:48px 0 64px;
+    }
+    #hook{
+      padding:32px 0 48px;
+      min-height:0;
+    }
+    .wordmark{
+      display:block;
+      width:min(320px,70vw);
+      height:auto;
+      margin:0 auto 20px;
+    }
+    h1{
+      margin:0 0 28px;
+      font-size:clamp(34px, 5vw, 60px);
+      line-height:1.15;
+      font-weight:900;
+      text-align:center;
+      letter-spacing:-0.02em;
+    }
+    h2{
+      margin:0 0 20px;
+      font-size:clamp(32px, 4.2vw, 52px);
+      line-height:1.15;
+      font-weight:900;
+      letter-spacing:-0.02em;
+    }
+    .kicker{
+      margin:0 0 12px;
+      font-size:20px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--cyan);
+    }
+    .lead{
+      margin:0 0 28px;
+      max-width:36em;
+      font-size:24px;
+      font-weight:700;
+      color:var(--ink);
+    }
+
+    /* Live salary-method slide */
+    .pay-slide{
+      margin:0 auto 28px;
+      padding:28px 28px 22px;
+      background:var(--slide);
+      border-radius:18px;
+      box-shadow:inset 0 6px 0 0 #F4D3E5;
+    }
+    .pay-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .pay-head img{
+      display:block;
+      width:min(280px,60vw);
+      height:auto;
+    }
+    .pay-head .label{
+      margin:0;
+      font-size:22px;
+      font-weight:800;
+      color:var(--mint);
+    }
+    .pay-slide h2{
+      margin:0 0 18px;
+      font-size:clamp(28px, 3.4vw, 40px);
+      text-align:left;
+    }
+    .pay-rule{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:12px 24px;
+      margin:0 0 20px;
+      padding:18px 22px;
+      background:#0D141D;
+      border:2px solid #303A40;
+      border-radius:16px;
+    }
+    .pay-rule .main{
+      margin:0;
+      font-size:clamp(22px, 2.4vw, 30px);
+      font-weight:900;
+      color:var(--mint);
+    }
+    .pay-rule .side{
+      margin:0;
+      font-size:20px;
+      font-weight:700;
+      color:var(--ink);
+      text-align:right;
+    }
+    .pay-rule .side span{
+      display:block;
+      margin-top:4px;
+      font-size:18px;
+      color:var(--muted);
+    }
+    .pay-table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0 8px;
+    }
+    .pay-table caption{
+      position:absolute;
+      width:1px;height:1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+    }
+    .pay-table thead th{
+      padding:4px 16px 8px;
+      text-align:left;
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .pay-table tbody th,
+    .pay-table td{
+      padding:16px 16px;
+      vertical-align:middle;
+      background:var(--slide-row);
+      font-size:22px;
+      font-weight:700;
+      text-align:left;
+    }
+    .pay-table tbody th{border-radius:14px 0 0 14px}
+    .pay-table td:last-child{border-radius:0 14px 14px 0}
+    .pay-table .name{
+      display:block;
+      font-size:26px;
+      font-weight:900;
+      line-height:1.2;
+    }
+    .pay-table .role{
+      display:block;
+      margin-top:4px;
+      font-size:18px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .pay-table .amt{
+      font-size:24px;
+      font-weight:900;
+      color:var(--mint);
+      white-space:nowrap;
+    }
+    .pay-table .ann{
+      font-size:24px;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .pay-table .mkt{
+      font-size:24px;
+      font-weight:900;
+    }
+    .pay-table .src{
+      display:block;
+      margin-top:6px;
+      font-size:18px;
+      font-weight:700;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .pay-table tr.total th,
+    .pay-table tr.total td{
+      background:var(--slide-total);
+      border-top:2px solid var(--mint);
+      border-bottom:2px solid var(--mint);
+    }
+    .pay-table tr.total th{border-left:2px solid var(--mint)}
+    .pay-table tr.total td:last-child{border-right:2px solid var(--mint)}
+    .pay-table .real{
+      font-size:22px;
+      font-weight:900;
+      color:var(--mint);
+    }
+    .pay-foot{
+      margin:18px 8px 0;
+      text-align:center;
+    }
+    .pay-foot p{
+      margin:0 0 8px;
+      font-size:18px;
+      font-weight:700;
+      color:var(--muted);
+      line-height:1.4;
+    }
+    .pay-foot p.cap{
+      color:var(--ink);
+      font-size:20px;
+    }
+
+    .caption{
+      margin:12px 0 0;
+      font-size:19px;
+      font-weight:700;
+      color:var(--muted);
+      text-align:center;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin:20px 0 12px;
+    }
+    .stat{
+      text-align:center;
+      padding:20px 8px;
+      background:var(--panel);
+      border:2px solid var(--line);
+      border-radius:16px;
+    }
+    .stat .v{
+      font-size:clamp(28px, 3.6vw, 48px);
+      font-weight:900;
+      line-height:1.1;
+      color:var(--cyan);
+    }
+    .stat .l{
+      margin-top:8px;
+      font-size:18px;
+      font-weight:700;
+      color:var(--ink);
+    }
+    .ledger{
+      margin:0;
+      text-align:center;
+      font-size:20px;
+      font-weight:700;
+    }
+    .does{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+      gap:48px;
+      align-items:center;
+    }
+    .media video{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:16px;
+      background:#070B10;
+      border:2px solid var(--line);
+    }
+    .media .caption{text-align:left;margin-top:10px;font-size:18px}
+    .btn{
+      display:inline-block;
+      margin-top:8px;
+      padding:18px 36px;
+      background:var(--btn);
+      color:var(--btn-ink);
+      border:3px solid var(--btn);
+      border-radius:14px;
+      font-size:24px;
+      font-weight:900;
+    }
+    .btn:hover,.btn:focus{
+      background:#8C6EFF;
+      border-color:#8C6EFF;
+      color:#FFFFFF;
+    }
+    .email{
+      display:block;
+      margin-top:14px;
+      font-size:20px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .team{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:48px;
+      margin-top:12px;
+    }
+    .person{text-align:center}
+    .person img,.person .initials{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:min(340px,100%);
+      height:auto;
+      aspect-ratio:1;
+      object-fit:contain;
+      margin:0 auto 20px;
+      background:#070B10;
+      border:4px solid var(--lilac);
+      border-radius:18px;
+    }
+    .person img{display:block}
+    .person .initials{
+      font-size:clamp(64px, 12vw, 96px);
+      font-weight:900;
+      letter-spacing:.08em;
+      color:var(--cyan);
+      line-height:1;
+    }
+    .person h3{
+      margin:0 0 8px;
+      font-size:32px;
+      font-weight:900;
+    }
+    .person .role{
+      margin:0;
+      font-size:22px;
+      font-weight:800;
+      color:var(--cyan);
+    }
+    .chuck{text-align:center}
+    .chuck img{
+      display:block;
+      width:min(320px,70vw);
+      height:auto;
+      aspect-ratio:1;
+      object-fit:contain;
+      margin:0 auto 28px;
+      background:#070B10;
+      border:4px solid var(--cyan);
+    }
+    .chuck h2{color:var(--cyan)}
+    .chuck .lead{margin-left:auto;margin-right:auto}
+    footer{
+      padding:48px 0 64px;
+      border-top:3px solid var(--line);
+      font-size:18px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    footer p{margin:0 0 14px;max-width:52em}
+    footer .also{
+      margin-top:28px;
+      font-size:18px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    @media (max-width:860px){
+      body{font-size:20px}
+      .wrap{padding:0 18px}
+      .screen{padding:40px 0 56px;min-height:0;scroll-margin-top:24px}
+      #hook{padding:28px 0 40px}
+      .does,.team,.stats{grid-template-columns:1fr;gap:20px}
+      .stats{grid-template-columns:1fr 1fr}
+      .lead{font-size:22px}
+      h1{margin-bottom:24px}
+      .btn{font-size:22px;padding:16px 28px}
+      .pay-slide{padding:20px 16px 16px}
+      .pay-rule .side{text-align:left}
+      .pay-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+      .pay-table, .pay-table tbody, .pay-table tr, .pay-table th, .pay-table td{
+        display:block;
+        width:100%;
+      }
+      .pay-table{border-spacing:0}
+      .pay-table tr{margin:0 0 14px}
+      .pay-table tbody th,
+      .pay-table td{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:12px;
+        padding:10px 16px;
+        border-radius:0;
+        font-size:20px;
+      }
+      .pay-table tbody th{border-radius:14px 14px 0 0;padding-top:16px;display:block}
+      .pay-table td:last-child{border-radius:0 0 14px 14px;padding-bottom:16px}
+      .pay-table td{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+      }
+      .pay-table td::before{
+        content:attr(data-label);
+        flex:none;
+        font-size:18px;
+        font-weight:800;
+        letter-spacing:.04em;
+        text-transform:uppercase;
+        color:var(--muted);
+      }
+      .pay-table .real-label{display:none}
+      .pay-table .name{font-size:26px}
+      .pay-table tr.total th,
+      .pay-table tr.total td:last-child{
+        border-left:2px solid var(--mint);
+        border-right:2px solid var(--mint);
+      }
+      .pay-foot p, .pay-foot p.cap{font-size:18px;text-align:left}
+    }
+  </style>
+  <script src="embed-height.js" defer></script>
+</head>
+<body>
+  <section class="screen" id="hook">
+    <div class="wrap wrap-wide">
+      <img class="wordmark" src="assets/ma-wordmark-hero.png" width="420" height="77" alt="Majestic Advising">
+      <h1>Our artificial intelligence (AI) team gets paid every weekday in USDC (USD Coin)</h1>
+
+      <div class="pay-slide" id="salary-slide">
+        <div class="pay-head">
+          <img src="assets/ma-wordmark-no-tagline-white.png" width="280" height="62" alt="Majestic Advising">
+          <p class="label">Salary method</p>
+        </div>
+        <h2>How we set artificial intelligence (AI) payroll</h2>
+        <div class="pay-rule">
+          <p class="main">0.01 USDC (USD Coin) = $100 a day</p>
+          <p class="side">× 260 weekdays a year<span>Team works every day. Paid weekdays from Nov 30.</span></p>
+        </div>
+        <table class="pay-table">
+          <caption>How we set artificial intelligence (AI) payroll, with weekday USDC (USD Coin) amounts, annual equivalents, and published market checks</caption>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Daily</th>
+              <th scope="col">Annual equiv.</th>
+              <th scope="col">Market check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="name">Chuck</span><span class="role">Chief of Staff</span></th>
+              <td data-label="Daily"><span class="amt">0.04 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$104,000</span></td>
+              <td data-label="Market check"><span class="mkt">$105,770</span><span class="src">U.S. Bureau of Labor Statistics (BLS) median · General and operations managers</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="name">Cipher</span><span class="role">Security</span></th>
+              <td data-label="Daily"><span class="amt">0.04 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$104,000</span></td>
+              <td data-label="Market check"><span class="mkt">$104,217</span><span class="src">PayScale average · Information security engineer</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="name">Steph</span><span class="role">Compliance</span></th>
+              <td data-label="Daily"><span class="amt">0.03 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$78,000</span></td>
+              <td data-label="Market check"><span class="mkt">$78,127</span><span class="src">PayScale average · Bank Secrecy Act / Anti-Money Laundering (BSA/AML) officer</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="name">Toly</span><span class="role">Solana dev docs &amp; tools</span></th>
+              <td data-label="Daily"><span class="amt">0.03 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$78,000</span></td>
+              <td data-label="Market check"><span class="mkt">$90,390</span><span class="src">BLS median · Technical writers</span></td>
+            </tr>
+            <tr class="total">
+              <th scope="row"><span class="name">Total</span></th>
+              <td data-label="Daily"><span class="amt">0.14 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$364,000</span></td>
+              <td data-label="Real cost"><span class="real"><span class="real-label">Real cost: </span>36.40 USDC/yr</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pay-foot">
+          <p class="cap">Under the 0.20 USDC daily cap.<br>Screened every run by the Office of Foreign Assets Control (OFAC), U.S. Treasury</p>
+          <p>Sources: U.S. Bureau of Labor Statistics (BLS), PayScale · Valuation lens, not financial advice</p>
+          <p>Built in public · MajesticAdvising.com</p>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Payroll totals">
+        <div class="stat"><div class="v">15</div><div class="l">payroll runs</div></div>
+        <div class="stat"><div class="v">50</div><div class="l">payments</div></div>
+        <div class="stat"><div class="v">1.69 USDC</div><div class="l">paid in total</div></div>
+        <div class="stat"><div class="v">0</div><div class="l">failed sends</div></div>
+      </div>
+      <p class="ledger">Ledger as of Tue Dec 1, 2026. The latest weekday run paid 0.14 USDC. You can check it on <a href="https://orbmarkets.io/tx/5NqZ5YpCbS4XS3HKJ5xJdRnVfQw1C6R5ByLbMwNunEXRqHBzGxtRaJYGLYzhxDkiXe5ygJvjsxYkDocsQTe4vcRE" target="_top" rel="noopener">Orb Markets</a>.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="what-we-do">
+    <div class="wrap does">
+      <div>
+        <p class="kicker">What Majestic Advising does</p>
+        <h2>USDC banking analysis for community banks</h2>
+        <p class="lead">Majestic Advising provides settlement-workflow software and USDC banking analysis for community banks. In our planned production design, the bank stays in charge of its customers, deposits, keys, and each transaction. This is software and analysis, not financial advice.</p>
+        <p><a class="btn" href="mailto:Ryan@MajesticAdvising.com?subject=Book%20a%20call">Book a call</a></p>
+        <span class="email">Ryan@MajesticAdvising.com</span>
+      </div>
+      <figure class="media">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/poster-ma-usdc-analysis-v2.jpg" width="1280" height="720" title="Looping MA USDC banking analysis visual">
+          <source src="assets/video-ma-usdc-analysis-v2.mp4" type="video/mp4">
+        </video>
+        <figcaption class="caption">A 30-second loop of the existing Settlement Analysis views.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="screen" id="who">
+    <div class="wrap">
+      <p class="kicker">Who builds it</p>
+      <h2>Ryan and our development teammate</h2>
+      <div class="team">
+        <article class="person" id="ryan">
+          <img src="assets/ryan-portrait.jpg" width="340" height="340" alt="Portrait of Ryan A. Kohrig">
+          <h3>Ryan A. Kohrig</h3>
+          <p class="role">Founder &amp; CEO, Majestic Advising</p>
+        </article>
+        <article class="person" id="guil">
+          <div class="initials" role="img" aria-label="Guillaume Etcheverry">GE</div>
+          <h3>Guillaume Etcheverry</h3>
+          <p class="role">CTO, Full-Stack &amp; Blockchain Engineer</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen chuck" id="chuck">
+    <div class="wrap">
+      <img src="assets/chuck-avatar.png" width="320" height="320" alt="Chuck O&#x27;Shea, AI Chief of Staff at Majestic Advising">
+      <h2>None of this happens without Chuck.</h2>
+      <p class="lead">Chuck O&#x27;Shea is AI Chief of Staff at Majestic Advising.</p>
+      <p><a class="btn" href="https://majesticadvising.com/chucks-ai-own-story" target="_top">Read Chuck&#x27;s Story</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><b>About this payroll:</b> it is an internal experiment using Majestic Advising&#x27;s own small funds, paid every weekday. It is internal team pay, not revenue, and not a service offered to customers.</p>
+      <p>Majestic Advising provides software only. We never hold, control, or move customer funds; the bank holds all USD and USDC, hold every key, and execute every transaction. USDC is not a bank deposit and is not FDIC-insured. Content on this site is for general information and education only, not legal, financial, or investment advice.</p>
+      <p>Contact: <a href="mailto:Ryan@MajesticAdvising.com">Ryan@MajesticAdvising.com</a></p>
+      <p class="also">Also from Ryan: <a href="https://majesticadvising.com/deck" target="_top">GotSOL.app</a></p>
+    </div>
+  </footer>
+</body>
+</html>
