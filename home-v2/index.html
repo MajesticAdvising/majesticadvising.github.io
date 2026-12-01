@@ -13,12 +13,14 @@
       --muted:#D7DDE8;
       --cyan:#22D1F8;
       --mint:#89F8CB;
-      --lilac:#E4D4FF;
-      --panel:#151A30;
-      --line:#3A4568;
+      --lilac:#DAC0FF;
+      --purple:#8C6EFF;
+      --teal:#39D0D8;
+      --panel:#1A1330;
+      --line:#8C6EFF;
       --btn:#22D1F8;
       --btn-ink:#0B1022;
-      --slide:#070B10;
+      --slide:#0C0B18;
       --slide-row:#1C1C1C;
       --slide-total:#0A2A22;
     }
@@ -35,6 +37,7 @@
       font-size:22px;
       line-height:1.5;
       font-weight:600;
+      overflow-x:hidden;
     }
     *{box-sizing:border-box}
     a{color:var(--cyan);font-weight:800;text-decoration:none}
@@ -57,6 +60,13 @@
     #hook{
       padding:32px 0 48px;
       min-height:0;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% -10%, rgba(140,110,255,0.28) 0%, rgba(11,16,34,0) 65%),
+        linear-gradient(180deg, #15102C 0%, var(--bg) 72%);
+    }
+    .screen + .screen{
+      border-top:3px solid var(--purple);
+      padding-top:45px;
     }
     .wordmark{
       display:block;
@@ -73,7 +83,9 @@
       letter-spacing:-0.02em;
     }
     h2{
-      margin:0 0 20px;
+      margin:0 0 14px;
+      padding-bottom:8px;
+      border-bottom:3px solid var(--purple);
       font-size:clamp(32px, 4.2vw, 52px);
       line-height:1.15;
       font-weight:900;
@@ -98,9 +110,11 @@
     /* Live salary-method slide */
     .pay-slide{
       margin:0 auto 28px;
-      padding:28px 28px 22px;
+      padding:25px 28px 19px;
       background:var(--slide);
+      border:3px solid var(--purple);
       border-radius:18px;
+      box-shadow:0 0 0 1px rgba(140,110,255,0.14), 0 8px 32px rgba(140,110,255,0.22);
     }
     .pay-head{
       display:flex;
@@ -121,7 +135,7 @@
       color:var(--mint);
     }
     .pay-slide h2{
-      margin:0 0 18px;
+      margin:0 0 7px;
       font-size:clamp(28px, 3.4vw, 40px);
       text-align:left;
     }
@@ -133,7 +147,7 @@
       margin:0 0 20px;
       padding:18px 22px;
       background:#0D141D;
-      border:2px solid #303A40;
+      border:3px solid var(--teal);
       border-radius:16px;
     }
     .pay-rule .main{
@@ -266,10 +280,15 @@
     }
     .stat{
       text-align:center;
-      padding:20px 8px;
+      padding:19px 8px;
       background:var(--panel);
-      border:2px solid var(--line);
+      border:3px solid var(--purple);
       border-radius:16px;
+      box-shadow:0 4px 18px rgba(140,110,255,0.16);
+    }
+    .stat:nth-child(even){
+      border-color:var(--teal);
+      box-shadow:0 4px 18px rgba(57,208,216,0.14);
     }
     .stat .v{
       font-size:clamp(28px, 3.6vw, 48px);
@@ -301,7 +320,8 @@
       height:auto;
       border-radius:16px;
       background:#070B10;
-      border:2px solid var(--line);
+      border:3px solid var(--purple);
+      box-shadow:0 8px 28px rgba(140,110,255,0.2);
     }
     .media .caption{text-align:left;margin-top:10px;font-size:18px}
     .btn{
@@ -375,13 +395,19 @@
       object-fit:contain;
       margin:0 auto 28px;
       background:#070B10;
-      border:4px solid var(--cyan);
+      border:4px solid var(--purple);
+      box-shadow:0 8px 28px rgba(140,110,255,0.28);
     }
-    .chuck h2{color:var(--cyan)}
+    .chuck h2{
+      color:var(--cyan);
+      border-bottom:0;
+      padding-bottom:0;
+      margin-bottom:20px;
+    }
     .chuck .lead{margin-left:auto;margin-right:auto}
     footer{
-      padding:48px 0 64px;
-      border-top:3px solid var(--line);
+      padding:47px 0 64px;
+      border-top:4px solid var(--purple);
       font-size:18px;
       font-weight:700;
       color:var(--muted);
@@ -393,11 +419,19 @@
       font-weight:700;
       color:var(--muted);
     }
+    @media (min-width:861px) and (max-width:1100px){
+      .pay-table{border-spacing:0 5px}
+      .pay-table thead th{padding:4px 12px 8px}
+      .pay-table tbody th,
+      .pay-table td{padding:10px 12px}
+    }
     @media (max-width:860px){
       body{font-size:20px}
       .wrap{padding:0 18px}
       .screen{padding:40px 0 56px;min-height:0;scroll-margin-top:24px}
+      .screen + .screen{padding-top:37px}
       #hook{padding:28px 0 40px}
+      .pay-slide{padding:17px 16px 13px}
       .does,.team,.stats{grid-template-columns:1fr;gap:20px}
       .stats{grid-template-columns:1fr 1fr}
       .lead{font-size:22px}
@@ -447,6 +481,12 @@
       }
       .pay-foot p, .pay-foot p.cap{font-size:18px;text-align:left}
     }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{
+        animation:none !important;
+        transition:none !important;
+      }
+    }
   </style>
   <script src="embed-height.js" defer></script>
 </head>
@@ -478,38 +518,38 @@
           <tbody>
             <tr>
               <th scope="row"><span class="name">Chuck</span><span class="role">Chief of Staff</span></th>
-              <td data-label="Daily"><span class="amt">0.04 USDC</span></td>
-              <td data-label="Annual equiv."><span class="ann">$104,000</span></td>
+              <td data-label="Daily"><span class="amt">0.040681 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$105,770.60</span></td>
               <td data-label="Market check"><span class="mkt">$105,770</span><span class="src">U.S. Bureau of Labor Statistics (BLS) median · General and operations managers</span></td>
             </tr>
             <tr>
               <th scope="row"><span class="name">Cipher</span><span class="role">Security</span></th>
-              <td data-label="Daily"><span class="amt">0.04 USDC</span></td>
-              <td data-label="Annual equiv."><span class="ann">$104,000</span></td>
+              <td data-label="Daily"><span class="amt">0.040083 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$104,215.80</span></td>
               <td data-label="Market check"><span class="mkt">$104,217</span><span class="src">PayScale average · Information security engineer</span></td>
             </tr>
             <tr>
-              <th scope="row"><span class="name">Steph</span><span class="role">Compliance</span></th>
-              <td data-label="Daily"><span class="amt">0.03 USDC</span></td>
-              <td data-label="Annual equiv."><span class="ann">$78,000</span></td>
-              <td data-label="Market check"><span class="mkt">$78,127</span><span class="src">PayScale average · Bank Secrecy Act / Anti-Money Laundering (BSA/AML) officer</span></td>
+              <th scope="row"><span class="name">Toly</span><span class="role">Solana dev docs &amp; tools</span></th>
+              <td data-label="Daily"><span class="amt">0.034765 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$90,389.00</span></td>
+              <td data-label="Market check"><span class="mkt">$90,390</span><span class="src">BLS median · Technical writers</span></td>
             </tr>
             <tr>
-              <th scope="row"><span class="name">Toly</span><span class="role">Solana dev docs &amp; tools</span></th>
-              <td data-label="Daily"><span class="amt">0.03 USDC</span></td>
-              <td data-label="Annual equiv."><span class="ann">$78,000</span></td>
-              <td data-label="Market check"><span class="mkt">$90,390</span><span class="src">BLS median · Technical writers</span></td>
+              <th scope="row"><span class="name">Steph</span><span class="role">Compliance</span></th>
+              <td data-label="Daily"><span class="amt">0.030049 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$78,127.40</span></td>
+              <td data-label="Market check"><span class="mkt">$78,127</span><span class="src">PayScale average · Bank Secrecy Act / Anti-Money Laundering (BSA/AML) officer</span></td>
             </tr>
             <tr class="total">
               <th scope="row"><span class="name">Total</span></th>
-              <td data-label="Daily"><span class="amt">0.14 USDC</span></td>
-              <td data-label="Annual equiv."><span class="ann">$364,000</span></td>
-              <td data-label="Real cost"><span class="real"><span class="real-label">Real cost: </span>36.40 USDC/yr</span></td>
+              <td data-label="Daily"><span class="amt">0.145578 USDC</span></td>
+              <td data-label="Annual equiv."><span class="ann">$378,502.80</span></td>
+              <td data-label="Real cost"><span class="real"><span class="real-label">Real cost: </span>37.850280 USDC/yr</span></td>
             </tr>
           </tbody>
         </table>
         <div class="pay-foot">
-          <p class="cap">Under the 0.20 USDC daily cap.<br>Screened every run by the Office of Foreign Assets Control (OFAC), U.S. Treasury</p>
+          <p class="cap">These amounts start Wed Dec 2, 2026. Under the 0.20 USDC daily cap.<br>Screened every run by the Office of Foreign Assets Control (OFAC), U.S. Treasury</p>
           <p>Sources: U.S. Bureau of Labor Statistics (BLS), PayScale · Valuation lens, not financial advice</p>
           <p>Built in public · MajesticAdvising.com</p>
         </div>
