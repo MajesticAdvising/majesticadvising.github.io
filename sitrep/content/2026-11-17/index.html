@@ -133,6 +133,51 @@ a.tile:hover{background:#242424}
 .badge{position:absolute;top:1.3rem;right:1.4rem;min-width:3.6rem;height:3.6rem;border-radius:1.8rem;background:var(--amber);color:#0B1022;font-size:2.2rem;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 .7rem}
 .badge.ok{background:var(--green)}.badge svg{width:2.3rem;height:2.3rem}
 .soon{opacity:.75}
+
+/* Developer slide v12 — payroll-card table, scoped to .stage.dev */
+.stage.dev .body,.stage.dev .panes,.stage.dev .pane{min-height:0}
+.stage.dev .pane .rows{min-height:0}
+.stage.dev .dev-title{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin:0;padding-bottom:.5rem;border-bottom:.2rem solid var(--purple)}
+.stage.dev .dev-title h2{border:0;padding:0;flex:1;min-width:0;font-size:3.7rem;line-height:1.1}
+.stage.dev .tabs{display:inline-flex;gap:0;align-items:stretch;align-self:center;margin:0 0 .1rem;padding:.18rem;background:rgba(57,208,216,.08);border:.15rem solid var(--teal);border-radius:.9rem;width:auto;flex:none}
+.stage.dev .tabs a{border:0;border-radius:.75rem;background:transparent;color:var(--mint);min-height:3.2rem;padding:.15rem 1.15rem;font-size:1.85rem}
+.stage.dev .tabs a .tsub{color:rgba(215,221,232,.9)}
+.stage.dev .tabs a[aria-selected=true]{background:var(--teal);color:#0B1022;box-shadow:0 .1rem .4rem rgba(57,208,216,.35)}
+.stage.dev .tabs a[aria-selected=true] .tsub{color:#0B1022}
+.stage.dev .tabs a:hover{background:rgba(57,208,216,.18)}
+.stage.dev .tabs a[aria-selected=true]:hover{background:var(--teal)}
+.stage.dev .tbadge{min-width:2.1rem;height:2.1rem;border-radius:1.05rem;font-size:1.45rem;padding:0 .5rem;background:var(--amber);color:#0B1022}
+.stage.dev .tbadge i{display:none}
+.stage.dev .tabs a[aria-selected=true] .tbadge{background:#0B1022;color:var(--amber)}
+.stage.dev .sub{margin:.7rem 0 .5rem;padding:.55rem 1.5rem;align-items:center}
+.stage.dev .sub .main{font-size:2.05rem;font-weight:900;color:var(--mint)}
+.stage.dev .sub .main b{font-weight:900}
+.stage.dev .sub .main em{font-style:normal;color:var(--rose);font-weight:800}
+.stage.dev .sub .side{font-size:1.55rem;font-weight:700;color:#fff;text-align:right}.stage.dev .sub .side .when{white-space:nowrap}
+.stage.dev .dev-cols{display:grid;grid-template-columns:1fr 11.5rem 15.5rem;gap:1.2rem;padding:.05rem 0 .28rem;font-size:1.2rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stage.dev .rows{gap:0}
+.stage.dev .row{display:grid;grid-template-columns:1fr 11.5rem 15.5rem;gap:1.2rem;align-items:center;background:transparent;border-radius:0;padding:.28rem 0;flex:1;min-height:0;overflow:visible;--stripe:transparent;border-bottom:.07rem solid rgba(255,255,255,.08)}
+.stage.dev .row:last-child{border-bottom:0}
+.stage.dev .row::before,.stage.dev .empty::before{content:none;display:none;width:0}
+.stage.dev .txt{min-width:0}
+.stage.dev .name{display:block;font-size:1.88rem;font-weight:800;line-height:1.12}
+.stage.dev .note{margin:.06rem 0 0;font-size:1.28rem;font-weight:600;color:var(--muted);line-height:1.2}
+.stage.dev .since{font-size:1.6rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.stage.dev .st{display:flex;align-items:center;gap:.55rem;font-size:1.55rem;font-weight:800;white-space:nowrap;color:var(--amber)}
+.stage.dev .st i{display:block;width:.85rem;height:.85rem;border-radius:50%;background:currentColor;flex:none}
+.stage.dev .row.waiting .st{color:var(--amber)}
+.stage.dev .row.ceo .st{color:var(--rose)}
+.stage.dev .row.review .st,.stage.dev .row.blocked .st{color:var(--purple)}
+.stage.dev .row.done .st{color:var(--green)}
+.stage.dev .empty{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.3rem;background:transparent;border-radius:0;padding:1.2rem 0;position:static;overflow:visible}
+.stage.dev .et{margin:0;font-size:2.4rem;font-weight:900;color:var(--mint)}
+.stage.dev .en{margin:.2rem 0 0;font-size:1.6rem;font-weight:600;color:var(--muted)}
+.stage.dev .legend{gap:1.8rem;margin-top:.8rem;font-size:1.4rem;color:#E6EAF2;letter-spacing:.01em;font-weight:700;flex-wrap:nowrap}
+.stage.dev .legend i{width:.95rem;height:.95rem;border-radius:50%;margin-right:.5rem;vertical-align:-.08rem;box-shadow:0 0 0 .12rem rgba(255,255,255,.08)}
+.stage.dev .legend i.wait{background:var(--amber)}
+.stage.dev .legend i.ceo{background:var(--rose)}
+.stage.dev .legend i.review{background:var(--purple)}
+.stage.dev .legend i.done{background:var(--green)}
 @media (max-aspect-ratio:1/1),(max-width:700px){
  html{font-size:clamp(9px,2.7vw,15px)}
  html,body{height:auto;min-height:100%}
@@ -155,6 +200,27 @@ a.tile:hover{background:#242424}
  .foot{font-size:1.7rem;flex-wrap:wrap;gap:.8rem}.nav a{font-size:1.9rem}
  .tiles{grid-template-columns:1fr;grid-template-rows:none}
  .tile{padding:1.6rem}.tile .t{font-size:3.2rem}.tile .t small{font-size:2rem}.tile .s{font-size:2.3rem;margin-top:1rem}
+
+ .stage.dev .dev-title{flex-direction:column;align-items:stretch;gap:.55rem;padding-bottom:.55rem}
+ .stage.dev .dev-title h2{font-size:3.6rem}
+ .stage.dev .tabs{width:auto;max-width:100%;align-self:stretch;margin:0;padding:.2rem}
+ .stage.dev .tabs a{flex:1;justify-content:center;align-items:center;min-height:4.6rem;font-size:2.3rem;border:0;padding:.2rem 1rem}
+ .stage.dev .tabs a .tsub{display:none}
+ .stage.dev .tbadge{min-width:2.6rem;height:2.6rem;font-size:1.8rem}
+ .stage.dev .sub{flex-direction:column;align-items:flex-start;padding:.85rem 1.2rem;margin:0 0 .9rem;gap:.35rem}
+ .stage.dev .sub .main{font-size:2.3rem}
+ .stage.dev .sub .side{text-align:left;font-size:1.7rem}
+ .stage.dev .dev-cols{display:none}
+ .stage.dev .row{grid-template-columns:1fr auto;gap:.25rem 1rem;padding:.85rem 0;flex:none;background:transparent;border-radius:0;border-bottom:.08rem solid rgba(255,255,255,.1)}
+ .stage.dev .txt{grid-column:1 / -1}
+ .stage.dev .since{grid-column:1;font-size:1.7rem;padding-top:.15rem}
+ .stage.dev .st{grid-column:2;font-size:1.8rem;justify-self:end;padding-top:.15rem}
+ .stage.dev .name{font-size:2.25rem}
+ .stage.dev .note{font-size:1.7rem}
+ .stage.dev .empty{padding:1.2rem 0;background:transparent}
+ .stage.dev .et{font-size:2.6rem}
+ .stage.dev .en{font-size:1.9rem}
+ .stage.dev .legend{flex-wrap:wrap;gap:.7rem 1.6rem;font-size:1.55rem}
 }
 </style>
 </head>

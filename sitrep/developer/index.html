@@ -133,6 +133,51 @@ a.tile:hover{background:#242424}
 .badge{position:absolute;top:1.3rem;right:1.4rem;min-width:3.6rem;height:3.6rem;border-radius:1.8rem;background:var(--amber);color:#0B1022;font-size:2.2rem;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 .7rem}
 .badge.ok{background:var(--green)}.badge svg{width:2.3rem;height:2.3rem}
 .soon{opacity:.75}
+
+/* Developer slide v12 — payroll-card table, scoped to .stage.dev */
+.stage.dev .body,.stage.dev .panes,.stage.dev .pane{min-height:0}
+.stage.dev .pane .rows{min-height:0}
+.stage.dev .dev-title{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin:0;padding-bottom:.5rem;border-bottom:.2rem solid var(--purple)}
+.stage.dev .dev-title h2{border:0;padding:0;flex:1;min-width:0;font-size:3.7rem;line-height:1.1}
+.stage.dev .tabs{display:inline-flex;gap:0;align-items:stretch;align-self:center;margin:0 0 .1rem;padding:.18rem;background:rgba(57,208,216,.08);border:.15rem solid var(--teal);border-radius:.9rem;width:auto;flex:none}
+.stage.dev .tabs a{border:0;border-radius:.75rem;background:transparent;color:var(--mint);min-height:3.2rem;padding:.15rem 1.15rem;font-size:1.85rem}
+.stage.dev .tabs a .tsub{color:rgba(215,221,232,.9)}
+.stage.dev .tabs a[aria-selected=true]{background:var(--teal);color:#0B1022;box-shadow:0 .1rem .4rem rgba(57,208,216,.35)}
+.stage.dev .tabs a[aria-selected=true] .tsub{color:#0B1022}
+.stage.dev .tabs a:hover{background:rgba(57,208,216,.18)}
+.stage.dev .tabs a[aria-selected=true]:hover{background:var(--teal)}
+.stage.dev .tbadge{min-width:2.1rem;height:2.1rem;border-radius:1.05rem;font-size:1.45rem;padding:0 .5rem;background:var(--amber);color:#0B1022}
+.stage.dev .tbadge i{display:none}
+.stage.dev .tabs a[aria-selected=true] .tbadge{background:#0B1022;color:var(--amber)}
+.stage.dev .sub{margin:.7rem 0 .5rem;padding:.55rem 1.5rem;align-items:center}
+.stage.dev .sub .main{font-size:2.05rem;font-weight:900;color:var(--mint)}
+.stage.dev .sub .main b{font-weight:900}
+.stage.dev .sub .main em{font-style:normal;color:var(--rose);font-weight:800}
+.stage.dev .sub .side{font-size:1.55rem;font-weight:700;color:#fff;text-align:right}.stage.dev .sub .side .when{white-space:nowrap}
+.stage.dev .dev-cols{display:grid;grid-template-columns:1fr 11.5rem 15.5rem;gap:1.2rem;padding:.05rem 0 .28rem;font-size:1.2rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stage.dev .rows{gap:0}
+.stage.dev .row{display:grid;grid-template-columns:1fr 11.5rem 15.5rem;gap:1.2rem;align-items:center;background:transparent;border-radius:0;padding:.28rem 0;flex:1;min-height:0;overflow:visible;--stripe:transparent;border-bottom:.07rem solid rgba(255,255,255,.08)}
+.stage.dev .row:last-child{border-bottom:0}
+.stage.dev .row::before,.stage.dev .empty::before{content:none;display:none;width:0}
+.stage.dev .txt{min-width:0}
+.stage.dev .name{display:block;font-size:1.88rem;font-weight:800;line-height:1.12}
+.stage.dev .note{margin:.06rem 0 0;font-size:1.28rem;font-weight:600;color:var(--muted);line-height:1.2}
+.stage.dev .since{font-size:1.6rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.stage.dev .st{display:flex;align-items:center;gap:.55rem;font-size:1.55rem;font-weight:800;white-space:nowrap;color:var(--amber)}
+.stage.dev .st i{display:block;width:.85rem;height:.85rem;border-radius:50%;background:currentColor;flex:none}
+.stage.dev .row.waiting .st{color:var(--amber)}
+.stage.dev .row.ceo .st{color:var(--rose)}
+.stage.dev .row.review .st,.stage.dev .row.blocked .st{color:var(--purple)}
+.stage.dev .row.done .st{color:var(--green)}
+.stage.dev .empty{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.3rem;background:transparent;border-radius:0;padding:1.2rem 0;position:static;overflow:visible}
+.stage.dev .et{margin:0;font-size:2.4rem;font-weight:900;color:var(--mint)}
+.stage.dev .en{margin:.2rem 0 0;font-size:1.6rem;font-weight:600;color:var(--muted)}
+.stage.dev .legend{gap:1.8rem;margin-top:.8rem;font-size:1.4rem;color:#E6EAF2;letter-spacing:.01em;font-weight:700;flex-wrap:nowrap}
+.stage.dev .legend i{width:.95rem;height:.95rem;border-radius:50%;margin-right:.5rem;vertical-align:-.08rem;box-shadow:0 0 0 .12rem rgba(255,255,255,.08)}
+.stage.dev .legend i.wait{background:var(--amber)}
+.stage.dev .legend i.ceo{background:var(--rose)}
+.stage.dev .legend i.review{background:var(--purple)}
+.stage.dev .legend i.done{background:var(--green)}
 @media (max-aspect-ratio:1/1),(max-width:700px){
  html{font-size:clamp(9px,2.7vw,15px)}
  html,body{height:auto;min-height:100%}
@@ -155,15 +200,36 @@ a.tile:hover{background:#242424}
  .foot{font-size:1.7rem;flex-wrap:wrap;gap:.8rem}.nav a{font-size:1.9rem}
  .tiles{grid-template-columns:1fr;grid-template-rows:none}
  .tile{padding:1.6rem}.tile .t{font-size:3.2rem}.tile .t small{font-size:2rem}.tile .s{font-size:2.3rem;margin-top:1rem}
+
+ .stage.dev .dev-title{flex-direction:column;align-items:stretch;gap:.55rem;padding-bottom:.55rem}
+ .stage.dev .dev-title h2{font-size:3.6rem}
+ .stage.dev .tabs{width:auto;max-width:100%;align-self:stretch;margin:0;padding:.2rem}
+ .stage.dev .tabs a{flex:1;justify-content:center;align-items:center;min-height:4.6rem;font-size:2.3rem;border:0;padding:.2rem 1rem}
+ .stage.dev .tabs a .tsub{display:none}
+ .stage.dev .tbadge{min-width:2.6rem;height:2.6rem;font-size:1.8rem}
+ .stage.dev .sub{flex-direction:column;align-items:flex-start;padding:.85rem 1.2rem;margin:0 0 .9rem;gap:.35rem}
+ .stage.dev .sub .main{font-size:2.3rem}
+ .stage.dev .sub .side{text-align:left;font-size:1.7rem}
+ .stage.dev .dev-cols{display:none}
+ .stage.dev .row{grid-template-columns:1fr auto;gap:.25rem 1rem;padding:.85rem 0;flex:none;background:transparent;border-radius:0;border-bottom:.08rem solid rgba(255,255,255,.1)}
+ .stage.dev .txt{grid-column:1 / -1}
+ .stage.dev .since{grid-column:1;font-size:1.7rem;padding-top:.15rem}
+ .stage.dev .st{grid-column:2;font-size:1.8rem;justify-self:end;padding-top:.15rem}
+ .stage.dev .name{font-size:2.25rem}
+ .stage.dev .note{font-size:1.7rem}
+ .stage.dev .empty{padding:1.2rem 0;background:transparent}
+ .stage.dev .et{font-size:2.6rem}
+ .stage.dev .en{font-size:1.9rem}
+ .stage.dev .legend{flex-wrap:wrap;gap:.7rem 1.6rem;font-size:1.55rem}
 }
 </style>
 </head>
 <body>
-<main class="stage dev"><div class="head"><img src="../assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><h2>Developer — Pending</h2><div class="sub"><div class="tabs" role="tablist" aria-label="Product" data-default="gsapp"><a role="tab" id="tab-gs" href="#gs" data-k="gs" aria-controls="pane-gs" aria-selected="false" tabindex="-1"><span class="tl">GS</span><span class="tsub">GotSOLpay</span></a><a role="tab" id="tab-gsapp" href="#gsapp" data-k="gsapp" aria-controls="pane-gsapp" aria-selected="true" tabindex="0"><span class="tl">GSapp</span><span class="tsub">GotSOL.app</span><span class="tbadge" aria-label="6 open"><i>&#9679;</i>6</span></a></div><p class="side" id="devside" data-gs="0" data-gsapp="6" data-ceo-gs="0" data-ceo-gsapp="1" data-upd="Updated Dec 4, 2:44 PM CT"><b>6 open</b> &middot; GSapp 6 &middot; GS 0 &middot; <em>1 needs CEO decision</em> &middot; no rush &middot; Updated Dec 4, 2:44 PM CT</p></div><div class="body"><div class="panes"><section class="pane" id="pane-gs" data-k="gs" role="tabpanel" aria-labelledby="tab-gs" data-off><h3 class="ph">GotSOLpay <span>merchant brand</span></h3><div class="rows"><div class="empty" role="status"><div class="mark ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p class="et">Nothing pending</p><p class="en">No rush. Nothing is waiting on the developer for GotSOLpay right now.</p></div></div></div></section><section class="pane" id="pane-gsapp" data-k="gsapp" role="tabpanel" aria-labelledby="tab-gsapp"><h3 class="ph">GotSOL.app <span>agent brand</span></h3><div class="rows tight" role="list"><div class="row waiting" role="listitem" aria-label="Fix AI-agent tool calls (MCP): waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Fix AI-agent tool calls (MCP)</span></div><p class="note">Next: fix the setting so agents can run the tools</p></div><div class="right"><span class="since">Waiting since Dec 2</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row waiting" role="listitem" aria-label="PayAI directory listing: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>PayAI directory listing</span></div><p class="note">Next: connect the PayAI payment network</p></div><div class="right"><span class="since">Waiting since Dec 1</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row ceo" role="listitem" aria-label="Coinbase directory listing: needs CEO decision"><div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 4.5h12l-3 4.2 3 4.2H6" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="txt"><div class="name"><span>Coinbase directory listing</span></div><p class="note">Needs a go/no-go on using our Coinbase developer key</p></div><div class="right"><span class="since">Waiting since Dec 1</span><span class="pill ceo">Needs CEO decision</span></div></div><div class="row waiting" role="listitem" aria-label="Directory listing pull request: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Directory listing pull request</span></div><p class="note">Next: submit our entry to the MCP servers list</p></div><div class="right"><span class="since">Waiting since Dec 2</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row waiting" role="listitem" aria-label="Verified-build and credibility fixes: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Verified-build and credibility fixes</span></div><p class="note">Next: private verified build, then the other fixes</p></div><div class="right"><span class="since">Waiting since Dec 1</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row waiting" role="listitem" aria-label="Automated test failures on main: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Automated test failures on main</span></div><p class="note">Next: fix the failing tests on main</p></div><div class="right"><span class="since">Waiting since Dec 2</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row done" role="listitem" aria-label="Product photo upload: done"><div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="txt"><div class="name"><span>Product photo upload</span></div><p class="note">Shipped: photo upload is live on GotSOL.app</p></div><div class="right"></div></div></div></section></div></div><div class="legend"><span><i style="background:var(--amber)"></i>Waiting on developer</span><span><i style="background:var(--rose)"></i>Needs CEO decision</span><span><i style="background:var(--lilac)"></i>In review</span><span><i style="background:var(--green)"></i>Done today</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="prev" href="../toly/">&#8249; Toly</a><a href="../">SITREP home</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script><script>(function(){var d=document,r=d.documentElement;r.classList.add('js');
-var tabs=[].slice.call(d.querySelectorAll('[role=tab]')),panes=[].slice.call(d.querySelectorAll('.pane')),side=d.getElementById('devside');
+<main class="stage dev"><div class="head"><img src="../assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><div class="dev-title"><h2>Developer — Pending</h2><div class="tabs" role="tablist" aria-label="Product" data-default="gsapp"><a role="tab" id="tab-gs" href="#gs" data-k="gs" aria-controls="pane-gs" aria-selected="false" tabindex="-1"><span class="tl">GS</span><span class="tsub">GotSOLpay</span></a><a role="tab" id="tab-gsapp" href="#gsapp" data-k="gsapp" aria-controls="pane-gsapp" aria-selected="true" tabindex="0"><span class="tl">GSapp</span><span class="tsub">GotSOL.app</span><span class="tbadge" aria-label="6 open"><i>&#9679;</i>6</span></a></div></div><div class="sub" id="devside" data-gs="0" data-gsapp="6" data-ceo-gs="0" data-ceo-gsapp="1" data-upd="Updated Dec 4, 2:44 PM CT"><p class="main" id="devhead"><b>6 open</b> &middot; <em>1 needs your call</em></p><p class="side">No rush &middot; Updated <span class="when">Dec 4, 2:44 PM CT</span></p></div><div class="body"><div class="panes"><section class="pane" id="pane-gs" data-k="gs" role="tabpanel" aria-labelledby="tab-gs" data-off><h3 class="ph">GotSOLpay <span>merchant brand</span></h3><div class="rows"><div class="empty" role="status"><p class="et">Nothing pending</p><p class="en">No rush. Nothing is waiting on the developer for GotSOLpay right now.</p></div></div></section><section class="pane" id="pane-gsapp" data-k="gsapp" role="tabpanel" aria-labelledby="tab-gsapp"><h3 class="ph">GotSOL.app <span>agent brand</span></h3><div class="dev-cols" aria-hidden="true"><span>Item</span><span>Since</span><span>Status</span></div><div class="rows" role="list"><div class="row waiting" role="listitem" aria-label="Fix AI-agent tool calls (MCP): waiting on developer"><div class="txt"><div class="name">Fix AI-agent tool calls (MCP)</div><p class="note">Next: fix the setting so agents can run the tools</p></div><div class="since">Dec 2</div><div class="st"><i></i>Waiting</div></div><div class="row waiting" role="listitem" aria-label="PayAI directory listing: waiting on developer"><div class="txt"><div class="name">PayAI directory listing</div><p class="note">Next: connect the PayAI payment network</p></div><div class="since">Dec 1</div><div class="st"><i></i>Waiting</div></div><div class="row ceo" role="listitem" aria-label="Coinbase directory listing: needs CEO decision"><div class="txt"><div class="name">Coinbase directory listing</div><p class="note">Needs a go/no-go on using our Coinbase developer key</p></div><div class="since">Dec 1</div><div class="st"><i></i>Your call</div></div><div class="row waiting" role="listitem" aria-label="Directory listing pull request: waiting on developer"><div class="txt"><div class="name">Directory listing pull request</div><p class="note">Next: submit our entry to the MCP servers list</p></div><div class="since">Dec 2</div><div class="st"><i></i>Waiting</div></div><div class="row waiting" role="listitem" aria-label="Verified-build and credibility fixes: waiting on developer"><div class="txt"><div class="name">Verified-build and credibility fixes</div><p class="note">Next: private verified build, then the other fixes</p></div><div class="since">Dec 1</div><div class="st"><i></i>Waiting</div></div><div class="row waiting" role="listitem" aria-label="Automated test failures on main: waiting on developer"><div class="txt"><div class="name">Automated test failures on main</div><p class="note">Next: fix the failing tests on main</p></div><div class="since">Dec 2</div><div class="st"><i></i>Waiting</div></div><div class="row done" role="listitem" aria-label="Product photo upload: done today"><div class="txt"><div class="name">Product photo upload</div><p class="note">Shipped: photo upload is live on GotSOL.app</p></div><div class="since">Dec 4</div><div class="st"><i></i>Done today</div></div></div></section></div></div><div class="legend"><span><i class="wait"></i>Waiting on developer</span><span><i class="ceo"></i>Needs CEO decision</span><span><i class="review"></i>In review</span><span><i class="done"></i>Done today</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="prev" href="../toly/">&#8249; Toly</a><a href="../">SITREP home</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script><script>(function(){var d=document,r=d.documentElement;r.classList.add('js');
+var tabs=[].slice.call(d.querySelectorAll('[role=tab]')),panes=[].slice.call(d.querySelectorAll('.pane')),side=d.getElementById('devside'),head=d.getElementById('devhead');
 function sel(k,focus){tabs.forEach(function(t){var on=t.getAttribute('data-k')===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
 panes.forEach(function(p){p.hidden=p.getAttribute('data-k')!==k;});
-if(side){var n=side.getAttribute('data-'+k)|0,nm=k==='gs'?'GS':'GSapp';var c=side.getAttribute('data-ceo-'+k)|0;side.innerHTML='<b>'+n+' open</b>'+(c?' &middot; <em>'+c+' need'+(c>1?'':'s')+' CEO decision</em>':'')+' &middot; no rush &middot; '+side.getAttribute('data-upd');}}
+if(head&&side){var n=side.getAttribute('data-'+k)|0,c=side.getAttribute('data-ceo-'+k)|0;head.innerHTML=n?('<b>'+n+' open</b>'+(c?' &middot; <em>'+c+' need'+(c===1?'s':'')+' your call</em>':'')):'All clear';}}
 function fromHash(){var h=(location.hash||'').replace('#','');return h==='gs'||h==='gsapp'?h:null;}
 tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();var k=t.getAttribute('data-k');sel(k);if(history.replaceState)history.replaceState(null,'','#'+k);});
 t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n.getAttribute('data-k'),true);}});});
