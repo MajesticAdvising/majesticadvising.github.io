@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <style>
 :root{--bg:#0B1022;--ink:#fff;--muted:#D7DDE8;--cyan:#22D1F8;--mint:#89F8CB;--lilac:#DAC0FF;--purple:#8C6EFF;--teal:#39D0D8;
---slide:#0C0B18;--row:#1C1C1C;--green:#3DDC84;--amber:#FFB020;--panel:#0D141D}
+--slide:#0C0B18;--row:#1C1C1C;--green:#3DDC84;--amber:#FFB020;--panel:#0D141D;--rose:#FF7AB6}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:min(1vw,1.7778vh)}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
@@ -60,6 +60,11 @@ a.dbtn:hover{background:var(--teal);color:var(--bg)}
 .dbtn.off{opacity:.22;border-style:dashed;cursor:default}
 .sub .side a{font-size:1.7rem;padding:.2rem .8rem;border:.15rem solid var(--cyan);border-radius:.6rem;margin-left:.4rem;white-space:nowrap}
 @media (min-aspect-ratio:1/1) and (min-width:701px){
+.rows.tight{gap:.22rem}
+.tight .row{padding:.02rem 1.1rem .02rem 1.6rem;grid-template-columns:3.2rem 1fr auto;gap:1rem}
+.tight .mark{width:2.7rem;height:2.7rem;min-height:2.7rem;align-self:center;font-size:1.3rem;line-height:.6}.tight .mark svg{width:1.9rem;height:1.9rem}
+.tight .pending .mark{font-size:1.9rem;line-height:1;padding-bottom:.45rem}
+.tight .name{font-size:1.95rem;line-height:1.1}.tight .note{font-size:1.35rem;margin:0}.tight .since{font-size:1.6rem}.tight .pill{font-size:1.3rem;padding:.25rem .8rem}
 .rows.dense{gap:.35rem}
 .dense .row{padding:.1rem 1.1rem .1rem 1.6rem;grid-template-columns:3rem 1fr auto;gap:1rem}
 .dense .mark{width:2.8rem;height:2.8rem}.dense .mark svg{width:1.8rem;height:1.8rem}
@@ -86,6 +91,11 @@ html:not(.js) body:has(.stage.dev){overflow:auto;align-items:flex-start}html:not
 .empty{flex:1;display:flex;align-items:center;gap:1.6rem;background:var(--row);border-radius:.9rem;padding:1rem 2rem 1rem 2.5rem;position:relative;overflow:hidden;--stripe:var(--green)}
 .empty .mark{background:var(--green);color:#0B1022;width:5rem;height:5rem}.empty .mark svg{width:3rem;height:3rem}
 .et{margin:0;font-size:3rem;font-weight:900}.en{margin:.3rem 0 0;font-size:1.9rem;font-weight:600;color:var(--muted)}
+.row.ceo{--stripe:var(--rose)}
+.ceo .mark{background:rgba(255,122,182,.14);border:.2rem solid var(--rose);color:var(--rose)}.ceo .mark svg{width:2.1rem;height:2.1rem}
+.pill.ceo{background:rgba(255,122,182,.14);color:var(--rose);border:.15rem solid var(--rose)}
+.sub .side em{font-style:normal;color:var(--rose);font-weight:800}
+.tile .s2{font-size:1.9rem;font-weight:800;color:var(--rose);margin-top:.2rem}
 .row.scheduled{--stripe:#5B7FA6}
 .scheduled .mark{background:rgba(91,127,166,.16);border:.2rem solid #7FA3CC;color:#BBD3EE}
 .scheduled .mark svg{width:2.3rem;height:2.3rem}
@@ -149,6 +159,6 @@ a.tile:hover{background:#242424}
 </style>
 </head>
 <body>
-<main class="stage"><div class="head"><img src="assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><h1>SITREP</h1><div class="sub"><p class="main">Daily checks &middot; Fri Dec 4, 2026</p><p class="side">Updated Dec 4, 2:44 PM CT</p></div><div class="tiles"><a class="tile" href="content/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Content — Daily<small>Posts and links</small></div><div class="s">4 of 4 posted</div></a><a class="tile" href="chuck/"><span class="badge">1</span><div class="t">Chuck — Daily Checks<small>AI COO routines</small></div><div class="s warn">5 of 6 done &middot; 1 not seen &middot; 3 later</div></a><a class="tile" href="cipher/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Cipher — Daily Checks<small>Security</small></div><div class="s">5 of 5 done</div></a><a class="tile" href="toly/"><span class="badge">1</span><div class="t">Toly — Daily Checks<small>Solana dev docs &amp; tools</small></div><div class="s warn">5 of 6 done &middot; 1 not seen</div></a><a class="tile" href="developer/"><span class="badge">6</span><div class="t">Developer — Pending<small>GotSOL developer</small></div><div class="s warn">6 open &middot; no rush</div></a></div><div class="legend"><span><i style="background:var(--green)"></i>Done today</span><span><i style="background:var(--amber)"></i>Not seen today</span><span><i style="background:var(--lilac)"></i>Draft</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="next" href="content/">Content &#8250;</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script>
+<main class="stage"><div class="head"><img src="assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><h1>SITREP</h1><div class="sub"><p class="main">Daily checks &middot; Fri Dec 4, 2026</p><p class="side">Updated Dec 4, 2:44 PM CT</p></div><div class="tiles"><a class="tile" href="content/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Content — Daily<small>Posts and links</small></div><div><div class="s">4 of 4 posted</div></div></a><a class="tile" href="chuck/"><span class="badge">1</span><div class="t">Chuck — Daily Checks<small>AI COO routines</small></div><div><div class="s warn">5 of 6 done &middot; 1 not seen &middot; 3 later</div></div></a><a class="tile" href="cipher/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Cipher — Daily Checks<small>Security</small></div><div><div class="s">5 of 5 done</div></div></a><a class="tile" href="toly/"><span class="badge">1</span><div class="t">Toly — Daily Checks<small>Solana dev docs &amp; tools</small></div><div><div class="s warn">5 of 6 done &middot; 1 not seen</div></div></a><a class="tile" href="developer/"><span class="badge">7</span><div class="t">Developer — Pending<small>GotSOL developer</small></div><div><div class="s warn">7 open &middot; no rush</div><div class="s2">1 needs your call</div></div></a></div><div class="legend"><span><i style="background:var(--green)"></i>Done today</span><span><i style="background:var(--amber)"></i>Not seen today</span><span><i style="background:var(--lilac)"></i>Draft</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="next" href="content/">Content &#8250;</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script>
 </body>
 </html>
