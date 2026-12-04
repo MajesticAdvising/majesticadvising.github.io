@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SITREP</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#0B1022;--ink:#fff;--muted:#D7DDE8;--cyan:#22D1F8;--mint:#89F8CB;--lilac:#DAC0FF;--purple:#8C6EFF;--teal:#39D0D8;
+--slide:#0C0B18;--row:#1C1C1C;--green:#3DDC84;--amber:#FFB020;--panel:#0D141D}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:min(1vw,1.7778vh)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;
+background:radial-gradient(ellipse 90% 70% at 50% -10%,rgba(140,110,255,.28) 0%,rgba(11,16,34,0) 65%),linear-gradient(180deg,#15102C 0%,var(--bg) 72%)}
+a{color:var(--cyan);font-weight:800;text-decoration:none}
+a:focus-visible{outline:.2rem solid var(--cyan);outline-offset:.2rem}
+.stage{width:100rem;height:56.25rem;background:var(--slide);border:.18rem solid var(--purple);border-radius:1.1rem;
+box-shadow:0 0 0 1px rgba(140,110,255,.14),0 .5rem 2rem rgba(140,110,255,.22);padding:1.5rem 2.6rem 1.1rem;display:flex;flex-direction:column;position:relative}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem}
+.head img{display:block;width:13.5rem;height:auto}
+.kick{margin:0;font-size:1.7rem;font-weight:800;color:var(--mint);letter-spacing:.03em}
+h1,h2{margin:0;padding-bottom:.6rem;border-bottom:.2rem solid var(--purple);font-size:4rem;line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 2rem;margin:.9rem 0 .9rem;padding:.6rem 1.6rem;background:var(--panel);border:.18rem solid var(--teal);border-radius:1rem}
+.sub .main{margin:0;font-size:2.3rem;font-weight:900;color:var(--mint)}
+.sub .side{margin:0;font-size:1.7rem;font-weight:700;text-align:right;color:var(--muted)}
+.sub .side b{color:#fff}
+.body{display:flex;gap:1.6rem;flex:1;min-height:0}
+.rows{flex:1;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.row{display:grid;grid-template-columns:4.2rem 1fr auto;align-items:center;gap:1.3rem;background:var(--row);border-radius:.9rem;padding:.3rem 1.3rem;flex:1;min-height:0;border-left:.5rem solid transparent}
+.row.done{border-left-color:var(--green)}.row.pending{border-left-color:var(--amber)}.row.draft{border-left-color:var(--lilac)}
+.mark{width:3.6rem;height:3.6rem;flex:none;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mark svg{width:2.3rem;height:2.3rem}
+.done .mark{background:var(--green);color:#0B1022}
+.pending .mark{background:rgba(255,176,32,.16);border:.2rem solid var(--amber);color:var(--amber);font-size:2.4rem;font-weight:900}
+.draft .mark{background:rgba(218,192,255,.12);border:.2rem dashed var(--lilac);color:var(--lilac);font-size:2.4rem;font-weight:900;padding-bottom:.5rem}
+.txt{min-width:0}
+.name{display:flex;align-items:center;gap:.8rem;font-size:2.25rem;font-weight:800;line-height:1.15}
+.name .ico{width:2.1rem;height:2.1rem;flex:none;color:#fff}.name .ico svg{width:100%;height:100%;display:block}
+.note{margin:.1rem 0 0;font-size:1.45rem;font-weight:600;color:var(--muted);line-height:1.2}
+.right{display:flex;align-items:center;gap:1.1rem;justify-content:flex-end;text-align:right}
+.time{font-size:1.9rem;font-weight:800;color:var(--mint);white-space:nowrap}
+.pending .time{color:var(--amber)}
+.pill{font-size:1.45rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .9rem;border-radius:.6rem;white-space:nowrap}
+.pill.pending{background:rgba(255,176,32,.16);color:var(--amber);border:.15rem solid var(--amber)}
+.pill.draft{background:rgba(218,192,255,.12);color:var(--lilac);border:.15rem solid var(--lilac)}
+.row.waiting{border-left-color:var(--amber)}.row.review{border-left-color:var(--lilac)}.row.blocked{border-left-color:var(--purple)}
+.waiting .mark{background:rgba(255,176,32,.16);border:.2rem solid var(--amber);color:var(--amber);font-size:2.4rem;font-weight:900;padding-bottom:.5rem}
+.review .mark{background:rgba(218,192,255,.12);border:.2rem solid var(--lilac);color:var(--lilac);font-size:2.4rem;font-weight:900}
+.blocked .mark{background:rgba(140,110,255,.2);border:.2rem solid var(--purple);color:var(--lilac);font-size:1.5rem;font-weight:900;letter-spacing:-.1rem}
+.since{font-size:1.75rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.pill.waiting{background:rgba(255,176,32,.16);color:var(--amber);border:.15rem solid var(--amber)}
+.pill.review{background:rgba(218,192,255,.12);color:var(--lilac);border:.15rem solid var(--lilac)}
+.pill.blocked{background:rgba(140,110,255,.25);color:#fff;border:.15rem solid var(--purple)}
+.open{font-size:1.8rem;padding:.4rem 1.1rem;border:.18rem solid var(--cyan);border-radius:.7rem;white-space:nowrap}
+.open:hover{background:var(--cyan);color:var(--bg)}
+.routine{width:30rem;flex:none;background:var(--panel);border:.18rem solid var(--purple);border-radius:1rem;padding:1.2rem 1.5rem}
+.routine h3{margin:0 0 .8rem;font-size:2.2rem;font-weight:900;color:var(--mint)}
+.routine ol{margin:0;padding-left:2.2rem;font-size:1.85rem;line-height:1.3;font-weight:700}
+.routine li{margin-bottom:.9rem}
+.routine li::marker{color:var(--cyan);font-weight:900}
+.legend{display:flex;gap:1.6rem;align-items:center;font-size:1.35rem;color:var(--muted);font-weight:700;margin-top:.5rem}
+.legend i{display:inline-block;width:1.2rem;height:1.2rem;border-radius:50%;margin-right:.45rem;vertical-align:-.1rem}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;font-size:1.45rem;color:var(--muted);font-weight:700}
+.nav{display:flex;gap:1.2rem}
+.nav a{padding:.25rem 1rem;border:.15rem solid var(--purple);border-radius:.6rem;font-size:1.5rem;color:var(--lilac)}
+.nav a:hover{background:var(--purple);color:#fff}
+/* index tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:1fr 1fr;gap:1.4rem 1.8rem;flex:1;min-height:0;margin-top:.4rem}
+.tile{display:flex;flex-direction:column;justify-content:space-between;background:var(--row);border:.2rem solid var(--cyan);border-radius:1.1rem;padding:1.3rem 2rem 1.2rem;color:#fff;position:relative}
+.tile:nth-child(2){border-color:var(--purple)}.tile:nth-child(3){border-color:var(--teal)}.tile:nth-child(4){border-color:var(--lilac)}
+a.tile:hover{background:#242424}
+.tile .t{font-size:2.9rem;font-weight:900;line-height:1.1;letter-spacing:-.01em;padding-right:4.8rem}
+.tile .t small{display:block;margin-top:.3rem;font-size:1.8rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.tile .s{font-size:2.1rem;font-weight:800;color:var(--mint)}
+.tile .s.warn{color:var(--amber)}
+.badge{position:absolute;top:1.3rem;right:1.4rem;min-width:3.6rem;height:3.6rem;border-radius:1.8rem;background:var(--amber);color:#0B1022;font-size:2.2rem;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 .7rem}
+.badge.ok{background:var(--green)}.badge svg{width:2.3rem;height:2.3rem}
+.soon{opacity:.75}
+@media (max-aspect-ratio:1/1),(max-width:700px){
+ html{font-size:clamp(9px,2.7vw,15px)}
+ html,body{height:auto;min-height:100%}
+ body{display:block;overflow:auto;padding:.8rem}
+ .stage{width:auto;height:auto;padding:1.6rem 1.6rem 1.2rem}
+ .head img{width:16rem}.kick{font-size:1.9rem}
+ h1,h2{font-size:3.6rem}
+ .sub{padding:.9rem 1.2rem}.sub .main{font-size:2.5rem}.sub .side{text-align:left;font-size:1.8rem}
+ .body{flex-direction:column}
+ .row{grid-template-columns:3.6rem 1fr;gap:1rem;padding:1rem 1.1rem;flex:none}
+ .mark{width:3.4rem;height:3.4rem}
+ .name{font-size:2.4rem}.note{font-size:1.8rem}
+ .right{grid-column:2;justify-content:flex-start;flex-wrap:wrap;text-align:left}
+ .time{font-size:2rem}.pill{font-size:1.6rem}.open{font-size:2.1rem;padding:.5rem 1.2rem}
+ .routine{width:auto}.routine h3{font-size:2.5rem}.routine ol{font-size:2.1rem}
+ .legend{flex-wrap:wrap;gap:.4rem 1.2rem;font-size:1.5rem}
+ .foot{font-size:1.7rem;flex-wrap:wrap;gap:.8rem}.nav a{font-size:1.9rem}
+ .tiles{grid-template-columns:1fr;grid-template-rows:none}
+ .tile{padding:1.6rem}.tile .t{font-size:3.2rem}.tile .t small{font-size:2rem}.tile .s{font-size:2.3rem;margin-top:1rem}
+}
+</style>
+</head>
+<body>
+<main class="stage"><div class="head"><img src="../assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><h2>Developer — Pending</h2><div class="sub"><p class="main">GotSOL developer &middot; Fri Dec 4, 2026</p><p class="side"><b>6 open</b> &middot; no rush &middot; Updated Dec 4, 2:17 PM CT</p></div><div class="body"><div class="rows" role="list"><div class="row waiting" role="listitem" aria-label="Fix AI-agent tool calls (MCP): waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Fix AI-agent tool calls (MCP)</span></div><p class="note">Agents can list the tools but not run them yet</p></div><div class="right"><span class="since">Waiting since Dec 2</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row blocked" role="listitem" aria-label="Payment-directory listings (facilitator setup): blocked"><div class="mark">II</div><div class="txt"><div class="name"><span>Payment-directory listings (facilitator setup)</span></div><p class="note">Two integrations; one needs a decision first</p></div><div class="right"><span class="since">Since Dec 1</span><span class="pill blocked">Blocked</span></div></div><div class="row waiting" role="listitem" aria-label="Directory listing pull request: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Directory listing pull request</span></div><p class="note">Open-source MCP servers list</p></div><div class="right"><span class="since">Waiting since Dec 2</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row waiting" role="listitem" aria-label="Verified-build and credibility fixes: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Verified-build and credibility fixes</span></div><p class="note">Private verified build first, then the rest</p></div><div class="right"><span class="since">Waiting since Dec 1</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row waiting" role="listitem" aria-label="Automated test failures on main: waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Automated test failures on main</span></div><p class="note">Same test suites failing; one new on latest push</p></div><div class="right"><span class="since">Waiting since Dec 2</span><span class="pill waiting">Waiting on developer</span></div></div><div class="row waiting" role="listitem" aria-label="Product photo upload (draft PR): waiting on developer"><div class="mark">&hellip;</div><div class="txt"><div class="name"><span>Product photo upload (draft PR)</span></div><p class="note">Draft with setup questions for him</p></div><div class="right"><span class="since">Waiting since Nov 18</span><span class="pill waiting">Waiting on developer</span></div></div></div></div><div class="legend"><span><i style="background:var(--amber)"></i>Waiting on developer</span><span><i style="background:var(--lilac)"></i>In review</span><span><i style="background:var(--purple)"></i>Blocked</span><span><i style="background:var(--green)"></i>Done today</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="prev" href="../toly/">&#8249; Toly</a><a href="../">SITREP home</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script>
+</body>
+</html>
