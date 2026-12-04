@@ -45,6 +45,34 @@ h1,h2{margin:0;padding-bottom:.6rem;border-bottom:.2rem solid var(--purple);font
 .pill{font-size:1.45rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .9rem;border-radius:.6rem;white-space:nowrap}
 .pill.pending{background:rgba(255,176,32,.16);color:var(--amber);border:.15rem solid var(--amber)}
 .pill.draft{background:rgba(218,192,255,.12);color:var(--lilac);border:.15rem solid var(--lilac)}
+.row.nolink{border-left-color:var(--lilac)}.row.none{border-left-color:#6B7385}.row.dup{border-left-color:var(--amber)}
+.nolink .mark{background:rgba(218,192,255,.12);border:.2rem solid var(--lilac);color:var(--lilac);font-size:2.4rem;font-weight:900;padding-bottom:.5rem}
+.none .mark{background:rgba(107,115,133,.18);border:.2rem solid #8A93A6;color:#C3CAD8;font-size:2.4rem;font-weight:900;padding-bottom:.2rem}
+.dup .mark{background:rgba(255,176,32,.12);border:.2rem dashed var(--amber);color:var(--amber);font-size:1.7rem;font-weight:900}
+.none .name{color:#E3E7F0}
+.pill.nolink{background:rgba(218,192,255,.12);color:var(--lilac);border:.15rem solid var(--lilac)}
+.pill.none{background:rgba(107,115,133,.2);color:#D3D9E6;border:.15rem solid #8A93A6}
+.pill.dup{background:rgba(255,176,32,.12);color:var(--amber);border:.15rem dashed var(--amber)}
+.dnav{display:flex;align-items:center;gap:1.2rem;min-width:0}
+.dbtn{width:4.4rem;height:4.4rem;flex:none;display:flex;align-items:center;justify-content:center;border:.18rem solid var(--teal);border-radius:.9rem;background:rgba(57,208,216,.1);color:var(--mint);font-size:3.4rem;font-weight:900;line-height:1;padding-bottom:.4rem}
+a.dbtn:hover{background:var(--teal);color:var(--bg)}
+.dbtn.off{opacity:.22;border-style:dashed;cursor:default}
+.sub .side a{font-size:1.7rem;padding:.2rem .8rem;border:.15rem solid var(--cyan);border-radius:.6rem;margin-left:.4rem;white-space:nowrap}
+@media (min-aspect-ratio:1/1) and (min-width:701px){
+.rows.dense{gap:.35rem}
+.dense .row{padding:.1rem 1.1rem;grid-template-columns:3rem 1fr auto;gap:1rem}
+.dense .mark{width:2.8rem;height:2.8rem}.dense .mark svg{width:1.8rem;height:1.8rem}
+.dense .done .mark svg{width:1.8rem;height:1.8rem}
+.dense .pending .mark{font-size:1.9rem}
+.dense .txt{display:flex;align-items:baseline;gap:1.2rem;min-width:0;flex-wrap:nowrap}
+.dense .name{font-size:2rem;white-space:nowrap}
+.dense .note{margin:0;font-size:1.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dense .time{font-size:1.7rem}.dense .pill{font-size:1.25rem;padding:.2rem .7rem}
+}
+.row.scheduled{border-left-color:#5B7FA6}
+.scheduled .mark{background:rgba(91,127,166,.16);border:.2rem solid #7FA3CC;color:#BBD3EE}
+.scheduled .mark svg{width:2.3rem;height:2.3rem}
+.pill.scheduled{background:rgba(91,127,166,.18);color:#C9DDF3;border:.15rem solid #7FA3CC}
 .row.waiting{border-left-color:var(--amber)}.row.review{border-left-color:var(--lilac)}.row.blocked{border-left-color:var(--purple)}
 .waiting .mark{background:rgba(255,176,32,.16);border:.2rem solid var(--amber);color:var(--amber);font-size:2.4rem;font-weight:900;padding-bottom:.5rem}
 .review .mark{background:rgba(218,192,255,.12);border:.2rem solid var(--lilac);color:var(--lilac);font-size:2.4rem;font-weight:900}
@@ -57,8 +85,8 @@ h1,h2{margin:0;padding-bottom:.6rem;border-bottom:.2rem solid var(--purple);font
 .open:hover{background:var(--cyan);color:var(--bg)}
 .routine{width:30rem;flex:none;background:var(--panel);border:.18rem solid var(--purple);border-radius:1rem;padding:1.2rem 1.5rem}
 .routine h3{margin:0 0 .8rem;font-size:2.2rem;font-weight:900;color:var(--mint)}
-.routine ol{margin:0;padding-left:2.2rem;font-size:1.85rem;line-height:1.3;font-weight:700}
-.routine li{margin-bottom:.9rem}
+.routine ol{margin:0;padding-left:2.2rem;font-size:1.7rem;line-height:1.28;font-weight:700}
+.routine li{margin-bottom:.7rem}
 .routine li::marker{color:var(--cyan);font-weight:900}
 .legend{display:flex;gap:1.6rem;align-items:center;font-size:1.35rem;color:var(--muted);font-weight:700;margin-top:.5rem}
 .legend i{display:inline-block;width:1.2rem;height:1.2rem;border-radius:50%;margin-right:.45rem;vertical-align:-.1rem}
@@ -67,11 +95,11 @@ h1,h2{margin:0;padding-bottom:.6rem;border-bottom:.2rem solid var(--purple);font
 .nav a{padding:.25rem 1rem;border:.15rem solid var(--purple);border-radius:.6rem;font-size:1.5rem;color:var(--lilac)}
 .nav a:hover{background:var(--purple);color:#fff}
 /* index tiles */
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:1fr 1fr;gap:1.4rem 1.8rem;flex:1;min-height:0;margin-top:.4rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1.4rem 1.6rem;flex:1;min-height:0;margin-top:.4rem}
 .tile{display:flex;flex-direction:column;justify-content:space-between;background:var(--row);border:.2rem solid var(--cyan);border-radius:1.1rem;padding:1.3rem 2rem 1.2rem;color:#fff;position:relative}
-.tile:nth-child(2){border-color:var(--purple)}.tile:nth-child(3){border-color:var(--teal)}.tile:nth-child(4){border-color:var(--lilac)}
+.tile:nth-child(2){border-color:var(--mint)}.tile:nth-child(3){border-color:var(--purple)}.tile:nth-child(4){border-color:var(--teal)}.tile:nth-child(5){border-color:var(--lilac)}
 a.tile:hover{background:#242424}
-.tile .t{font-size:2.9rem;font-weight:900;line-height:1.1;letter-spacing:-.01em;padding-right:4.8rem}
+.tile .t{font-size:2.5rem;font-weight:900;line-height:1.1;letter-spacing:-.01em;padding-right:4.8rem}
 .tile .t small{display:block;margin-top:.3rem;font-size:1.8rem;font-weight:700;color:var(--muted);letter-spacing:0}
 .tile .s{font-size:2.1rem;font-weight:800;color:var(--mint)}
 .tile .s.warn{color:var(--amber)}
@@ -85,6 +113,7 @@ a.tile:hover{background:#242424}
  .stage{width:auto;height:auto;padding:1.6rem 1.6rem 1.2rem}
  .head img{width:16rem}.kick{font-size:1.9rem}
  h1,h2{font-size:3.6rem}
+ .dbtn{width:5.6rem;height:5.6rem;font-size:4.6rem}.dnav{width:100%;justify-content:space-between}.dnav{gap:.6rem}.dnav .main{flex:1;text-align:center;font-size:2.1rem;line-height:1.15}.sub .side a{font-size:1.9rem;padding:.5rem 1rem}
  .sub{padding:.9rem 1.2rem}.sub .main{font-size:2.5rem}.sub .side{text-align:left;font-size:1.8rem}
  .body{flex-direction:column}
  .row{grid-template-columns:3.6rem 1fr;gap:1rem;padding:1rem 1.1rem;flex:none}
@@ -101,6 +130,6 @@ a.tile:hover{background:#242424}
 </style>
 </head>
 <body>
-<main class="stage"><div class="head"><img src="assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><h1>SITREP</h1><div class="sub"><p class="main">Daily checks &middot; Fri Dec 4, 2026</p><p class="side">Updated Dec 4, 2:17 PM CT</p></div><div class="tiles"><a class="tile" href="content/"><span class="badge">1</span><div class="t">Content — Daily<small>Posts and links</small></div><div class="s warn">3 of 4 posted &middot; 1 draft</div></a><a class="tile" href="cipher/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Cipher — Daily Checks<small>Security</small></div><div class="s">5 of 5 done</div></a><a class="tile" href="toly/"><span class="badge">1</span><div class="t">Toly — Daily Checks<small>Solana dev docs &amp; tools</small></div><div class="s warn">5 of 6 done &middot; 1 not seen</div></a><a class="tile" href="developer/"><span class="badge">6</span><div class="t">Developer — Pending<small>GotSOL developer</small></div><div class="s warn">6 open &middot; no rush</div></a></div><div class="legend"><span><i style="background:var(--green)"></i>Done today</span><span><i style="background:var(--amber)"></i>Not seen today</span><span><i style="background:var(--lilac)"></i>Draft</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="next" href="content/">Content &#8250;</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script>
+<main class="stage"><div class="head"><img src="assets/ma-wordmark-no-tagline-white.png" alt="Majestic Advising"><p class="kick">SITREP · Daily</p></div><h1>SITREP</h1><div class="sub"><p class="main">Daily checks &middot; Fri Dec 4, 2026</p><p class="side">Updated Dec 4, 2:17 PM CT</p></div><div class="tiles"><a class="tile" href="content/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Content — Daily<small>Posts and links</small></div><div class="s">4 of 4 posted</div></a><a class="tile" href="chuck/"><span class="badge">2</span><div class="t">Chuck — Daily Checks<small>AI COO routines</small></div><div class="s warn">4 of 6 done &middot; 2 not seen &middot; 3 later</div></a><a class="tile" href="cipher/"><span class="badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t">Cipher — Daily Checks<small>Security</small></div><div class="s">5 of 5 done</div></a><a class="tile" href="toly/"><span class="badge">1</span><div class="t">Toly — Daily Checks<small>Solana dev docs &amp; tools</small></div><div class="s warn">5 of 6 done &middot; 1 not seen</div></a><a class="tile" href="developer/"><span class="badge">6</span><div class="t">Developer — Pending<small>GotSOL developer</small></div><div class="s warn">6 open &middot; no rush</div></a></div><div class="legend"><span><i style="background:var(--green)"></i>Done today</span><span><i style="background:var(--amber)"></i>Not seen today</span><span><i style="background:var(--lilac)"></i>Draft</span></div><div class="foot"><span>Majestic Advising</span><div class="nav"><a id="next" href="content/">Content &#8250;</a></div></div></main><script>document.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':null;if(!t)return;var a=document.getElementById(t);if(a)location.href=a.href;});</script>
 </body>
 </html>
