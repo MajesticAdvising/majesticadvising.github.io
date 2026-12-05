@@ -1,108 +1,114 @@
 {
-  "fetched_at": "2026-12-03T12:27:23.099Z",
+  "fetched_at": "2026-12-05T03:31:12.459Z",
   "topics": {
     "overview": [
       {
-        "t": "Trump Family - Backed Crypto Token Crashes 50 % Overnight After Investors Already Lost 90 % of Its Value",
-        "u": "https://www.aol.com/articles/trumps-family-backed-crypto-token-150906000.html",
-        "d": "aol.com",
-        "s": "20261129T164500Z"
+        "t": "10 Stocks Having a Terrible Time on Wall Street",
+        "u": "https://www.insidermonkey.com/news/10-stocks-having-a-terrible-time-on-wall-street-1874019/",
+        "d": "insidermonkey.com",
+        "s": "20261204T033000Z"
       },
       {
-        "t": "Samsung Wallet Adds Sui as a Second Supported USDC Network for U . S . Galaxy Users",
-        "u": "https://econotimes.com/Samsung-Wallet-Adds-Sui-as-a-Second-Supported-USDC-Network-for-U-S-Galaxy-Users-1781511",
-        "d": "econotimes.com",
-        "s": "20261129T164500Z"
+        "t": "Investors Are Pulling the Plug on Circle Internet ( CRCL ) ",
+        "u": "https://www.insidermonkey.com/news/investors-are-pulling-the-plug-on-circle-internet-crcl-1874025/",
+        "d": "insidermonkey.com",
+        "s": "20261204T033000Z"
       },
       {
-        "t": "Trump Family - Backed WLFI Token Plunges 50 % Overnight After Losing More Than 90 % of Its Peak Value",
-        "u": "https://radaronline.com/p/trumps-family-backed-crypto-crashes-overnight-investors-lost-value/",
-        "d": "radaronline.com",
-        "s": "20261129T163000Z"
+        "t": "TRON Academy and Blockchain Chicago Host Workshop on Decentralized Finance, Stablecoins and the Justin Sun Prize",
+        "u": "https://www.thesudburystar.com/press-releases/newsfile/tron-academy-and-blockchain-chicago-host-workshop-on-decentralized-finance-stablecoins-and-the-justin-sun-prize/",
+        "d": "thesudburystar.com",
+        "s": "20261204T033000Z"
       },
       {
-        "t": "How North Korea built the world best army of hackers",
-        "u": "https://kesq.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
-        "d": "kesq.com",
-        "s": "20261129T134500Z"
-      },
-      {
-        "t": "Bitcoin Posts $46 . 59 Million in Token Outflows as Brazilian Real Leads Fiat Inflows",
-        "u": "https://econotimes.com/Bitcoin-Posts-46-59-Million-in-Token-Outflows-as-Brazilian-Real-Leads-Fiat-Inflows-1781494",
-        "d": "econotimes.com",
-        "s": "20261129T133000Z"
-      },
-      {
-        "t": "The Biggest Money In The World Is Quietly Buying The Gold Crash",
-        "u": "http://www.zerohedge.com/markets/biggest-money-world-quietly-buying-gold-crash",
-        "d": "zerohedge.com",
-        "s": "20261129T133000Z"
-      },
-      {
-        "t": "Decentralized Exchange Volume Falls 17 . 71 % to $5 . 3 Billion on Nov . 28 ( UTC ) ",
-        "u": "https://econotimes.com/Decentralized-Exchange-Volume-Falls-17-71-to-5-3-Billion-on-Nov-28-UTC-1781485",
-        "d": "econotimes.com",
-        "s": "20261129T133000Z"
-      },
-      {
-        "t": "How North Korea built the world best army of hackers - LocalNews8 . com",
-        "u": "https://localnews8.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
-        "d": "localnews8.com",
-        "s": "20261129T123000Z"
-      },
-      {
-        "t": "Binance Sets Out Evolution into Global Financial Platform with Hong Kong Equities, Expanded AI Tools, Wider Payment Reach and a Broader Creator Ecosystem",
-        "u": "http://www.vietnamtribune.com/news/279472345/binance-sets-out-evolution-into-global-financial-platform-with-hong-kong-equities-expanded-ai-tools-wider-payment-reach-and-a-broader-creator-ecosystem",
-        "d": "vietnamtribune.com",
-        "s": "20261129T103000Z"
-      },
-      {
-        "t": "Trump crypto venture faces sell - off and investor revolt",
-        "u": "https://thearabianpost.com/trump-crypto-venture-faces-sell-off-and-investor-revolt/",
-        "d": "thearabianpost.com",
-        "s": "20261129T101500Z"
-      },
-      {
-        "t": "XRP Ledger validators back native lending protocol",
-        "u": "https://thearabianpost.com/xrp-ledger-validators-back-native-lending-protocol/",
-        "d": "thearabianpost.com",
-        "s": "20261129T101500Z"
-      },
-      {
-        "t": "Zhao sees crypto rout approaching its lowest point",
-        "u": "https://thearabianpost.com/zhao-sees-crypto-rout-approaching-its-lowest-point/",
-        "d": "thearabianpost.com",
-        "s": "20261129T101500Z"
-      },
-      {
-        "t": "Tether buys $10 million of Bitdeer shares, lifting stake to 17 . 9 % ",
-        "u": "https://www.valuewalk.com/tether-buys-10-million-bitdeer-shares-stake-17-9/",
-        "d": "valuewalk.com",
-        "s": "20261129T091500Z"
-      },
-      {
-        "t": "Binance widens stock trading in push into traditional finance",
-        "u": "https://www.thehindubusinessline.com/markets/binance-widens-stock-trading-in-push-into-traditional-finance/article71757064.ece",
-        "d": "thehindubusinessline.com",
-        "s": "20261129T071500Z"
-      },
-      {
-        "t": "Binance to offer trading in over 1, 000 Hong Kong stocks, ETFs from Dec 1",
-        "u": "https://www.business-standard.com/markets/cryptocurrency/binance-to-offer-trading-in-over-1-000-hong-kong-stocks-etfs-from-dec-1-126112900153_1.html",
-        "d": "business-standard.com",
-        "s": "20261129T054500Z"
-      },
-      {
-        "t": "KuCoin delists Monero : XMR liquidity drain reaches top venue",
-        "u": "https://www.forexcrunch.com/blog/2026/11/29/kucoin-delists-monero-xmr-liquidity-drain-nov-2026/",
+        "t": "USDC dominates EU stablecoins while euro tokens hold 1 % ",
+        "u": "https://www.forexcrunch.com/blog/2026/12/04/usdc-dominates-eu-stablecoins-euro-tokens-one-percent-eba/",
         "d": "forexcrunch.com",
-        "s": "20261129T041500Z"
+        "s": "20261204T013000Z"
       },
       {
-        "t": "Where Could Stellar ( XLM ) Be in 10 Years ? ",
-        "u": "https://247wallst.com/investing/cryptocurrency/2026/11/28/where-could-stellar-xlm-be-in-10-years/",
-        "d": "247wallst.com",
-        "s": "20261128T221500Z"
+        "t": "World Liberty - Linked Dolomite Pool Drained as WLFI Tumbles, USD1 Briefly Loses Peg – NaturalNews . com",
+        "u": "https://www.naturalnews.com/2026-12-01-world-liberty-linked-dolomite-pool-drained-wlfi-tumbles.html",
+        "d": "naturalnews.com",
+        "s": "20261202T053000Z"
+      },
+      {
+        "t": "CZR Exchange Plans Full Website and Mobile App Redesign for 2027 After Expanding Beyond Trading in 2026",
+        "u": "http://www.singaporestar.com/news/279478300/czr-exchange-plans-full-website-and-mobile-app-redesign-for-2027-after-expanding-beyond-trading-in-2026",
+        "d": "singaporestar.com",
+        "s": "20261202T043000Z"
+      },
+      {
+        "t": "Fed Signals Potential Delay in GENIUS Act Rulemaking",
+        "u": "https://cointelegraph.com/news/feds-bowman-warns-stablecoin-rules-may-miss-genius-act-start-date",
+        "d": "cointelegraph.com",
+        "s": "20261202T033000Z"
+      },
+      {
+        "t": "Bitcoin Rebound Has Yet to Confirm a Broader Trend Reversal, Cloud Says",
+        "u": "https://econotimes.com/Bitcoin-Rebound-Has-Yet-to-Confirm-a-Broader-Trend-Reversal-Cloud-Says-1782420",
+        "d": "econotimes.com",
+        "s": "20261202T033000Z"
+      },
+      {
+        "t": "Binance plans cross - border transfers in select African markets – Ghanamma . com",
+        "u": "https://www.ghanamma.com/2026/12/01/binance-plans-cross-border-transfers-in-select-african-markets/",
+        "d": "ghanamma.com",
+        "s": "20261201T223000Z"
+      },
+      {
+        "t": "Fed Bowman Says Final Big - Bank Capital Rules Are Due by Year - End, Though No Vote Date Is Set",
+        "u": "https://www.latintimes.com/fed-basel-iii-gsib-surcharge-proposals-finalization-602058",
+        "d": "latintimes.com",
+        "s": "20261201T213000Z"
+      },
+      {
+        "t": "World Liberty crypto token plummets, investor losses hit $1 . 8 billion",
+        "u": "https://www.jamestownsun.com/news/national/world-liberty-crypto-token-plummets-investor-losses-hit-1-8-billion",
+        "d": "jamestownsun.com",
+        "s": "20261201T063000Z"
+      },
+      {
+        "t": "Doubt swirls as stitched - up Don Jr . blames his gashed face on  fight with a door  ",
+        "u": "https://www.rawstory.com/donald-trump-jr-2678578989/",
+        "d": "rawstory.com",
+        "s": "20261201T043000Z"
+      },
+      {
+        "t": "USD1 Depeg Tests Gate Next - Day Redemptions",
+        "u": "https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time",
+        "d": "cointelegraph.com",
+        "s": "20261201T033000Z"
+      },
+      {
+        "t": "Bitcoin Hit $58K On  AI Broke Encryption  Panic ; Then Anthropic Released The Papers : Nothing Was Broken",
+        "u": "http://www.zerohedge.com/crypto/bitcoin-hit-58k-ai-broke-encryption-panic-then-anthropic-released-papers-nothing-was-broken",
+        "d": "zerohedge.com",
+        "s": "20261201T033000Z"
+      },
+      {
+        "t": "Sky Token Sale Frees Up Funds for stUSDS Withdrawals",
+        "u": "https://cointelegraph.com/news/galaxy-leads-103m-sky-token-deal-to-repay-sky-co-founders-debt",
+        "d": "cointelegraph.com",
+        "s": "20261201T033000Z"
+      },
+      {
+        "t": "Donald Trump Crypto Venture Takes Big Hit Days After Investor Dinner",
+        "u": "https://www.aol.com/articles/donald-trump-crypto-venture-takes-200254000.html",
+        "d": "aol.com",
+        "s": "20261130T214500Z"
+      },
+      {
+        "t": "CZR Pay Launches on iPhone, Joining Android, With Free Virtual Cards for Eligible U . S . Customers",
+        "u": "http://www.pittsburghstar.com/news/279475634/czr-pay-launches-on-iphone-joining-android-with-free-virtual-cards-for-eligible-us-customers",
+        "d": "pittsburghstar.com",
+        "s": "20261130T214500Z"
+      },
+      {
+        "t": "PYMNTS | USD1 Slide Shows Stablecoins Can Cost Corporate Treasurers",
+        "u": "https://www.pymnts.com/cryptocurrency/2026/usd1s-slide-to-94-cents-shows-what-stablecoins-can-cost-corporate-treasurers/",
+        "d": "pymnts.com",
+        "s": "20261130T213000Z"
       }
     ],
     "banks": [
@@ -347,18 +353,6 @@
         "u": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-november-27-2026/",
         "d": "riotimesonline.com",
         "s": "20261128T014500Z"
-      },
-      {
-        "t": "Finery Markets & LINK expand stablecoin pricing access",
-        "u": "https://cfotech.news/story/finery-markets-link-expand-stablecoin-pricing-access",
-        "d": "cfotech.news",
-        "s": "20261127T203000Z"
-      },
-      {
-        "t": "Firm Calls for Stronger Financial Connectivity to Unlock Cross - border Payments – THISDAYLIVE",
-        "u": "https://www.thisdaylive.com/2026/11/26/firm-calls-for-stronger-financial-connectivity-to-unlock-cross-border-payments/",
-        "d": "thisdaylive.com",
-        "s": "20261126T033000Z"
       }
     ],
     "public": [
