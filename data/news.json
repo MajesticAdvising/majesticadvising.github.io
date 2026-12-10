@@ -1,7 +1,19 @@
 {
-  "fetched_at": "2026-12-09T06:35:16.153Z",
+  "fetched_at": "2026-12-10T00:43:21.076Z",
   "topics": {
     "overview": [
+      {
+        "t": "WeFetch AI Corp . Tops 100M in Monthly AI Agent Traffic",
+        "u": "http://www.australiannews.net/news/279493865/wefetch-ai-corp-tops-100m-in-monthly-ai-agent-traffic",
+        "d": "australiannews.net",
+        "s": "20261209T234500Z"
+      },
+      {
+        "t": "Asia Pacific Consumers Shop Smarter, Welcome New Technologies in the Shopping Season : Visa Holiday Spending Shift Survey",
+        "u": "http://www.laosnews.net/news/279492401/asia-pacific-consumers-shop-smarter-welcome-new-technologies-in-the-shopping-season-visa-holiday-spending-shift-survey",
+        "d": "laosnews.net",
+        "s": "20261209T063000Z"
+      },
       {
         "t": "10 Stocks Having a Terrible Time on Wall Street",
         "u": "https://www.insidermonkey.com/news/10-stocks-having-a-terrible-time-on-wall-street-1874019/",
@@ -91,27 +103,15 @@
         "u": "https://cointelegraph.com/news/galaxy-leads-103m-sky-token-deal-to-repay-sky-co-founders-debt",
         "d": "cointelegraph.com",
         "s": "20261201T033000Z"
-      },
-      {
-        "t": "Donald Trump Crypto Venture Takes Big Hit Days After Investor Dinner",
-        "u": "https://www.aol.com/articles/donald-trump-crypto-venture-takes-200254000.html",
-        "d": "aol.com",
-        "s": "20261130T214500Z"
-      },
-      {
-        "t": "CZR Pay Launches on iPhone, Joining Android, With Free Virtual Cards for Eligible U . S . Customers",
-        "u": "http://www.pittsburghstar.com/news/279475634/czr-pay-launches-on-iphone-joining-android-with-free-virtual-cards-for-eligible-us-customers",
-        "d": "pittsburghstar.com",
-        "s": "20261130T214500Z"
-      },
-      {
-        "t": "PYMNTS | USD1 Slide Shows Stablecoins Can Cost Corporate Treasurers",
-        "u": "https://www.pymnts.com/cryptocurrency/2026/usd1s-slide-to-94-cents-shows-what-stablecoins-can-cost-corporate-treasurers/",
-        "d": "pymnts.com",
-        "s": "20261130T213000Z"
       }
     ],
     "banks": [
+      {
+        "t": "Asia Pacific Consumers Shop Smarter, Welcome New Technologies in the Shopping Season : Visa Holiday Spending Shift Survey",
+        "u": "http://www.laosnews.net/news/279492401/asia-pacific-consumers-shop-smarter-welcome-new-technologies-in-the-shopping-season-visa-holiday-spending-shift-survey",
+        "d": "laosnews.net",
+        "s": "20261209T063000Z"
+      },
       {
         "t": "USDC dominates EU stablecoins while euro tokens hold 1 % ",
         "u": "https://www.forexcrunch.com/blog/2026/12/04/usdc-dominates-eu-stablecoins-euro-tokens-one-percent-eba/",
@@ -351,6 +351,12 @@
     ],
     "public": [
       {
+        "t": "Asia Pacific Consumers Shop Smarter, Welcome New Technologies in the Shopping Season : Visa Holiday Spending Shift Survey",
+        "u": "http://www.laosnews.net/news/279492401/asia-pacific-consumers-shop-smarter-welcome-new-technologies-in-the-shopping-season-visa-holiday-spending-shift-survey",
+        "d": "laosnews.net",
+        "s": "20261209T063000Z"
+      },
+      {
         "t": "World Liberty - Linked Dolomite Pool Drained as WLFI Tumbles, USD1 Briefly Loses Peg – NaturalNews . com",
         "u": "https://www.naturalnews.com/2026-12-01-world-liberty-linked-dolomite-pool-drained-wlfi-tumbles.html",
         "d": "naturalnews.com",
@@ -451,12 +457,6 @@
         "u": "https://www.jns.org/analysis/preparing-israel-for-financial-sanctions-the-role-of-digital-currencies",
         "d": "jns.org",
         "s": "20261124T201500Z"
-      },
-      {
-        "t": "The Final Missing Pieces of America Stablecoin Rulebook Have Arrived at White House",
-        "u": "https://www.latintimes.com/final-missing-pieces-americas-stablecoin-rulebook-have-arrived-white-house-601624",
-        "d": "latintimes.com",
-        "s": "20261120T214500Z"
       }
     ]
   }
