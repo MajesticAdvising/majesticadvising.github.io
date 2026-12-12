@@ -55,6 +55,13 @@ h1,h2{margin:0;padding-bottom:.6rem;border-bottom:.2rem solid var(--purple);font
 .pill.none{background:rgba(107,115,133,.2);color:#D3D9E6;border:.15rem solid #8A93A6}
 .pill.dup{background:rgba(255,176,32,.12);color:var(--amber);border:.15rem dashed var(--amber)}
 .row.conditional{--stripe:#9FC0E4}
+/* Dec 12 mark fix: a long note that wraps makes the single grid track taller than a short (flex-shrunk) row card, and
+   align-items:center then centers the icon in that taller track, pushing it down and clipping it at the card's bottom.
+   Pin the track to the card height on desktop/landscape so every .mark stays centered in the visible card. */
+@media (min-aspect-ratio:1/1) and (min-width:701px){
+.row{grid-template-rows:minmax(0,1fr)}
+.row>.mark{align-self:center;flex-shrink:0}
+}
 .conditional .mark{background:rgba(127,163,204,.18);border:.2rem dashed #9FC0E4;color:#DCE9F8;font-size:2.2rem;font-weight:900;padding-bottom:.1rem}
 .pill.conditional{background:rgba(127,163,204,.16);color:#E3EEFB;border:.15rem dashed #9FC0E4}
 .dnav{display:flex;align-items:center;gap:1.2rem;min-width:0}
