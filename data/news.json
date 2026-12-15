@@ -1,7 +1,25 @@
 {
-  "fetched_at": "2026-12-14T01:42:05.690Z",
+  "fetched_at": "2026-12-15T07:28:51.188Z",
   "topics": {
     "overview": [
+      {
+        "t": "SBI, Kbank Agree to Test Stablecoin Transfers as BOJ Meeting Nears",
+        "u": "https://econotimes.com/SBI-Kbank-Agree-to-Test-Stablecoin-Transfers-as-BOJ-Meeting-Nears-1786594",
+        "d": "econotimes.com",
+        "s": "20261215T033000Z"
+      },
+      {
+        "t": "Giancarlo Devasini, the Tether billionaire who became Italy richest man",
+        "u": "https://www.repubblica.it/en/europe/people/2026/12/14/news/giancarlo_devasini_tether_bitcoin_juventus_richest_italian-425793725/",
+        "d": "repubblica.it",
+        "s": "20261215T033000Z"
+      },
+      {
+        "t": "Stablecoin Issuer Circle Plans Brazil Office",
+        "u": "https://www.riotimesonline.com/circle-usdc-brazil-office-central-bank-licence-tax-warning/",
+        "d": "riotimesonline.com",
+        "s": "20261214T174500Z"
+      },
       {
         "t": "WeFetch AI Corp . Tops 100M in Monthly AI Agent Traffic",
         "u": "http://www.philippinetimes.com/news/279493865/wefetch-ai-corp-tops-100m-in-monthly-ai-agent-traffic",
@@ -85,27 +103,27 @@
         "u": "https://www.rawstory.com/donald-trump-jr-2678578989/",
         "d": "rawstory.com",
         "s": "20261201T043000Z"
-      },
-      {
-        "t": "USD1 Depeg Tests Gate Next - Day Redemptions",
-        "u": "https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time",
-        "d": "cointelegraph.com",
-        "s": "20261201T033000Z"
-      },
-      {
-        "t": "Bitcoin Hit $58K On  AI Broke Encryption  Panic ; Then Anthropic Released The Papers : Nothing Was Broken",
-        "u": "http://www.zerohedge.com/crypto/bitcoin-hit-58k-ai-broke-encryption-panic-then-anthropic-released-papers-nothing-was-broken",
-        "d": "zerohedge.com",
-        "s": "20261201T033000Z"
-      },
-      {
-        "t": "Sky Token Sale Frees Up Funds for stUSDS Withdrawals",
-        "u": "https://cointelegraph.com/news/galaxy-leads-103m-sky-token-deal-to-repay-sky-co-founders-debt",
-        "d": "cointelegraph.com",
-        "s": "20261201T033000Z"
       }
     ],
     "banks": [
+      {
+        "t": "SBI, Kbank Agree to Test Stablecoin Transfers as BOJ Meeting Nears",
+        "u": "https://econotimes.com/SBI-Kbank-Agree-to-Test-Stablecoin-Transfers-as-BOJ-Meeting-Nears-1786594",
+        "d": "econotimes.com",
+        "s": "20261215T033000Z"
+      },
+      {
+        "t": "Giancarlo Devasini, the Tether billionaire who became Italy richest man",
+        "u": "https://www.repubblica.it/en/europe/people/2026/12/14/news/giancarlo_devasini_tether_bitcoin_juventus_richest_italian-425793725/",
+        "d": "repubblica.it",
+        "s": "20261215T033000Z"
+      },
+      {
+        "t": "Stablecoin Issuer Circle Plans Brazil Office",
+        "u": "https://www.riotimesonline.com/circle-usdc-brazil-office-central-bank-licence-tax-warning/",
+        "d": "riotimesonline.com",
+        "s": "20261214T174500Z"
+      },
       {
         "t": "Asia Pacific Consumers Shop Smarter, Welcome New Technologies in the Shopping Season : Visa Holiday Spending Shift Survey",
         "u": "http://www.laosnews.net/news/279492401/asia-pacific-consumers-shop-smarter-welcome-new-technologies-in-the-shopping-season-visa-holiday-spending-shift-survey",
@@ -222,6 +240,12 @@
       }
     ],
     "policy": [
+      {
+        "t": "Stablecoin Issuer Circle Plans Brazil Office",
+        "u": "https://www.riotimesonline.com/circle-usdc-brazil-office-central-bank-licence-tax-warning/",
+        "d": "riotimesonline.com",
+        "s": "20261214T174500Z"
+      },
       {
         "t": "World Liberty - Linked Dolomite Pool Drained as WLFI Tumbles, USD1 Briefly Loses Peg – NaturalNews . com",
         "u": "https://www.naturalnews.com/2026-12-01-world-liberty-linked-dolomite-pool-drained-wlfi-tumbles.html",
@@ -341,15 +365,21 @@
         "u": "http://www.zerohedge.com/crypto/trump-linked-wlfi-crashes-50-justin-sun-demands-prompt-action-regulators",
         "d": "zerohedge.com",
         "s": "20261128T173000Z"
-      },
-      {
-        "t": "Bitcoin Rises 1 . 63 % to US$61, 482 as Stocks Rally",
-        "u": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-november-27-2026/",
-        "d": "riotimesonline.com",
-        "s": "20261128T014500Z"
       }
     ],
     "public": [
+      {
+        "t": "Giancarlo Devasini, the Tether billionaire who became Italy richest man",
+        "u": "https://www.repubblica.it/en/europe/people/2026/12/14/news/giancarlo_devasini_tether_bitcoin_juventus_richest_italian-425793725/",
+        "d": "repubblica.it",
+        "s": "20261215T033000Z"
+      },
+      {
+        "t": "Stablecoin Issuer Circle Plans Brazil Office",
+        "u": "https://www.riotimesonline.com/circle-usdc-brazil-office-central-bank-licence-tax-warning/",
+        "d": "riotimesonline.com",
+        "s": "20261214T174500Z"
+      },
       {
         "t": "Asia Pacific Consumers Shop Smarter, Welcome New Technologies in the Shopping Season : Visa Holiday Spending Shift Survey",
         "u": "http://www.laosnews.net/news/279492401/asia-pacific-consumers-shop-smarter-welcome-new-technologies-in-the-shopping-season-visa-holiday-spending-shift-survey",
@@ -445,18 +475,6 @@
         "u": "https://www.aol.com/articles/stablecoin-giant-tether-reportedly-sought-225526000.html",
         "d": "aol.com",
         "s": "20261126T001500Z"
-      },
-      {
-        "t": "Why Bitcoin Losses Deepened After the Binance Hack",
-        "u": "https://cointelegraph.com/news/bitcoin-selloff-weak-demand-forced-liquidations-21shares",
-        "d": "cointelegraph.com",
-        "s": "20261125T003000Z"
-      },
-      {
-        "t": "Preparing Israel for financial sanctions : The role of digital currencies",
-        "u": "https://www.jns.org/analysis/preparing-israel-for-financial-sanctions-the-role-of-digital-currencies",
-        "d": "jns.org",
-        "s": "20261124T201500Z"
       }
     ]
   }
