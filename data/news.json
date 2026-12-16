@@ -1,7 +1,19 @@
 {
-  "fetched_at": "2026-12-16T04:44:13.880Z",
+  "fetched_at": "2026-12-16T19:53:04.843Z",
   "topics": {
     "overview": [
+      {
+        "t": "Triple - A receives full VARA licence for Broker - Dealer Services in Dubai",
+        "u": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
+        "d": "prnewswire.com",
+        "s": "20261216T053000Z"
+      },
+      {
+        "t": "Oobit expands bank deposits for US dollar stablecoins",
+        "u": "https://cfotech.news/story/oobit-expands-bank-deposits-for-us-dollar-stablecoins",
+        "d": "cfotech.news",
+        "s": "20261216T053000Z"
+      },
       {
         "t": "SBI, Kbank Agree to Test Stablecoin Transfers as BOJ Meeting Nears",
         "u": "https://econotimes.com/SBI-Kbank-Agree-to-Test-Stablecoin-Transfers-as-BOJ-Meeting-Nears-1786594",
@@ -97,12 +109,6 @@
         "u": "https://www.jamestownsun.com/news/national/world-liberty-crypto-token-plummets-investor-losses-hit-1-8-billion",
         "d": "jamestownsun.com",
         "s": "20261201T063000Z"
-      },
-      {
-        "t": "Doubt swirls as stitched - up Don Jr . blames his gashed face on  fight with a door  ",
-        "u": "https://www.rawstory.com/donald-trump-jr-2678578989/",
-        "d": "rawstory.com",
-        "s": "20261201T043000Z"
       }
     ],
     "banks": [
@@ -369,6 +375,12 @@
     ],
     "public": [
       {
+        "t": "Triple - A receives full VARA licence for Broker - Dealer Services in Dubai",
+        "u": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
+        "d": "prnewswire.com",
+        "s": "20261216T053000Z"
+      },
+      {
         "t": "Giancarlo Devasini, the Tether billionaire who became Italy richest man",
         "u": "https://www.repubblica.it/en/europe/people/2026/12/14/news/giancarlo_devasini_tether_bitcoin_juventus_richest_italian-425793725/",
         "d": "repubblica.it",
@@ -469,12 +481,6 @@
         "u": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-november-27-2026/",
         "d": "riotimesonline.com",
         "s": "20261128T014500Z"
-      },
-      {
-        "t": "Stablecoin Giant Tether Reportedly Sought a 20 % Cut to Return Stolen Crypto",
-        "u": "https://www.aol.com/articles/stablecoin-giant-tether-reportedly-sought-225526000.html",
-        "d": "aol.com",
-        "s": "20261126T001500Z"
       }
     ]
   }
