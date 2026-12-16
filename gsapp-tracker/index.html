@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GotSOL.app Feature Tracker</title>
+<style>
+  :root { --ink:#000000; --bg:#FFFFFF; --line:#000000; --soft:#F2F2F2; }
+  * { box-sizing: border-box; }
+  html { font-size: 24px; }               /* 18pt body minimum */
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: Arial, Helvetica, sans-serif;
+         font-size:24px; line-height:1.55; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 48px; line-height:1.2; margin: 0 0 8px; }
+  h2 { font-size: 36px; line-height:1.25; margin: 40px 0 16px; }
+  h3 { font-size: 32px; line-height:1.3; margin: 0 0 12px; }
+  p { margin: 0 0 14px; }
+  a { color:#000; }
+  .sub { font-size: 24px; }
+  .brandbar { height: 12px; background: linear-gradient(90deg, #F4D3E5, #CFE6EF, #A5DAE0, #89F8CB); border-bottom: 2px solid #000; }
+  section.box { border: 3px solid #000; border-radius: 12px; padding: 20px 22px; margin-top: 28px; }
+  section.box h2 { margin-top: 0; }
+  ol.workflow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  ol.workflow li { border: 2px solid #000; border-radius: 10px; padding: 14px 16px; background: #fff; }
+  ol.workflow .step { font-weight: bold; font-size: 28px; display:block; margin-bottom: 6px; }
+  .snap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .snap .cell { border: 2px solid #000; border-radius: 10px; padding: 14px; text-align: center; }
+  .snap .num { font-size: 48px; font-weight: bold; display: block; line-height: 1.1; }
+  .snap .lbl { font-size: 24px; display: block; }
+  .controls { display: flex; flex-direction: column; gap: 18px; }
+  .fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .fgroup .glabel { font-weight: bold; min-width: 130px; }
+  button.filter { font: inherit; font-size: 24px; min-height: 56px; padding: 8px 22px; border: 3px solid #000;
+                  border-radius: 999px; background: #fff; color: #000; cursor: pointer; }
+  button.filter[aria-pressed="true"] { background: #000; color: #fff; }
+  button.filter:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 4px solid #000; outline-offset: 3px; }
+  label.searchlabel { font-weight: bold; display: block; margin-bottom: 6px; }
+  input#search { font: inherit; font-size: 24px; width: 100%; min-height: 60px; padding: 10px 16px; border: 3px solid #000; border-radius: 10px; color:#000; background:#fff; }
+  .count { font-weight: bold; }
+  .grouphead { border-bottom: 4px solid #000; padding-bottom: 6px; }
+  article.card { border: 3px solid #000; border-radius: 14px; padding: 22px 24px; margin: 0 0 28px; background: #fff; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .wbs { font-size: 28px; font-weight: bold; border: 2px solid #000; border-radius: 8px; padding: 4px 12px; }
+  .badge { font-size: 24px; font-weight: bold; border: 3px solid #000; border-radius: 999px; padding: 4px 16px; }
+  .badge.p0 { background: #000; color: #fff; }
+  .badge.p1 { background: #fff; color: #000; border-style: solid; }
+  .badge.p2 { background: #fff; color: #000; border-style: dashed; }
+  .badge.status { background: #fff; }
+  .badge.status::before { content: "Status: "; font-weight: normal; }
+  dl.fields { margin: 14px 0 0; }
+  dl.fields dt { font-weight: bold; margin-top: 14px; }
+  dl.fields dd { margin: 2px 0 0 0; }
+  details { margin-top: 16px; border-top: 2px solid #000; padding-top: 12px; }
+  summary { font-size: 26px; font-weight: bold; cursor: pointer; padding: 6px 0; }
+  details ol { margin: 10px 0 0 0; padding-left: 36px; }
+  details li { margin-bottom: 10px; }
+  .proof-empty { font-style: italic; }
+  .empty { border: 3px dashed #000; border-radius: 12px; padding: 20px; }
+  footer { margin-top: 48px; border-top: 3px solid #000; padding-top: 16px; }
+  @media (max-width: 820px) {
+    ol.workflow, .snap { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 40px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 18px 14px 48px; }
+    ol.workflow, .snap { grid-template-columns: 1fr; }
+    article.card { padding: 18px 16px; }
+  }
+  @media print { button.filter { display:none; } }
+</style>
+</head>
+<body>
+<div class="brandbar" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>GotSOL.app Feature Tracker</h1>
+    <p class="sub">GotSOL.app (GSapp) fixes and features, ordered by priority (P0, P1, P2). Source: GotSOL Feature Status workbook v1.1, Dec 16, 2026.</p>
+  </header>
+
+  <section class="box" aria-labelledby="wf-h">
+    <h2 id="wf-h">Workflow</h2>
+    <ol class="workflow" id="workflow"></ol>
+  </section>
+
+  <section class="box" aria-labelledby="snap-h">
+    <h2 id="snap-h">GotSOL.app Live Status Snapshot</h2>
+    <p id="snap-scope"></p>
+    <div class="snap" id="snapshot"></div>
+  </section>
+
+  <section class="box" aria-labelledby="flt-h">
+    <h2 id="flt-h">Filter and search</h2>
+    <div class="controls">
+      <div class="fgroup" role="group" aria-label="Filter by priority">
+        <span class="glabel">Priority:</span>
+        <button class="filter" data-kind="priority" data-value="All" aria-pressed="true">All</button>
+        <button class="filter" data-kind="priority" data-value="P0" aria-pressed="false">P0</button>
+        <button class="filter" data-kind="priority" data-value="P1" aria-pressed="false">P1</button>
+        <button class="filter" data-kind="priority" data-value="P2" aria-pressed="false">P2</button>
+      </div>
+      <div class="fgroup" role="group" aria-label="Filter by status">
+        <span class="glabel">Status:</span>
+        <button class="filter" data-kind="status" data-value="All" aria-pressed="true">All</button>
+        <button class="filter" data-kind="status" data-value="Open" aria-pressed="false">Open</button>
+        <button class="filter" data-kind="status" data-value="Reported Done" aria-pressed="false">Reported Done</button>
+        <button class="filter" data-kind="status" data-value="Verified &amp; Closed" aria-pressed="false">Verified &amp; Closed</button>
+      </div>
+      <div>
+        <label class="searchlabel" for="search">Search (WBS ID, title, or text)</label>
+        <input id="search" type="search" placeholder="e.g. 2.9.2 or receipt" autocomplete="off">
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main id="list" aria-label="Tracker items"></main>
+
+  <footer>
+    <p>Maintained by Chuck. Items close only after independent verification against the acceptance criteria.</p>
+  </footer>
+</div>
+
+<!-- Inline fallback copy of tracker-data.json, used when the page is opened as a local file or the JSON cannot load. -->
+<script type="application/json" id="tracker-fallback">
+{
+  "title": "GotSOL.app Feature Tracker",
+  "product": "GotSOL.app (GSapp)",
+  "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
+  "updated": "Dec 16, 2026",
+  "ordering": "Ordered by priority: P0, then P1, then P2.",
+  "snapshot": {
+    "label": "GotSOL.app Live Status Snapshot",
+    "scope": "GotSOL.app components in workbook v1.1 (102 total)",
+    "counts": {
+      "Works": 10,
+      "Claim-ready": 4,
+      "Partly works": 24,
+      "Broken": 6,
+      "In testing": 1,
+      "Not tested": 48,
+      "Not offered": 13
+    }
+  },
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Track",
+      "text": "Chuck maintains the priority list and acceptance criteria."
+    },
+    {
+      "step": 2,
+      "name": "Report",
+      "text": "Guil reports completion with a commit, PR, or GitHub Issue reference."
+    },
+    {
+      "step": 3,
+      "name": "Verify",
+      "text": "Team independently tests against the objective acceptance criteria."
+    },
+    {
+      "step": 4,
+      "name": "Close",
+      "text": "Chuck records verification proof and closes the item."
+    }
+  ],
+  "statuses": [
+    "Open",
+    "Reported Done",
+    "Verified & Closed"
+  ],
+  "priorities": [
+    "P0",
+    "P1",
+    "P2"
+  ],
+  "items": [
+    {
+      "wbs": "2.9.2",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Fix GotSOL.app withdraw to owner wallet",
+      "summary": "A merchant withdraw to the owner wallet failed with a blockhash lookup error. The withdraw needs to finalize and pay out correctly.",
+      "criteria": [
+        "After the fix, a 0.03 USDC withdraw from the test merchant account to its owner wallet finalizes.",
+        "The decoded transaction shows the owner receives 98.75% and the 1.25% fee goes to the fee wallet.",
+        "A withdraw without owner sign-in is refused (401).",
+        "Evidence: transaction, decoded instructions and balances.",
+        "Breakage check: the Manage Funds page and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Broken (last tested Dec 15, 2026 7:19 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.5.6, 2.6.13",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Copy fix: make the GotSOL.app pay page fee wording match what the customer pays",
+      "summary": "Copy fix only. The GotSOL.app pay page says \"All fees covered by GotSOL\", but on the live test the customer paid the Solana network fee. Remove or update that line so the page matches what actually happens: the customer (sending wallet) pays the Solana network fees.",
+      "criteria": [
+        "The GotSOL.app pay page no longer says \"All fees covered by GotSOL\".",
+        "The pay page's fee statement matches what the customer actually pays: the customer pays the Solana network fee.",
+        "Checked on both the POS QR payment and the store order payment on GotSOL.app.",
+        "Evidence: screenshot, the customer SOL balance before and after, and the decoded fee payer.",
+        "Breakage check: the pay page, POS QR and the USDC, Solana and Jupiter icons still load.",
+        "Final wording is approved before it goes live."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "2.5.6 Broken; 2.6.13 Partly works (last tested Dec 15, 2026 7:17 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.7.1, 2.7.2",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Confirm a new store order is marked paid on its own (paid-on-read check)",
+      "summary": "Confirm that a paid GotSOL.app store order is recorded as paid without someone opening the public order or x402 endpoint first.",
+      "criteria": [
+        "After a fresh order is paid (pay page and, separately, QR from another wallet), the first status read is through the merchant order list, not the public order or x402 endpoint.",
+        "paidAt equals the payment time, not the read time.",
+        "The x402 order endpoint does not offer payment again.",
+        "Breakage check: checkout, the pay page and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "2.7.1 Partly works (last tested Dec 16, 2026 7:15 AM CT); 2.7.2 Not tested (last tested Dec 16, 2026 8:58 AM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.11.2",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Add extra.feePayer to the GotSOL.app x402 402 response (issue #2)",
+      "summary": "The live x402 402 response does not include extra.feePayer, which standard x402 clients need.",
+      "criteria": [
+        "GET /api/x402/demo (and the pay-link and order x402 URLs) returns 402 with extra.feePayer in the body and in the PAYMENT-REQUIRED header.",
+        "A standard x402 client then pays the demo, and the receipt names the payer (not null).",
+        "Breakage check: x402 pages and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Toly",
+      "currentStatus": "Partly works (last tested Dec 15, 2026 7:04 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.11.4",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Fix GotSOL.app MCP authenticated reads (401 from Vercel Authentication)",
+      "summary": "MCP read tools with a valid API key fail with 401 because the request reaches a protected Vercel deployment address.",
+      "criteria": [
+        "With an API key, MCP read tools such as get_usdc_balance return the data.",
+        "tools/call without a key still returns 401.",
+        "No error shows an internal Vercel deployment address.",
+        "Evidence: MCP responses.",
+        "Breakage check: MCP initialize and tools/list still answer, and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Toly",
+      "currentStatus": "Broken (last tested Dec 15, 2026 7:03 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.11.1, 2.6.11, 2.9.4, 2.11.9",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Make agent transfers settle reliably and report failure when a pending transfer does not confirm",
+      "summary": "An agent transfer that never landed was reported as pending with HTTP 200, and the relayer SOL balance was too low to open a new recipient account. Transfers must settle, and failures must be reported as failures.",
+      "criteria": [
+        "The relayer SOL balance is at least 0.00204 SOL per new recipient account, with a margin.",
+        "A 0.03 USDC send to an existing wallet and a 0.05 USDC send to a brand-new wallet both finalize, and balances match.",
+        "Any transfer that does not confirm is reported as failed, not HTTP 200 pending.",
+        "A low relayer balance raises an alert.",
+        "Breakage check: the send page, agent API responses and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Toly",
+      "currentStatus": "All four rows Partly works (last tested Dec 15, 2026 7:33 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.7.5",
+      "priority": "P1",
+      "status": "Open",
+      "title": "Receipts for every settled GotSOL.app payment",
+      "summary": "Every settled GotSOL.app payment (pay link, store order, POS and x402 demo) should have a receipt that loads.",
+      "criteria": [
+        "Every settled payment has a receipt that loads with payer, recipient, amount and signature.",
+        "Each payment type is checked by its own transaction signature: GotSOL.app pay link, store order, POS and x402 demo.",
+        "The demo receipt names the payer (not null).",
+        "Evidence: receipt reads.",
+        "Breakage check: receipt pages and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Partly works (last tested Dec 16, 2026 6:32 AM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.6.9",
+      "priority": "P1",
+      "status": "Open",
+      "title": "Fix or remove GotSOL.app donation links and QR",
+      "summary": "Donation links and QR on GotSOL.app are broken. Either fix them or remove them cleanly.",
+      "criteria": [
+        "If fixed: the donation feature flag reads enabled true, the test merchant donation page shows the QR and address (not blank or not-found), and a 0.03 USDC donation arrives.",
+        "If removed: donation is gone from GotSOL.app pages and docs, and /donate URLs show a clear not-found page, not a blank page.",
+        "Breakage check: merchant pages and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Solar",
+      "currentStatus": "Broken (last tested Dec 16, 2026 6:32 AM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.6.10",
+      "priority": "P1",
+      "status": "Open",
+      "title": "Fix or confirm .sol domain link on GotSOL.app",
+      "summary": "The .sol domain link on GotSOL.app is not working. Either turn it on and prove it resolves, or confirm it is off on purpose and say so clearly.",
+      "criteria": [
+        "If turned on: the test merchant .sol page loads and a linked test .sol name resolves to the merchant wallet.",
+        "If off on purpose: docs and pages do not offer .sol on GotSOL.app, and the page shows a clear message.",
+        "Breakage check: the .sol page and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Solar",
+      "currentStatus": "Broken (last tested Dec 15, 2026 7:10 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "2.2.1",
+      "priority": "P1",
+      "status": "Open",
+      "title": "Fix GotSOL.app store settings warning and confirm the public store link format",
+      "summary": "The storefront settings page shows a \"root domain is not set\" warning and a placeholder public link.",
+      "criteria": [
+        "The test merchant storefront settings page shows no \"root domain is not set\" warning.",
+        "The link preview shows the real public link (not .your-domain.com).",
+        "That link opens the published store.",
+        "Breakage check: storefront settings, the public store and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Solar",
+      "currentStatus": "Partly works (last tested Dec 15, 2026 7:12 PM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "3.1.1",
+      "priority": "P1",
+      "status": "Open",
+      "title": "Rebuild the Solana program for SBPF v3 (SIMD-0500)",
+      "summary": "The live GotSOL program must be rebuilt for SBPF v3 so it can still be upgraded after SIMD-0500.",
+      "criteria": [
+        "The live GotSOL program is built for SBPF v3 so it can still be upgraded after SIMD-0500 turns on.",
+        "The deployed program address and upgrade authority are unchanged, and the deploy slot is recorded.",
+        "Evidence: program binary format check.",
+        "Breakage check: payments still settle on the program; no change to checkout."
+      ],
+      "verifier": "Toly",
+      "currentStatus": "Broken (last tested Dec 16, 2026 9:25 AM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "3.1.7",
+      "priority": "P1",
+      "status": "Open",
+      "title": "Make CI pass on GotSOL.app main",
+      "summary": "GitHub Actions CI is failing on the GotSOL.app main branch.",
+      "criteria": [
+        "GitHub Actions CI is green on the head of main."
+      ],
+      "verifier": "Toly, Cipher",
+      "currentStatus": "Broken (last tested Dec 16, 2026 9:25 AM CT)",
+      "proof": null
+    },
+    {
+      "wbs": "3.1.2",
+      "priority": "P2",
+      "status": "Open",
+      "title": "Update dependency semver to patched versions (GHSA-rfgr-cjwv-66j6)",
+      "summary": "Vulnerable copies of the semver dependency remain in the lockfile and should be updated to patched versions.",
+      "criteria": [
+        "No vulnerable semver copies remain in the lockfile.",
+        "The production build succeeds.",
+        "Sign-in, wallet connect and checkout still work.",
+        "Evidence: lockfile read.",
+        "Breakage check: the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Cipher",
+      "currentStatus": "Not tested (last tested Dec 16, 2026 6:35 AM CT)",
+      "proof": null
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var state = { priority: "All", status: "All", q: "" };
+  var DATA = null;
+  var PORDER = { P0: 0, P1: 1, P2: 2 };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function safeUrl(u) { return /^https:\/\//i.test(u || "") ? u : null; }
+
+  function renderHeader() {
+    var wf = document.getElementById("workflow");
+    wf.innerHTML = DATA.workflow.map(function (w) {
+      return '<li><span class="step">' + w.step + '. ' + esc(w.name) + '</span>' + esc(w.text) + '</li>';
+    }).join("");
+    var s = DATA.snapshot;
+    document.getElementById("snap-scope").textContent = s.scope + ".";
+    var keys = ["Works", "Claim-ready", "Partly works", "Broken"];
+    document.getElementById("snapshot").innerHTML = keys.map(function (k) {
+      return '<div class="cell"><span class="num">' + esc(s.counts[k]) + '</span><span class="lbl">' + esc(k) + '</span></div>';
+    }).join("");
+  }
+
+  function card(it) {
+    var proof = "";
+    if (it.proof && safeUrl(it.proof.url)) {
+      proof = '<a href="' + esc(it.proof.url) + '" rel="noopener">' + esc(it.proof.label || it.proof.url) + '</a>';
+    } else {
+      proof = '<span class="proof-empty">No proof link yet. Guil adds a commit, PR, or GitHub Issue reference when reporting.</span>';
+    }
+    var pcls = "badge " + it.priority.toLowerCase();
+    return '<article class="card" data-priority="' + esc(it.priority) + '" data-status="' + esc(it.status) + '">' +
+      '<div class="meta"><span class="wbs">WBS ' + esc(it.wbs) + '</span>' +
+      '<span class="' + pcls + '">Priority ' + esc(it.priority) + '</span>' +
+      '<span class="badge status">' + esc(it.status) + '</span></div>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      '<p>' + esc(it.summary) + '</p>' +
+      '<details><summary>Objective acceptance criteria (' + it.criteria.length + ')</summary><ol>' +
+      it.criteria.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ol></details>' +
+      '<dl class="fields">' +
+      '<dt>Verifier</dt><dd>' + esc(it.verifier) + '</dd>' +
+      '<dt>Current GotSOL.app status (v1.1)</dt><dd>' + esc(it.currentStatus) + '</dd>' +
+      '<dt>Proof / PR link</dt><dd>' + proof + '</dd>' +
+      '</dl></article>';
+  }
+
+  function haystack(it) {
+    return [it.wbs, it.priority, it.status, it.title, it.summary, it.verifier, it.currentStatus].concat(it.criteria).join(" ").toLowerCase();
+  }
+
+  function render() {
+    var items = DATA.items.slice().sort(function (a, b) { return (PORDER[a.priority] - PORDER[b.priority]); });
+    var q = state.q.trim().toLowerCase();
+    var shown = items.filter(function (it) {
+      return (state.priority === "All" || it.priority === state.priority) &&
+             (state.status === "All" || it.status === state.status) &&
+             (!q || haystack(it).indexOf(q) !== -1);
+    });
+    var html = "";
+    ["P0", "P1", "P2"].forEach(function (p) {
+      var grp = shown.filter(function (it) { return it.priority === p; });
+      if (!grp.length) return;
+      html += '<h2 class="grouphead">' + p + ' (' + grp.length + ')</h2>' + grp.map(card).join("");
+    });
+    if (!shown.length) html = '<p class="empty">No items match these filters.</p>';
+    document.getElementById("list").innerHTML = html;
+    document.getElementById("count").textContent = "Showing " + shown.length + " of " + items.length + " items.";
+  }
+
+  function wire() {
+    Array.prototype.forEach.call(document.querySelectorAll("button.filter"), function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-kind");
+        state[kind] = b.getAttribute("data-value");
+        Array.prototype.forEach.call(document.querySelectorAll('button.filter[data-kind="' + kind + '"]'), function (o) {
+          o.setAttribute("aria-pressed", o === b ? "true" : "false");
+        });
+        render();
+      });
+    });
+    document.getElementById("search").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  }
+
+  function start(d) { DATA = d; renderHeader(); wire(); render(); }
+
+  var fallback = JSON.parse(document.getElementById("tracker-fallback").textContent);
+  if (location.protocol === "file:" || typeof fetch !== "function") { start(fallback); return; }
+  fetch("tracker-data.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(start)
+    .catch(function () { start(fallback); });
+})();
+</script>
+</body>
+</html>
