@@ -151,6 +151,23 @@
       "proof": null
     },
     {
+      "wbs": "2.12.1",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Build public, searchable GotSOL.app marketplace for opt-in merchant products",
+      "summary": "Add a public marketplace on GotSOL.app where any customer can browse and search products from merchants who opt in to display their store or selected items.",
+      "criteria": [
+        "A public marketplace page on GotSOL.app loads for any visitor without sign-in and is included in sitemap.xml so search engines can index it.",
+        "Merchants have an explicit opt-in setting in their GotSOL.app dashboard to display their store and/or selected products in the marketplace (opted-out products never appear).",
+        "Customers can search and browse opted-in products across merchants and click straight through to each item's checkout.",
+        "Evidence: public browse/search screenshot, sitemap.xml check, and an opt-in / opt-out visibility test on a test merchant.",
+        "Breakage check: individual storefronts, checkout, and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Solar",
+      "currentStatus": "Not offered (checked Dec 16, 2026 7:24 PM CT \u2014 /marketplace, /stores, and /directory return 404)",
+      "proof": null
+    },
+    {
       "wbs": "2.7.5",
       "priority": "P1",
       "status": "Open",
