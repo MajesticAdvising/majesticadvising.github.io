@@ -1,17 +1,17 @@
 {
-  "fetched_at": "2026-12-17T02:10:04.535Z",
+  "fetched_at": "2026-12-17T16:24:13.240Z",
   "topics": {
     "overview": [
-      {
-        "t": "Triple - A receives full VARA licence for Broker - Dealer Services in Dubai",
-        "u": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
-        "d": "prnewswire.com",
-        "s": "20261216T053000Z"
-      },
       {
         "t": "Oobit expands bank deposits for US dollar stablecoins",
         "u": "https://cfotech.news/story/oobit-expands-bank-deposits-for-us-dollar-stablecoins",
         "d": "cfotech.news",
+        "s": "20261216T053000Z"
+      },
+      {
+        "t": "Triple - A receives full VARA licence for Broker - Dealer Services in Dubai",
+        "u": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
+        "d": "prnewswire.com",
         "s": "20261216T053000Z"
       },
       {
