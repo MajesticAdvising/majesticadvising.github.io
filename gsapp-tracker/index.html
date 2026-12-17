@@ -51,6 +51,9 @@
   dl.fields { margin: 14px 0 0; }
   dl.fields dt { font-weight: bold; margin-top: 14px; }
   dl.fields dd { margin: 2px 0 0 0; }
+  dl.fields ul, dl.fields ol.repro { margin: 4px 0 0 0; padding-left: 36px; }
+  dl.fields li { margin-bottom: 8px; }
+  code, .mono { font-family: Consolas, Menlo, monospace; font-size: 24px; overflow-wrap: anywhere; }
   details { margin-top: 16px; border-top: 2px solid #000; padding-top: 12px; }
   summary { font-size: 26px; font-weight: bold; cursor: pointer; padding: 6px 0; }
   details ol { margin: 10px 0 0 0; padding-left: 36px; }
@@ -76,6 +79,7 @@
   <header>
     <h1>GotSOL.app Feature Tracker</h1>
     <p class="sub">GotSOL.app (GSapp) fixes and features, ordered by priority (P0, P1, P2). Source: GotSOL Feature Status workbook v1.1, Dec 16, 2026.</p>
+    <p class="sub" id="updated"></p>
   </header>
 
   <section class="box" aria-labelledby="wf-h">
@@ -87,6 +91,12 @@
     <h2 id="snap-h">GotSOL.app Live Status Snapshot</h2>
     <p id="snap-scope"></p>
     <div class="snap" id="snapshot"></div>
+  </section>
+
+  <section class="box" aria-labelledby="prog-h">
+    <h2 id="prog-h">Tracker Progress</h2>
+    <p>Status of the items on this tracker. Reported Done means the fix is reported and deployed; it moves to Verified &amp; Closed only after independent verification.</p>
+    <div class="snap" id="progress"></div>
   </section>
 
   <section class="box" aria-labelledby="flt-h">
@@ -127,7 +137,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Dec 16, 2026",
+  "updated": "Dec 17, 2026, checked against GotSOL-internal bca94d2 (live on gotsol.app since Dec 17, 2026 12:43 PM CT)",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -178,7 +188,7 @@
     {
       "wbs": "2.9.2",
       "priority": "P0",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Fix GotSOL.app withdraw to owner wallet",
       "summary": "A merchant withdraw to the owner wallet failed with a blockhash lookup error. The withdraw needs to finalize and pay out correctly.",
       "criteria": [
@@ -190,7 +200,13 @@
       ],
       "verifier": "Chuck, Toly",
       "currentStatus": "Broken (last tested Dec 15, 2026 7:19 PM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/a905e89",
+        "label": "GotSOL-internal commit a905e89 (private repo)"
+      },
+      "commits": "a905e89 (Dec 17, 2026 12:07 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: a905e89 removed the getBlock() call on lastValidBlockHeight in src/app/api/withdraw/transaction/route.ts, which was reading a future block and causing the 503. Live: POST /api/withdraw/transaction without parameters returns 400 (missing merchant and amount), so the route responds.",
+      "remaining": "Run a 0.03 USDC withdraw from the test merchant to its owner wallet and confirm it finalizes; decode the 98.75% / 1.25% split; confirm a withdraw without owner sign-in is refused; do the breakage check. The live withdraw test is on hold until live testing resumes."
     },
     {
       "wbs": "2.5.6, 2.6.13",
@@ -208,12 +224,18 @@
       ],
       "verifier": "Chuck, Toly",
       "currentStatus": "2.5.6 Broken; 2.6.13 Partly works (last tested Dec 15, 2026 7:17 PM CT)",
-      "proof": null
+      "proof": null,
+      "evidence": [
+        "Source: src/app/pay-links/page.tsx line 665 on GotSOL-internal main (bca94d2) still reads: <span className=\"text-sm font-medium\">All fees covered by GotSOL</span>.",
+        "Live: the deployed pay page bundle https://gotsol.app/_next/static/chunks/app/pay-links/page-74d4bffbb63788dd.js still contains children:\"All fees covered by GotSOL\" (rechecked Dec 17, 2026, about 5:15 PM CT).",
+        "Reproduce: open https://gotsol.app/pay-links with a payment link, or view the page bundle above in the browser and search for \"All fees covered by GotSOL\".",
+        "To close: remove or replace that line with wording that matches what the customer pays (the customer pays the Solana network fee), get the wording approved, and check it on both the POS QR payment and the store order payment."
+      ]
     },
     {
       "wbs": "2.7.1, 2.7.2",
       "priority": "P0",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Confirm a new store order is marked paid on its own (paid-on-read check)",
       "summary": "Confirm that a paid GotSOL.app store order is recorded as paid without someone opening the public order or x402 endpoint first.",
       "criteria": [
@@ -224,12 +246,18 @@
       ],
       "verifier": "Chuck, Toly",
       "currentStatus": "2.7.1 Partly works (last tested Dec 16, 2026 7:15 AM CT); 2.7.2 Not tested (last tested Dec 16, 2026 8:58 AM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/10e73d0",
+        "label": "GotSOL-internal commit 10e73d0 (private repo)"
+      },
+      "commits": "10e73d0 (Dec 17, 2026 9:47 AM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: 10e73d0 added reconcileStorefrontOrder() in src/lib/storefront-order-service.ts and wired it into the store order read (src/app/api/storefront/orders/[id]/route.ts), the pay page (src/app/pay-links/page.tsx) and the x402 store order check (src/lib/x402-storefront-order.ts).",
+      "remaining": "Pay a fresh store order (pay page, and separately QR from another wallet), then make the first status read through the merchant order list. Confirm the order shows paid, paidAt equals the payment time and not the read time, and the x402 order endpoint does not offer payment again. Do the breakage check."
     },
     {
       "wbs": "2.11.2",
       "priority": "P0",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Add extra.feePayer to the GotSOL.app x402 402 response (issue #2)",
       "summary": "The live x402 402 response does not include extra.feePayer, which standard x402 clients need.",
       "criteria": [
@@ -239,12 +267,18 @@
       ],
       "verifier": "Toly",
       "currentStatus": "Partly works (last tested Dec 15, 2026 7:04 PM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/10e73d0",
+        "label": "GotSOL-internal commit 10e73d0, bbf74c5 (private repo)"
+      },
+      "commits": "10e73d0 (Dec 17, 2026 9:47 AM CT) and bbf74c5 (Dec 17, 2026 12:28 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Live: GET https://gotsol.app/api/x402/demo returns 402, and extra.feePayer = CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww is present in both the JSON body and the decoded PAYMENT-REQUIRED header (checked Dec 17, 2026).",
+      "remaining": "Check extra.feePayer on the pay-link and order x402 URLs. Have a standard x402 client pay the demo (0.01 USDC) and confirm the receipt names the payer (not null). Do the breakage check."
     },
     {
       "wbs": "2.11.4",
       "priority": "P0",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Fix GotSOL.app MCP authenticated reads (401 from Vercel Authentication)",
       "summary": "MCP read tools with a valid API key fail with 401 because the request reaches a protected Vercel deployment address.",
       "criteria": [
@@ -256,12 +290,18 @@
       ],
       "verifier": "Toly",
       "currentStatus": "Broken (last tested Dec 15, 2026 7:03 PM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/10e73d0",
+        "label": "GotSOL-internal commit 10e73d0 (private repo)"
+      },
+      "commits": "10e73d0 (Dec 17, 2026 9:47 AM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: 10e73d0 changed the MCP BASE in src/app/api/mcp/route.ts from the VERCEL_URL deployment address to https://gotsol.app in production. Live: MCP initialize returns 200, tools/list returns 200 with 16 tools, and tools/call without a key returns 401 {\"error\":\"Sign in to GotSOL.app.\"} with no internal Vercel address.",
+      "remaining": "Call get_usdc_balance (and other read tools) with a valid gotsol_ API key and confirm the data comes back. This is a read-only call and spends no USDC. Do the breakage check."
     },
     {
       "wbs": "2.11.1, 2.6.11, 2.9.4, 2.11.9",
       "priority": "P0",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Make agent transfers settle reliably and report failure when a pending transfer does not confirm",
       "summary": "An agent transfer that never landed was reported as pending with HTTP 200, and the relayer SOL balance was too low to open a new recipient account. Transfers must settle, and failures must be reported as failures.",
       "criteria": [
@@ -273,12 +313,44 @@
       ],
       "verifier": "Toly",
       "currentStatus": "All four rows Partly works (last tested Dec 15, 2026 7:33 PM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/10e73d0",
+        "label": "GotSOL-internal commit 10e73d0, a905e89, bbf74c5 (private repo)"
+      },
+      "commits": "10e73d0 (Dec 17, 2026 9:47 AM CT), a905e89 (Dec 17, 2026 12:07 PM CT) and bbf74c5 (Dec 17, 2026 12:28 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: a905e89 changed src/lib/relayer/agent-send.ts so a sponsored send that does not land returns failed: true with pending: false instead of pending: true. 10e73d0 updated src/lib/relayer/settle.ts to confirm submitted sends. bbf74c5 added SOL gas funding code (src/lib/fee-sol-fund.ts), which Guil reports is not active yet because the send-fee wallet key is not set. Live: mainnet RPC shows the relayer 2iC13...GiJC holds 0.041040616 SOL (checked Dec 17, 2026), above 0.00204 SOL per new recipient account.",
+      "remaining": "On bca94d2, send 0.03 USDC to an existing wallet and 0.05 USDC to a brand-new wallet and confirm both finalize with matching balances. Confirm a transfer that does not land is reported as failed, not HTTP 200 pending. Confirm a low relayer balance raises an alert. Do the breakage check."
+    },
+    {
+      "wbs": "2.12.1",
+      "priority": "P0",
+      "status": "Open",
+      "title": "Build public, searchable GotSOL.app marketplace for humans and AI agents",
+      "summary": "Add a public, opt-in marketplace on GotSOL.app where both human customers and AI agents can discover, browse, and search products from merchants who choose to display their store or selected items.",
+      "criteria": [
+        "Human discovery: a public marketplace page on GotSOL.app loads for any visitor without sign-in, lets customers search and browse opted-in products across merchants, clicks straight through to checkout, and is included in sitemap.xml for search engines.",
+        "Merchant opt-in control: merchants have an explicit opt-in toggle in their GotSOL.app dashboard to display their store and/or selected products in the marketplace (opted-out stores and products never appear).",
+        "Agent discovery (REST): a public, no-login JSON search endpoint returns opted-in merchants, products, USDC prices, shipping, and direct checkout / x402 URLs.",
+        "Agent discovery (MCP and metadata): an MCP marketplace search tool lets connected AI agents find and buy opted-in products in one flow, and the marketplace is listed in llms.txt and the A2A Agent Card.",
+        "Evidence: public web browse/search screenshot, live JSON API response, MCP search tool test, sitemap.xml/llms.txt/Agent Card check, and an opt-in / opt-out visibility test on a test merchant.",
+        "Breakage check: individual storefronts, checkout, and the USDC, Solana and Jupiter icons still load."
+      ],
+      "verifier": "Chuck, Solar, Toly",
+      "currentStatus": "Not offered (checked Dec 16, 2026 7:24 PM CT — /marketplace, /stores, and /directory return 404)",
+      "proof": null,
+      "evidence": [
+        "Live: GET https://gotsol.app/marketplace, https://gotsol.app/stores and https://gotsol.app/directory all return 404 (checked Dec 17, 2026).",
+        "Live: \"marketplace\" does not appear in https://gotsol.app/sitemap.xml, https://gotsol.app/llms.txt or https://gotsol.app/.well-known/agent-card.json.",
+        "Live: MCP tools/list on https://gotsol.app/api/mcp returns 16 tools, none for marketplace search.",
+        "Source: the GotSOL-internal file tree at bca94d2 has no marketplace, stores or directory route.",
+        "Done so far: 8a72e5c (Dec 17, 2026 10:29 AM CT) added the merchant opt-in toggle \"Show products and payment links to agents\" (agentCatalogEnabled, off by default). Live: the human page /storefront/gotsol returns 200 while the agent catalog /api/storefront/catalog?subdomain=gotsol returns 404 {\"error\":\"Store not available\"}.",
+        "Reproduce: open each URL above without sign-in and read the HTTP status."
+      ]
     },
     {
       "wbs": "2.7.5",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Receipts for every settled GotSOL.app payment",
       "summary": "Every settled GotSOL.app payment (pay link, store order, POS and x402 demo) should have a receipt that loads.",
       "criteria": [
@@ -290,12 +362,18 @@
       ],
       "verifier": "Chuck, Toly",
       "currentStatus": "Partly works (last tested Dec 16, 2026 6:32 AM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/10e73d0",
+        "label": "GotSOL-internal commit 10e73d0, a905e89 (private repo)"
+      },
+      "commits": "10e73d0 (Dec 17, 2026 9:47 AM CT) and a905e89 (Dec 17, 2026 12:07 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: 10e73d0 and a905e89 updated src/app/api/x402/demo/route.ts and src/lib/payment-receipt-lookup.ts so a new demo receipt stores the payer and paid time and can be read again. Live: receipts for payments settled before the fix still return 404, for example the Dec 15 POS payment 5gZvjQh2... and the Dec 16 agent transfer 2V6yzeD2... (GET /api/receipts/{signature} returns {\"error\":\"Receipt not found\"}).",
+      "remaining": "Make one fresh settled payment of each type after bca94d2 (pay link, store order, POS and x402 demo) and confirm GET /api/receipts/{signature} loads each receipt with payer, recipient, amount and signature, with the demo receipt naming the payer. Decide whether receipts for payments settled before the fix are required. Do the breakage check."
     },
     {
       "wbs": "2.6.9",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Fix or remove GotSOL.app donation links and QR",
       "summary": "Donation links and QR on GotSOL.app are broken. Either fix them or remove them cleanly.",
       "criteria": [
@@ -305,12 +383,18 @@
       ],
       "verifier": "Chuck, Solar",
       "currentStatus": "Broken (last tested Dec 16, 2026 6:32 AM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/a905e89",
+        "label": "GotSOL-internal commit a905e89 (private repo)"
+      },
+      "commits": "a905e89 (Dec 17, 2026 12:07 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: a905e89 changed the donation default in src/lib/site-settings.ts from false to true. Live: GET https://gotsol.app/api/features/donation-link returns 200 {\"enabled\":true}, and the test merchant donation page /donate/AtNiCo... returns 200 (checked Dec 17, 2026).",
+      "remaining": "Open the test merchant donation page in a browser and confirm the QR and address show (not blank or not-found). Send a 0.03 USDC donation and confirm it arrives. Do the breakage check."
     },
     {
       "wbs": "2.6.10",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Fix or confirm .sol domain link on GotSOL.app",
       "summary": "The .sol domain link on GotSOL.app is not working. Either turn it on and prove it resolves, or confirm it is off on purpose and say so clearly.",
       "criteria": [
@@ -320,7 +404,13 @@
       ],
       "verifier": "Chuck, Solar",
       "currentStatus": "Broken (last tested Dec 15, 2026 7:10 PM CT)",
-      "proof": null
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/a905e89",
+        "label": "GotSOL-internal commit a905e89 (private repo)"
+      },
+      "commits": "a905e89 (Dec 17, 2026 12:07 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
+      "verifiedLive": "Code: a905e89 changed isSnsDomainEnabledFromEnv() in src/lib/feature-flags.ts so .sol is on unless NEXT_PUBLIC_SNS_DOMAIN_ENABLED is false. Live: the deployed bundle /_next/static/chunks/5778-922f924460f90984.js contains the default-on check.",
+      "remaining": "Sign in, open the test merchant .sol page and confirm it loads, and confirm a linked test .sol name resolves to the merchant wallet. Do the breakage check."
     },
     {
       "wbs": "2.2.1",
@@ -336,7 +426,13 @@
       ],
       "verifier": "Chuck, Solar",
       "currentStatus": "Partly works (last tested Dec 15, 2026 7:12 PM CT)",
-      "proof": null
+      "proof": null,
+      "evidence": [
+        "Source: src/components/merchant/store-subdomain-settings.tsx lines 194 to 198 show the \"Set NEXT_PUBLIC_ROOT_DOMAIN\" warning when the variable is not set, and line 220 falls back to .{process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'your-domain.com'}.",
+        "Live: the deployed bundle https://gotsol.app/_next/static/chunks/app/pay-links/page-74d4bffbb63788dd.js still reads process.env.NEXT_PUBLIC_ROOT_DOMAIN at runtime instead of a fixed value. Next.js replaces NEXT_PUBLIC_ variables with their value at build time, so this shows NEXT_PUBLIC_ROOT_DOMAIN is not set in the production build (rechecked Dec 17, 2026, about 5:15 PM CT).",
+        "Reproduce: sign in, open the test merchant storefront settings page, and look for the root domain warning and the .your-domain.com preview. Or open the bundle above and search for NEXT_PUBLIC_ROOT_DOMAIN.",
+        "To close: set NEXT_PUBLIC_ROOT_DOMAIN for production and redeploy, or change the component, then confirm the settings page shows the real public link and it opens the published store."
+      ]
     },
     {
       "wbs": "3.1.1",
@@ -352,7 +448,13 @@
       ],
       "verifier": "Toly",
       "currentStatus": "Broken (last tested Dec 16, 2026 9:25 AM CT)",
-      "proof": null
+      "proof": null,
+      "evidence": [
+        "Live (mainnet RPC, checked Dec 17, 2026): program 2bavxgoQqY3wE784K8FdFJp1kTBxJaJrDoW5GJ3y8S9z, ProgramData account DLUBJx7T7UEeaNv4b9NcqcckYyuBraCKELAGSZKSwBZ, last deployed at slot 475202008, upgrade authority present.",
+        "The program binary starts with ELF magic 7f454c46 and its ELF e_flags value is 0, which means SBPF v0, not SBPF v3.",
+        "Source: no commit since Dec 1, 2026 changed the anchor/ program folder in GotSOL-internal.",
+        "Reproduce: read the ProgramData account with getAccountInfo, skip the 45-byte header, and read the 4-byte e_flags field at ELF offset 48."
+      ]
     },
     {
       "wbs": "3.1.7",
@@ -365,7 +467,12 @@
       ],
       "verifier": "Toly, Cipher",
       "currentStatus": "Broken (last tested Dec 16, 2026 9:25 AM CT)",
-      "proof": null
+      "proof": null,
+      "evidence": [
+        "GitHub Actions CI run #66 on main at bca94d2 (Dec 17, 2026 12:43 PM CT) failed. The last 10 runs on main, #57 through #66, all failed.",
+        "Failing step: \"Run pnpm exec vitest run src/lib/__tests__\". reviewer-routes.test.ts and storefront-order-expiry.test.ts fail with \"Database not configured: set POSTGRES_URL or POSTGRES_HOST, POSTGRES_USER, POSTGRES_PASSWORD, and POSTGRES_DATABASE\", and reviewer-key.test.ts runs 0 tests.",
+        "Reproduce: open the Actions tab of GotSOL-US-VI/GotSOL-internal, select the latest CI run on main, and read the failed test step log."
+      ]
     },
     {
       "wbs": "3.1.2",
@@ -382,9 +489,20 @@
       ],
       "verifier": "Cipher",
       "currentStatus": "Not tested (last tested Dec 16, 2026 6:35 AM CT)",
-      "proof": null
+      "proof": null,
+      "evidence": [
+        "Source: pnpm-lock.yaml on GotSOL-internal main (bca94d2) lists semver@1.0.2, semver@6.3.1, semver@7.7.2, semver@7.7.3 and semver@7.8.6.",
+        "semver@1.0.2 is inside the range affected by GHSA-rfgr-cjwv-66j6 (below 5.7.2).",
+        "Reproduce: open pnpm-lock.yaml on main and search for \"semver@\"."
+      ]
     }
-  ]
+  ],
+  "trackerCounts": {
+    "total": 14,
+    "Open": 6,
+    "Reported Done": 8,
+    "Verified & Closed": 0
+  }
 }
 </script>
 
@@ -407,6 +525,16 @@
     var s = DATA.snapshot;
     document.getElementById("snap-scope").textContent = s.scope + ".";
     var keys = ["Works", "Claim-ready", "Partly works", "Broken"];
+    var up = document.getElementById("updated");
+    if (up) up.textContent = "Last updated: " + (DATA.updated || "");
+    var tc = DATA.trackerCounts;
+    var prog = document.getElementById("progress");
+    if (tc && prog) {
+      var cells = [["total", "Items"], ["Verified & Closed", "Verified & Closed"], ["Reported Done", "Reported Done"], ["Open", "Open"]];
+      prog.innerHTML = cells.map(function (c) {
+        return '<div class="cell"><span class="num">' + esc(tc[c[0]]) + '</span><span class="lbl">' + esc(c[1]) + '</span></div>';
+      }).join("");
+    }
     document.getElementById("snapshot").innerHTML = keys.map(function (k) {
       return '<div class="cell"><span class="num">' + esc(s.counts[k]) + '</span><span class="lbl">' + esc(k) + '</span></div>';
     }).join("");
@@ -417,7 +545,7 @@
     if (it.proof && safeUrl(it.proof.url)) {
       proof = '<a href="' + esc(it.proof.url) + '" rel="noopener">' + esc(it.proof.label || it.proof.url) + '</a>';
     } else {
-      proof = '<span class="proof-empty">No proof link yet. Guil adds a commit, PR, or GitHub Issue reference when reporting.</span>';
+      proof = '<span class="proof-empty">' + (it.status === "Open" ? "No fix reported yet." : "No proof link yet.") + ' Guil adds a commit, PR, or GitHub Issue reference when reporting.</span>';
     }
     var pcls = "badge " + it.priority.toLowerCase();
     return '<article class="card" data-priority="' + esc(it.priority) + '" data-status="' + esc(it.status) + '">' +
@@ -432,11 +560,16 @@
       '<dt>Verifier</dt><dd>' + esc(it.verifier) + '</dd>' +
       '<dt>Current GotSOL.app status (v1.1)</dt><dd>' + esc(it.currentStatus) + '</dd>' +
       '<dt>Proof / PR link</dt><dd>' + proof + '</dd>' +
+      (it.commits ? '<dt>Commit(s)</dt><dd class="mono">' + esc(it.commits) + '</dd>' : '') +
+      (it.verifiedLive ? '<dt>Verified live so far (Dec 17, 2026)</dt><dd>' + esc(it.verifiedLive) + '</dd>' : '') +
+      (it.remaining ? '<dt>Still needed to move to Verified &amp; Closed</dt><dd>' + esc(it.remaining) + '</dd>' : '') +
+      (it.evidence && it.evidence.length ? '<dt>Evidence and reproduction steps (checked Dec 17, 2026)</dt><dd><ul>' +
+        it.evidence.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join("") + '</ul></dd>' : '') +
       '</dl></article>';
   }
 
   function haystack(it) {
-    return [it.wbs, it.priority, it.status, it.title, it.summary, it.verifier, it.currentStatus].concat(it.criteria).join(" ").toLowerCase();
+    return [it.wbs, it.priority, it.status, it.title, it.summary, it.verifier, it.currentStatus, it.commits, it.verifiedLive, it.remaining].concat(it.criteria, it.evidence || []).join(" ").toLowerCase();
   }
 
   function render() {
