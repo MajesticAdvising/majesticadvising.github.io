@@ -2,7 +2,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Dec 18, 2026 (3:15 PM CT): P1, P2, and all 4 minor-bug fixes live-verified PASS; commit d880b38f (deploy dpl_5qT1kN7q, SAFE per Cipher) live with sold-out checkout guard and N80 /api/marketplace/search rate limit (60/min per IP per server instance, OpenAPI updated, 169 tests passed; not burst-tested). 0 Open, 14 Reported Done, 0 Verified & Closed. Ryan approved pay-page fee wording: 'Your wallet may pay the Solana network fee.'",
+  "updated": "Dec 18, 2026 (3:17 PM CT): P1, P2, and all 4 minor-bug fixes live-verified PASS; commit d880b38f (deploy dpl_5qT1kN7q, SAFE per Cipher) live. Burst test on /api/marketplace/search (70 requests in 33.01s) returned 70/70 HTTP 200 with zero 429s — N80 stays open (in-memory per-instance limiter not enforcing 60/min globally on Vercel; ratelimit-policy header still shows w=3600). 0 Open, 14 Reported Done, 0 Verified & Closed. Ryan approved pay-page fee wording: 'Your wallet may pay the Solana network fee.'",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -471,8 +471,8 @@
       },
       {
         "what": "P3 N80: /api/marketplace/search has no rate limit (WBS 2.12.1)",
-        "detail": "Guil fixed N80 in commit d880b38f (live on deploy dpl_5qT1kN7q, 1:14 PM CT, 169 tests passed; Cipher security scan SAFE, 0 new findings/secrets). Live OpenAPI spec documents the 60 req/min per-IP per-server-instance limit and 429 + Retry-After response. Normal requests return header 'ratelimit-policy: \"ip\";q=60;w=3600' (not burst-tested against production). Remains low-priority P3 backlog note because the limiter is in-memory per server instance without shared cache.",
-        "status": "Reported Done — partly mitigated (P3, lower concern)"
+        "detail": "Live burst test Dec 18, 2026, 3:16 PM CT (authorized by Ryan): sent 70 sequential requests to GET https://gotsol.app/api/marketplace/search?q=ratelimitcheck in 33.01s; all 70 returned HTTP 200 with zero 429s (likely because the in-memory limiter in commit d880b38f / deploy dpl_5qT1kN7q is per Vercel serverless instance without a shared store). Live OpenAPI documents 60/min + 429, while response header still shows 'ratelimit-policy: \"ip\";q=60;w=3600'. Needs shared/edge rate limiting to enforce 60/min in production.",
+        "status": "FAIL live burst test — stays open (P3)"
       }
     ]
   }
