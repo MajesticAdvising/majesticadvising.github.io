@@ -149,7 +149,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Dec 18, 2026 (3:17 PM CT): P1, P2, and all 4 minor-bug fixes live-verified PASS; commit d880b38f (deploy dpl_5qT1kN7q, SAFE per Cipher) live. Burst test on /api/marketplace/search (70 requests in 33.01s) returned 70/70 HTTP 200 with zero 429s — N80 stays open (in-memory per-instance limiter not enforcing 60/min globally on Vercel; ratelimit-policy header still shows w=3600). 0 Open, 14 Reported Done, 0 Verified & Closed. Ryan approved pay-page fee wording: 'Your wallet may pay the Solana network fee.'",
+  "updated": "Dec 18, 2026 (4:45 PM CT): P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0), and shared N80 rate limiting (01961403 / dpl_7Qh1faEyuEXPDs3minmU2cicTL2B) all live-verified PASS. Single-IP burst test on /api/marketplace/search (70 requests in 13.76s) returned 60 HTTP 200 and 10 HTTP 429 (tripped on #61, Retry-After: 60, ratelimit-policy: \"ip\";q=60;w=60). 0 Open, 14 Reported Done, 0 Verified & Closed.",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -371,7 +371,7 @@
       ],
       "commits": "23233f76 (Dec 18, 2026 9:02 AM CT), 'Add a public marketplace so people and agents can find products a merchant chose to list.' Guil reported it by email 'Workbook - P0' at 9:04 AM CT Dec 18. live on gotsol.app as production deploy dpl_2a1hLPgLuBCRKgQAmDhmNLZaCVRG (commit 9711c908, 9:23 AM CT, which includes d73c2afe, 23233f76 and 963614ea); all checks were re-run on it at about 9:31-9:33 AM CT with the same results.",
       "verifiedLive": "Live-checked by Chuck Dec 18, 2026, 9:17-9:33 AM CT (read-only; no wallet connected, no order placed). PASS, human discovery: GET https://gotsol.app/marketplace returns 200 with no sign-in; the rendered page says 'Browse USDC products from merchants who chose to list them. A store stays off the marketplace until the merchant turns it on.' and 'No listed products match that search.' PASS: sitemap.xml includes https://gotsol.app/marketplace (21 URLs). The home page nav and footer each link to /marketplace (visible in the rendered page). PASS, REST: GET /api/marketplace/search with no login returns 200 {\"products\":[],\"merchants\":[],...}; ?q=chuck, ?q=test, ?q=shirt and ?q=gotsol also return 200 with empty lists, which fits both stores being opted out. PASS, MCP and metadata: MCP tools/list returns 17 tools (16 before), including the new search_marketplace and place_store_order. llms.txt has a Marketplace section. agent-card.json lists skill search-marketplace. openapi.json lists /api/marketplace/search (13 paths). PASS, breakage check: /storefront/gotsol returns 200 with its 4 shirts; the USDC, Solana and Jupiter icons and /api/payment/icon return 200; no console errors or failed requests on /, /marketplace or /storefront/gotsol.",
-      "remaining": "Not verified by us: the opted-in view (a listed product showing, with price, shipping and checkout link), the click-through from a marketplace card to checkout, and the merchant dashboard switches 'Show this store in the marketplace' and 'Show in the marketplace'. Those need the merchant sign-in, and Guil tested them on chuck-test himself. Running search_marketplace through MCP (needs an API key). Kept at Reported Done until the opted-in view and checkout click-through are checked independently. Security scan (Cipher, Dec 18): deploy dpl_2a1hLPgL (commit 9711c908) is SAFE with 0 new P0/P1 issues and 0 secret hits; one minor P3 note (N80): the public /api/marketplace/search endpoint has no rate limit yet."
+      "remaining": "Not verified by us: the opted-in view (a listed product showing, with price, shipping and checkout link), the click-through from a marketplace card to checkout, and the merchant dashboard switches 'Show this store in the marketplace' and 'Show in the marketplace'. Those need the merchant sign-in, and Guil tested them on chuck-test himself. Running search_marketplace through MCP (needs an API key). Kept at Reported Done until the opted-in view and checkout click-through are checked independently. Security scan (Cipher, Dec 18): deploy dpl_2a1hLPgL (commit 9711c908) is SAFE with 0 new P0/P1 issues and 0 secret hits; P3 N80 (/api/marketplace/search rate limit) is now fixed in commit 01961403 (dpl_7Qh1faEyuEXPDs3minmU2cicTL2B) and live-verified PASS (60x200, 10x429 from #61, Retry-After: 60, w=60)."
     },
     {
       "wbs": "2.7.5",
@@ -608,8 +608,8 @@
     "minorFollowUps": [
       {
         "what": "Pay page fee wording (Guil note, Dec 18 12:46 PM CT)",
-        "detail": "Approved by Ryan (Dec 18, 2026, 1:17 PM CT): update live pay-page copy from 'You pay the Solana network fee.' to 'Your wallet may pay the Solana network fee.' (not yet live in deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7; ready for Guil to ship).",
-        "status": "Approved — ready to deploy"
+        "detail": "Shipped in commit 0963dd0 (deploy dpl_7Zh3UZV4JKx6p4yau2eGT8jrHZai, 4:29 PM CT). Live-verified Dec 18, 4:41 PM CT: both the pay-page bundle and POS QR bundle contain 'Your wallet may pay the Solana network fee.' with zero occurrences of the old wording.",
+        "status": "PASS live (0963dd0)"
       },
       {
         "what": "Marketplace sold-out fix (Guil: verified locally, not yet in production)",
@@ -618,8 +618,8 @@
       },
       {
         "what": "P3 N80: /api/marketplace/search has no rate limit (WBS 2.12.1)",
-        "detail": "Live burst test Dec 18, 2026, 3:16 PM CT (authorized by Ryan): sent 70 sequential requests to GET https://gotsol.app/api/marketplace/search?q=ratelimitcheck in 33.01s; all 70 returned HTTP 200 with zero 429s (likely because the in-memory limiter in commit d880b38f / deploy dpl_5qT1kN7q is per Vercel serverless instance without a shared store). Live OpenAPI documents 60/min + 429, while response header still shows 'ratelimit-policy: \"ip\";q=60;w=3600'. Needs shared/edge rate limiting to enforce 60/min in production.",
-        "status": "FAIL live burst test — stays open (P3)"
+        "detail": "Fixed in commit 01961403 (deploy dpl_7Qh1faEyuEXPDs3minmU2cicTL2B, 4:35 PM CT) using a shared atomic Postgres counter across Vercel instances. Live-verified PASS Dec 18, 4:45 PM CT (authorized by Ryan): 70 keep-alive requests from a single IP to GET https://gotsol.app/api/marketplace/search?q=keepalivecheck in 13.76s returned 60 HTTP 200 and 10 HTTP 429 (tripped on request #61 with Retry-After: 60, ratelimit-policy: \"ip\";q=60;w=60, and JSON error body). OpenAPI spec matches (60 requests per 60 seconds per IP across server instances).",
+        "status": "PASS live (01961403)"
       }
     ]
   }
