@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T16:24:13.240Z",
+  "fetched_at": "2026-12-18T01:21:31.257Z",
   "topics": {
     "overview": [
       {
@@ -112,6 +112,18 @@
       }
     ],
     "banks": [
+      {
+        "t": "Oobit expands bank deposits for US dollar stablecoins",
+        "u": "https://cfotech.news/story/oobit-expands-bank-deposits-for-us-dollar-stablecoins",
+        "d": "cfotech.news",
+        "s": "20261216T053000Z"
+      },
+      {
+        "t": "Triple - A receives full VARA licence for Broker - Dealer Services in Dubai",
+        "u": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
+        "d": "prnewswire.com",
+        "s": "20261216T053000Z"
+      },
       {
         "t": "SBI, Kbank Agree to Test Stablecoin Transfers as BOJ Meeting Nears",
         "u": "https://econotimes.com/SBI-Kbank-Agree-to-Test-Stablecoin-Transfers-as-BOJ-Meeting-Nears-1786594",
@@ -231,18 +243,6 @@
         "u": "https://localnews8.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
         "d": "localnews8.com",
         "s": "20261129T123000Z"
-      },
-      {
-        "t": "Trump crypto venture faces sell - off and investor revolt",
-        "u": "https://thearabianpost.com/trump-crypto-venture-faces-sell-off-and-investor-revolt/",
-        "d": "thearabianpost.com",
-        "s": "20261129T101500Z"
-      },
-      {
-        "t": "XRP Ledger validators back native lending protocol",
-        "u": "https://thearabianpost.com/xrp-ledger-validators-back-native-lending-protocol/",
-        "d": "thearabianpost.com",
-        "s": "20261129T101500Z"
       }
     ],
     "policy": [
