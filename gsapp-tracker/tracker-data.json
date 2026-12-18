@@ -2,7 +2,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Dec 18, 2026, Guil 'Workbook - P0' live check (9:17-9:33 AM CT) against GotSOL-internal 9711c908, production deploy dpl_2a1hLPgLuBCRKgQAmDhmNLZaCVRG on gotsol.app. Non-wallet checks only: 5 Open, 9 Reported Done, 0 Verified & Closed.",
+  "updated": "Dec 18, 2026 (1:18 PM CT): P1 & P2 live-checked (11:38–11:43 AM CT, main 7d48d775) and all 4 minor-bug fixes live-verified PASS (1:11–1:16 PM CT, deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7). Read-only checks (no wallet/payment). 0 Open, 14 Reported Done, 0 Verified & Closed. Ryan approved pay-page fee wording: 'Your wallet may pay the Solana network fee.'",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -102,7 +102,7 @@
       ],
       "commits": "963614ea (Dec 18, 2026 8:38 AM CT), 'Say the customer pays the Solana network fee on the pay page.' Changes src/app/pay-links/page.tsx and src/components/payments/payment-qr.tsx. Guil reported it by email 'Workbook - P0' at 9:04 AM CT Dec 18. live on gotsol.app as production deploy dpl_2a1hLPgLuBCRKgQAmDhmNLZaCVRG (commit 9711c908, 9:23 AM CT, which includes d73c2afe, 23233f76 and 963614ea); all checks were re-run on it at about 9:31-9:33 AM CT with the same results.",
       "verifiedLive": "Live-checked by Chuck Dec 18, 2026, 9:17-9:33 AM CT (read-only; no wallet connected, no payment sent). PASS, old line gone: 'All fees covered by GotSOL' is not in any of the 139 deployed JavaScript files of the live build (pay-links page, POS page and all shared chunks). PASS, pay page: the live pay-links bundle app/pay-links/page-dda61e2813de534c.js contains children:\"You pay the Solana network fee.\" Rendered in headless Chromium, https://gotsol.app/pay-links?merchant=76BEUcMv...&amount=30000&token=USDC&network=mainnet-beta shows 'Amount $0.030000 USDC' and the green line 'You pay the Solana network fee.' (screenshot rerun-d73c/shot_paylink_30000.png). This is the same pay-links page a store order opens (it reads order_id). PASS in the deployed code, POS QR: the live POS page bundle app/merchant/dashboard/[merchantId]/point-of-sale/page-b56c8c3fae578b8b.js contains 'You pay the Solana network fee.' in both spots (the normal line and the line under a .sol name). The POS QR dialog itself needs the merchant sign-in, so it was not opened on screen. PASS, breakage check: the pay page loads with its QR; /storefront/gotsol returns 200 with its 4 shirts; USDC Token.svg, solanaLogoMark.svg, jupiter-logo.webp and /api/payment/icon all return 200. Side note: opening the pay page sends POST /api/payment/ensure-ata, which returns 503 (known earlier issue, not caused by this copy change).",
-      "remaining": "Not verified: that the customer actually pays the network fee on a new payment (needs the customer SOL balance before and after and the decoded fee payer; penny tests are on hold). The POS QR dialog wording on screen (needs merchant sign-in). An unpaid store-order pay page on screen (needs a new order; the existing order 3bbfde7c is paid and shows 'Payment Successful!'). Criterion 'Final wording is approved before it goes live': Gunny's approval of the exact wording 'You pay the Solana network fee.' is not recorded. Kept at Reported Done until those are done."
+      "remaining": "Not verified: that the customer actually pays the network fee on a new payment (needs the customer SOL balance before and after and the decoded fee payer; penny tests are on hold). The POS QR dialog wording on screen (needs merchant sign-in). An unpaid store-order pay page on screen (needs a new order; the existing order 3bbfde7c is paid and shows 'Payment Successful!'). Criterion 'Final wording is approved before it goes live': Ryan's approval of the exact wording 'You pay the Solana network fee.' is not recorded. Kept at Reported Done until those are done."
     },
     {
       "wbs": "2.7.1, 2.7.2",
@@ -252,7 +252,7 @@
     {
       "wbs": "2.6.9",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Fix or remove GotSOL.app donation links and QR",
       "summary": "Donation links and QR on GotSOL.app were broken. The Dec 17 fix turned donation links on and valid merchant links now work, but the Dec 17 evening live check found a new bug: an invalid donation link still shows a \"Donate SOL\" page with a QR code for the invalid text. Needs fix.",
       "criteria": [
@@ -267,8 +267,8 @@
         "label": "GotSOL-internal commit a905e89 (private repo)"
       },
       "commits": "a905e89 (Dec 17, 2026 12:07 PM CT), included in bca94d2, live on gotsol.app since Dec 17, 2026 12:43 PM CT.",
-      "verifiedLive": "Code: a905e89 changed the donation default in src/lib/site-settings.ts from false to true. Live-checked Dec 17 evening (non-wallet, 7:23-7:36 PM CT): valid link works: GET /api/features/donation-link returns 200 {\"enabled\":true}; the test merchant page /donate/AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL renders \"Donate SOL\" with that address and a QR that decodes to AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL; with ?token=USDC it shows the USDC token account HngtkojXEt4Vp3pvJrHu5bjqHq1L4SoogPaSYCP2aJaQ, which matches the locally derived USDC ATA; /api/donation/ensure-ata?merchantPubkey=AtNiCo... returns {\"exists\":true}; no console errors. FAIL, new bug found Dec 17 evening: https://gotsol.app/donate/abc returns HTTP 200, heading \"Donate SOL\", address field \"abc\", and a QR code that decodes to \"abc\" (checked twice with curl, then in headless Chromium, and again with /donate/not-a-wallet-1217, whose QR decodes to \"not-a-wallet-1217\"). https://gotsol.app/donate/abc?token=USDC returns 200, heading \"Donate USDC\", with a blank address and no QR. Cause (source at bca94d2, src/app/donate/[merchantId]/DonateClientPage.tsx): the page only rejects an empty param and never checks that the param is a valid Solana public key before building the SOL QR; for USDC, new PublicKey() fails, so the address comes out blank. Impact: a mistyped or truncated donation link invites a donor to send SOL to an invalid address. Live recheck Dec 18, 2026 about 9:27 AM CT on d73c2afe (commit 9:17 AM CT, 'Reject a donation link that is not a Solana address instead of drawing a QR for the text.'): /donate/abc, /donate/not-a-wallet-1217 and /donate/abc?token=USDC now show 'Donation link not found. This donation link is not available.' with no QR (HTTP 200). The valid link /donate/AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL still shows 'Donate SOL' with the SOL address. The invalid-address bug is fixed live.",
-      "remaining": "Invalid-address bug fixed live (d73c2afe, checked Dec 18 about 9:27 AM CT). Still needed: send a 0.03 USDC (or SOL) donation to the valid link and confirm it arrives (needs a wallet payment), and the breakage check. Kept Open until then.",
+      "verifiedLive": "Code: a905e89 changed the donation default in src/lib/site-settings.ts from false to true. Live-checked Dec 17 evening (non-wallet, 7:23-7:36 PM CT): valid link works: GET /api/features/donation-link returns 200 {\"enabled\":true}; the test merchant page /donate/AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL renders \"Donate SOL\" with that address and a QR that decodes to AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL; with ?token=USDC it shows the USDC token account HngtkojXEt4Vp3pvJrHu5bjqHq1L4SoogPaSYCP2aJaQ, which matches the locally derived USDC ATA; /api/donation/ensure-ata?merchantPubkey=AtNiCo... returns {\"exists\":true}; no console errors. FAIL, new bug found Dec 17 evening: https://gotsol.app/donate/abc returns HTTP 200, heading \"Donate SOL\", address field \"abc\", and a QR code that decodes to \"abc\" (checked twice with curl, then in headless Chromium, and again with /donate/not-a-wallet-1217, whose QR decodes to \"not-a-wallet-1217\"). https://gotsol.app/donate/abc?token=USDC returns 200, heading \"Donate USDC\", with a blank address and no QR. Cause (source at bca94d2, src/app/donate/[merchantId]/DonateClientPage.tsx): the page only rejects an empty param and never checks that the param is a valid Solana public key before building the SOL QR; for USDC, new PublicKey() fails, so the address comes out blank. Impact: a mistyped or truncated donation link invites a donor to send SOL to an invalid address. Live recheck Dec 18, 2026 about 9:27 AM CT on d73c2afe (commit 9:17 AM CT, 'Reject a donation link that is not a Solana address instead of drawing a QR for the text.'): /donate/abc, /donate/not-a-wallet-1217 and /donate/abc?token=USDC now show 'Donation link not found. This donation link is not available.' with no QR (HTTP 200). The valid link /donate/AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL still shows 'Donate SOL' with the SOL address. The invalid-address bug is fixed live. Guil 'Workbook - P1' (11:12 AM CT) recheck, Dec 18 11:38-11:43 AM CT, read-only, no wallet, no payment, against gotsol.app production deploy dpl_6ic2GeB9LyYqTPdQqZbPdEzvurSe = GotSOL-internal main 7d48d775 (Vercel status success, 11:24 AM CT): PASS for the invalid-address fix. /donate/not-a-real-address, /donate/not-a-real-address?token=USDC, /donate/abc, /donate/chuck-test, /donate/not-a-wallet-1217?token=USDC and a 45-character bad address each render \"Donation link not found / This donation link is not available\" with no QR image (HTTP status is 200, not 404). GET /api/features/donation-link returns {\"enabled\":true}. The valid link /donate/AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL?token=USDC shows \"Donate USDC\", a QR that decodes to HngtkojXEt4Vp3pvJrHu5bjqHq1L4SoogPaSYCP2aJaQ, and that same USDC address; without ?token=USDC it shows \"Donate SOL\" with a QR that decodes to AtNiCoZG.... Breakage: /storefront/chuck-test loads (200, 0 published products, same as the morning check); USDC icon /icons/branding/Token Logo/USDC Token.svg, Solana icon /icons/branding/solanaLogoMark.svg and Jupiter icon /icons/jupiter-logo.webp all return 200. Code: d73c2afe makes the server page call notFound() unless the path is a valid Solana address.",
+      "remaining": "Invalid-address bug fixed live (d73c2afe; rechecked Dec 18 11:38-11:43 AM CT on 7d48d775). Still needed: send a 0.03 USDC (or SOL) donation to the valid link and confirm it arrives (needs a wallet payment). Guil says no donor wallet key was on his machine, so it was not sent. Kept Reported Done until then.",
       "evidence": [
         "Live FAIL: open https://gotsol.app/donate/abc without sign-in. It returns 200, shows \"Donate SOL\", lists abc as the address, and the QR decodes to abc. Open https://gotsol.app/donate/not-a-wallet-1217 for the same result.",
         "Live FAIL: open https://gotsol.app/donate/abc?token=USDC. It returns 200, shows \"Donate USDC\", with a blank address and no QR.",
@@ -301,7 +301,7 @@
     {
       "wbs": "2.2.1",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Fix GotSOL.app store settings warning and confirm the public store link format",
       "summary": "The storefront settings page shows a \"root domain is not set\" warning and a placeholder public link.",
       "criteria": [
@@ -312,19 +312,25 @@
       ],
       "verifier": "Chuck, Solar",
       "currentStatus": "Partly works (last tested Dec 15, 2026 7:12 PM CT)",
-      "proof": null,
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/9711c908",
+        "label": "GotSOL-internal commit 9711c908 (private repo)"
+      },
       "evidence": [
         "Source: src/components/merchant/store-subdomain-settings.tsx lines 194 to 198 show the \"Set NEXT_PUBLIC_ROOT_DOMAIN\" warning when the variable is not set, and line 220 falls back to .{process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'your-domain.com'}.",
         "Live: the deployed bundle https://gotsol.app/_next/static/chunks/app/pay-links/page-74d4bffbb63788dd.js still reads process.env.NEXT_PUBLIC_ROOT_DOMAIN at runtime instead of a fixed value. Next.js replaces NEXT_PUBLIC_ variables with their value at build time, so this shows NEXT_PUBLIC_ROOT_DOMAIN is not set in the production build (rechecked Dec 17, 2026, about 5:15 PM CT).",
         "Reproduce: sign in, open the test merchant storefront settings page, and look for the root domain warning and the .your-domain.com preview. Or open the bundle above and search for NEXT_PUBLIC_ROOT_DOMAIN.",
         "To close: set NEXT_PUBLIC_ROOT_DOMAIN for production and redeploy, or change the component, then confirm the settings page shows the real public link and it opens the published store.",
         "Live recheck Dec 17 evening: the deployed bundle page-74d4bffbb63788dd.js still reads process.env.NEXT_PUBLIC_ROOT_DOMAIN at runtime, so the variable is still unset. Still Open."
-      ]
+      ],
+      "commits": "9711c908 (Dec 18, 2026 9:22 AM CT), live on gotsol.app; still included in main 7d48d775.",
+      "verifiedLive": "Guil 'Workbook - P1' recheck, Dec 18 11:38-11:43 AM CT, against gotsol.app production deploy dpl_6ic2GeB9LyYqTPdQqZbPdEzvurSe = GotSOL-internal main 7d48d775 (Vercel status success, 11:24 AM CT): PASS on code and public side. The deployed storefront settings bundle /_next/static/chunks/app/merchant/dashboard/%5BmerchantId%5D/storefront/page-e0faee88dfc6c40e.js labels the field \"Store link\", prefixes it with https://gotsol.app/storefront/ (SITE_URL is fixed to https://gotsol.app), and no longer contains \"your-domain.com\" or the \"root domain is not set\" warning. Code: 9711c908 replaced the subdomain preview with publicStorefrontUrl(slug) = SITE_URL/storefront/{slug}. Public stores load: /storefront/gotsol 200 with the 4 T-shirt products ($18.00, photos, Add to cart); /storefront/chuck-test 200 (0 published products). Icons USDC, Solana, Jupiter return 200. Not verified: the settings screen itself, which is behind sign-in (Guil also could not open it signed out).",
+      "remaining": "Sign in as the test merchant, open the storefront settings page, and confirm on screen that there is no root-domain warning and the preview shows https://gotsol.app/storefront/{slug} and opens the published store."
     },
     {
       "wbs": "3.1.1",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Rebuild the Solana program for SBPF v3 (SIMD-0500)",
       "summary": "The live GotSOL program must be rebuilt for SBPF v3 so it can still be upgraded after SIMD-0500.",
       "criteria": [
@@ -335,18 +341,24 @@
       ],
       "verifier": "Toly",
       "currentStatus": "Broken (last tested Dec 16, 2026 9:25 AM CT)",
-      "proof": null,
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/455c1195",
+        "label": "GotSOL-internal commit 455c1195, MAINNET_DEPLOYMENT.md (private repo)"
+      },
       "evidence": [
         "Live (mainnet RPC, checked Dec 17, 2026): program 2bavxgoQqY3wE784K8FdFJp1kTBxJaJrDoW5GJ3y8S9z, ProgramData account DLUBJx7T7UEeaNv4b9NcqcckYyuBraCKELAGSZKSwBZ, last deployed at slot 475202008, upgrade authority present.",
         "The program binary starts with ELF magic 7f454c46 and its ELF e_flags value is 0, which means SBPF v0, not SBPF v3.",
         "Source: no commit since Dec 1, 2026 changed the anchor/ program folder in GotSOL-internal.",
         "Reproduce: read the ProgramData account with getAccountInfo, skip the 45-byte header, and read the 4-byte e_flags field at ELF offset 48."
-      ]
+      ],
+      "commits": "455c1195 (Dec 18, 2026 11:03 AM CT) records the upgrade; the upgrade itself is on-chain.",
+      "verifiedLive": "Guil 'Workbook - P1' recheck, Dec 18 about 11:41 AM CT, mainnet public RPC (finalized), read-only: PASS for the upgrade. Upgrade transaction 4MjmCtni4ifS2YsQUKb3RD1cv5tZEDTo7fpir4SwjRsNZ8RWhnLdzANbryXyxqMHSQYopj66RoJEz2vbPjKCJoeS finalized at slot 483075725 (Dec 18, 2026 10:47:46 AM CT), succeeded, log \"Upgraded program 2bavxgoQqY3wE784K8FdFJp1kTBxJaJrDoW5GJ3y8S9z\", signed by upgrade authority fo7g4Fimat2Qwy57trZiAvijCB1M3yHjKTWkAPNuWK2. ProgramData DLUBJx7T7UEeaNv4b9NcqcckYyuBraCKELAGSZKSwBZ records deploy slot 483075725 and the same upgrade authority. Program 2bavxgoQqY3wE784K8FdFJp1kTBxJaJrDoW5GJ3y8S9z is still executable and still points to that ProgramData. The on-chain binary is 465,080 bytes, ELF e_flags 0x3 (SBPF v3; was 0x0), SHA-256 73ec20cc...e5dab2, matching MAINNET_DEPLOYMENT.md. Not verified: live checkout settlement after the upgrade. No transaction referencing the program or ProgramData after slot 483075725, and none on the chuck-test merchant wallet AtNiCo... or its USDC account HngtkojX... since Dec 15, so no live post-upgrade payment was seen. Guil's unsigned WithdrawSpl simulation was not re-run.",
+      "remaining": "Observe one live payment settle through the upgraded program (checkout, store order or withdraw) and confirm checkout is unchanged. Needs a live payment; penny tests need approval."
     },
     {
       "wbs": "3.1.7",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Make CI pass on GotSOL.app main",
       "summary": "GitHub Actions CI is failing on the GotSOL.app main branch.",
       "criteria": [
@@ -360,12 +372,14 @@
         "Failing step: \"Run pnpm exec vitest run src/lib/__tests__\". reviewer-routes.test.ts and storefront-order-expiry.test.ts fail with \"Database not configured: set POSTGRES_URL or POSTGRES_HOST, POSTGRES_USER, POSTGRES_PASSWORD, and POSTGRES_DATABASE\", and reviewer-key.test.ts runs 0 tests.",
         "Reproduce: open the Actions tab of GotSOL-US-VI/GotSOL-internal, select the latest CI run on main, and read the failed test step log.",
         "Recheck Dec 17 evening: CI run #66 on main at bca94d2 is still the latest, and it failed (runs #62 through #66 all failed). Still Open."
-      ]
+      ],
+      "verifiedLive": "Guil 'Workbook - P1' recheck, Dec 18 about 11:40 AM CT, GitHub Actions: PASS. CI run #72 on main at ecc87d98 (11:08 AM CT) and run #73 on main at 7d48d775 (11:21 AM CT) both succeeded: frozen install (\"Lockfile is up to date\"), fee-split check passed, vitest 34 files / 153 tests passed. Run #71 on 455c1195 (11:03 AM CT) was the last failure. Code: ecc87d98 adds vi.mock('@/lib/db') to marketplace, reviewer-key, reviewer-routes and storefront-order-expiry test suites.",
+      "remaining": "Nothing outstanding from the live check; ready for verifier sign-off (Toly, Cipher) before closing. Keep watching that later pushes stay green."
     },
     {
       "wbs": "3.1.2",
       "priority": "P2",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Update dependency semver to patched versions (GHSA-rfgr-cjwv-66j6)",
       "summary": "Vulnerable copies of the semver dependency remain in the lockfile and should be updated to patched versions.",
       "criteria": [
@@ -377,39 +391,49 @@
       ],
       "verifier": "Cipher",
       "currentStatus": "Not tested (last tested Dec 16, 2026 6:35 AM CT)",
-      "proof": null,
+      "proof": {
+        "url": "https://github.com/GotSOL-US-VI/GotSOL-internal/commit/7d48d775",
+        "label": "GotSOL-internal commit 7d48d775 (private repo)"
+      },
       "evidence": [
         "Source: pnpm-lock.yaml on GotSOL-internal main (bca94d2) lists semver@1.0.2, semver@6.3.1, semver@7.7.2, semver@7.7.3 and semver@7.8.6.",
         "semver@1.0.2 is inside the range affected by GHSA-rfgr-cjwv-66j6 (below 5.7.2).",
         "Reproduce: open pnpm-lock.yaml on main and search for \"semver@\"."
-      ]
+      ],
+      "commits": "7d48d775 (Dec 18, 2026 11:20 AM CT), main head; Vercel production deploy dpl_6ic2GeB9LyYqTPdQqZbPdEzvurSe completed 11:24 AM CT.",
+      "verifiedLive": "Guil 'Workbook - P2' (11:31 AM CT) recheck, Dec 18 about 11:40 AM CT: PASS for lockfile, install, build and icons. pnpm-lock.yaml on main 7d48d775 lists only semver@6.3.2 and semver@7.8.6; the 28 dependency references are 10 to 6.3.2 and 18 to 7.8.6. GHSA-rfgr-cjwv-66j6 affects semver < 5.7.3, >= 6.0.0 < 6.3.2 and >= 7.0.0 < 7.8.6, so both remaining versions are patched. (bare-semver@1.0.2 is still present but is a different package, not node semver.) Code: 7d48d775 adds pnpm overrides pinning semver 6.x to 6.3.2 and 7.x to 7.8.6. CI run #73: frozen install succeeded, 153 tests passed. Production build: the Vercel production deployment for 7d48d775 completed successfully, and gotsol.app serves it. Icons USDC, Solana, Jupiter return 200 on live gotsol.app. Not verified: sign-in dialog, Solflare connection and checkout form (Guil checked these on his local production build; not re-run here, no wallet connected).",
+      "remaining": "Confirm sign-in, wallet connect and checkout still work on the live build (needs sign-in / wallet connect), then Cipher sign-off."
     }
   ],
   "trackerCounts": {
     "total": 14,
-    "Open": 5,
-    "Reported Done": 9,
+    "Open": 0,
+    "Reported Done": 14,
     "Verified & Closed": 0
   },
   "liveCheckFindings": {
-    "title": "Additional Live-Check Findings (Dec 17 Evening, plus Dec 18 Guil P0 check)",
+    "title": "Additional Live-Check Findings (Dec 17 Evening, plus Dec 18 Guil P0 check and Dec 18 minor-bug recheck)",
     "intro": "Read-only, non-wallet live check of gotsol.app on Dec 17, 2026, 7:23-7:36 PM CT, against bca94d2 (production deploy dpl_EEtesLkTW5V8rBeSLraLmUw8RShh). No wallet was connected and no payment was sent. These findings are shared so every team member has the same operational picture.",
     "minor": [
       {
         "what": "Withdraw action icon points to localhost",
-        "detail": "GET https://gotsol.app/api/withdraw/transaction?merchant=AtNiCo...&amount=0.03 returns 200 with \"icon\":\"http://localhost:3000/gotsol-logo.png\". This only affects the icon shown by Solana Actions clients. Cosmetic; not known to be introduced by the Dec 17 fix."
+        "detail": "GET https://gotsol.app/api/withdraw/transaction?merchant=AtNiCo...&amount=0.03 returns 200 with \"icon\":\"http://localhost:3000/gotsol-logo.png\". This only affects the icon shown by Solana Actions clients. Cosmetic; not known to be introduced by the Dec 17 fix. Live recheck Dec 18, 2026, 1:11-1:16 PM CT (read-only; no sign-in, no wallet, no payment), production deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7. FIXED live: GET https://gotsol.app/api/withdraw/transaction?merchant=AtNiCoZGQM2NcvWHeMXi1iED9cNtcTTcHh63d5XsaWPL&amount=0.03 and the same with merchant=76BEUcMvrvh5ewFuVPAeCM2cnrJQF5x9F9iuwo5UNrBz both return 200 with \"icon\":\"https://gotsol.app/logo-256.png\". GET https://gotsol.app/logo-256.png returns 200, image/png, 256x256 PNG, 7,718 bytes. Guil's Dec 18 12:46 PM CT fix confirmed.",
+        "recheckDec18MinorBugs": "PASS"
       },
       {
         "what": "Receipt API returns HTTP 500 for a bad ID",
-        "detail": "GET https://gotsol.app/api/payment/receipt?id=abc (and ?id=5gZvjQh2...) returns HTTP 500 {\"error\":\"Internal server error\"}. A bad input should return 400 or 404. Not a tracker item; not known to be a Dec 17 regression."
+        "detail": "GET https://gotsol.app/api/payment/receipt?id=abc (and ?id=5gZvjQh2...) returns HTTP 500 {\"error\":\"Internal server error\"}. A bad input should return 400 or 404. Not a tracker item; not known to be a Dec 17 regression. Live recheck Dec 18, 2026, 1:11-1:16 PM CT (read-only; no sign-in, no wallet, no payment), production deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7. FIXED live: GET https://gotsol.app/api/payment/receipt?id=abc returns 400 {\"error\":\"Invalid payment id: expected a UUID\"}; ?id=5gZvjQh2 returns 400 with the same error; ?id=00000000-0000-4000-8000-1bb7595774c4 (random valid UUID) returns 404 {\"error\":\"Payment not found\"}; no id returns 400 {\"error\":\"Missing required parameter: id or signature\"}. Known receipt still loads: ?id=667d1a7b-ef0d-49a5-a2a3-335d10f9e0bc returns 200. Signature lookups still work: GET /api/receipts/{signature} returns 200 for the known public signatures 4LnFcML9... (pay link), 2zdkZkSM... (store order) and 273zT9Mr... (demo). Guil's Dec 18 12:46 PM CT fix confirmed.",
+        "recheckDec18MinorBugs": "PASS"
       },
       {
         "what": "/status page logs a 404 for the Agent guide prefetch",
-        "detail": "On https://gotsol.app/status, the \"Agent guide\" link to /llms.txt triggers a Next.js prefetch, GET /llms.txt?_rsc=..., which returns 404 (browser console: \"Failed to load resource 404\"). /llms.txt itself returns 200, and the link works when clicked."
+        "detail": "On https://gotsol.app/status, the \"Agent guide\" link to /llms.txt triggers a Next.js prefetch, GET /llms.txt?_rsc=..., which returns 404 (browser console: \"Failed to load resource 404\"). /llms.txt itself returns 200, and the link works when clicked. Live recheck Dec 18, 2026, 1:11-1:16 PM CT (read-only; no sign-in, no wallet, no payment), production deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7. FIXED live: on https://gotsol.app/status the \"Agent guide\" link is a plain <a href=\"/llms.txt\">. In headless Chromium, loading /status sent no request for llms.txt and no /llms.txt?_rsc= prefetch; no console errors. Hovering and clicking \"Agent guide\" sent only GET https://gotsol.app/llms.txt and opened it. GET https://gotsol.app/llms.txt returns 200 (text/plain). Note: a manual request to /llms.txt?_rsc=abc12 with an RSC header still returns 404, but the page no longer sends that prefetch. Guil's Dec 18 12:46 PM CT fix confirmed.",
+        "recheckDec18MinorBugs": "PASS"
       },
       {
         "what": "Pay page calls ensure-ata, which returns 503",
-        "detail": "Opening a pay-links page sends POST https://gotsol.app/api/payment/ensure-ata, which returns 503. Known earlier issue (ensure-ata 503 / low relayer SOL, Dec 15 notes). The pay page and QR still load."
+        "detail": "Opening a pay-links page sends POST https://gotsol.app/api/payment/ensure-ata, which returns 503. Known earlier issue (ensure-ata 503 / low relayer SOL, Dec 15 notes). The pay page and QR still load. Live recheck Dec 18, 2026, 1:11-1:16 PM CT (read-only; no sign-in, no wallet, no payment), production deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7. FIXED live for the pay link: opening https://gotsol.app/pay-links?merchant=76BEUcMvrvh5ewFuVPAeCM2cnrJQF5x9F9iuwo5UNrBz&amount=30000&token=USDC&network=mainnet-beta (and the amount=0.03 form) in headless Chromium without a wallet sent no request to /api/payment/ensure-ata and had no console errors. The page shows 'Amount $0.030000 USDC', the QR image (512x512) and the 'Select Wallet' button. The live pay-links bundle app/pay-links/page-884c3d41202d37fd.js contains no 'ensure-ata'. Side note, not the pay link: the POS page bundle app/merchant/dashboard/[merchantId]/point-of-sale/page-b56c8c3fae578b8b.js still contains a POST to /api/payment/ensure-ata when it builds the POS QR; the POS QR needs the merchant sign-in, so it was not checked on screen. Separate observation: the pay link with amount=0.03 (decimal form) shows 'Amount $0.000000 USDC', while amount=30000 shows $0.030000.",
+        "recheckDec18MinorBugs": "PASS"
       }
     ],
     "shipped": [
@@ -432,6 +456,21 @@
       {
         "what": "Public marketplace (23233f76), Dec 18",
         "detail": "PASS on the public side: /marketplace 200 without sign-in and empty while stores are opted out; in sitemap, home nav and footer; /api/marketplace/search 200 empty without login; MCP 17 tools including search_marketplace; llms.txt, agent card and openapi list it. Not verified: opted-in listing and checkout click-through (merchant sign-in). See P0 item 2.12.1."
+      }
+    ],
+    "minorFollowUps": [
+      {
+        "what": "Pay page fee wording (Guil note, Dec 18 12:46 PM CT)",
+        "detail": "Approved by Ryan (Dec 18, 2026, 1:17 PM CT): update live pay-page copy from 'You pay the Solana network fee.' to 'Your wallet may pay the Solana network fee.' (not yet live in deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7; ready for Guil to ship).",
+        "status": "Approved — ready to deploy"
+      },
+      {
+        "what": "Marketplace sold-out fix (Guil: verified locally, not yet in production)",
+        "detail": "Live recheck Dec 18, 2026, 1:11-1:16 PM CT (read-only; no sign-in, no wallet, no payment), production deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7. Not checked: /marketplace shows 'No listed products match that search.' and GET /api/marketplace/search returns empty products and merchants, so no public sold-out listing is visible."
+      },
+      {
+        "what": "P3 N80: /api/marketplace/search has no rate limit (WBS 2.12.1)",
+        "detail": "Live recheck Dec 18, 2026, 1:11-1:16 PM CT (read-only; no sign-in, no wallet, no payment), production deploy dpl_8Uv4KUzGciZh5a6iNNs2iv9v1yU7. One normal GET https://gotsol.app/api/marketplace/search?q= returned 200 with header 'ratelimit-policy: \"ip\";q=60;w=3600' (the same header is on the withdraw action GET). The endpoint was not flooded, so whether a limit is enforced was not tested. Not verified either way."
       }
     ]
   }
