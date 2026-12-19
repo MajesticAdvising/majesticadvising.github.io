@@ -2,7 +2,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Dec 18, 2026 (7:28 PM CT): Edit Product description fix (bcfa11d / dpl_7BgQx4xeC1HAQBwNFQrWY671EVjW) live-verified PASS: reopening Edit Product on GotSOL Sticker GS-STICKER-3IN pre-fills the saved description. Gap verified: merchants get no automated email, webhook or push for storefront orders; they must check Storefront -> View orders. Earlier today (4:45 PM CT): P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0), and shared N80 rate limiting (01961403 / dpl_7Qh1faEyuEXPDs3minmU2cicTL2B) all live-verified PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
+  "updated": "Dec 18, 2026 (8:20 PM CT): Guil checkout polish (56e21d4 / dpl_619Pq6TNYnZVuL3nSHHJdQWVjnyS) live-verified: floating cart bar removed from /storefront/gotsol/checkout PASS; checkout and payment USDC amount formatting and Address line 2 (optional) PASS; manual USDC payment details FAIL (test order #83505d56: \"Show manual payment details\" returns \"Manual payment is unavailable for this order.\"). Earlier (7:28 PM CT): Edit Product description fix (bcfa11d) PASS live; merchant order notification gap verified. Earlier today (4:45 PM CT): P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0), and shared N80 rate limiting (01961403) all live-verified PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -483,6 +483,21 @@
         "what": "Merchant order notifications (gap, not a tracker item)",
         "detail": "Checked Dec 18, 2026 evening while placing test order #f60b11c9 (GotSOL Sticker, $2.00 USDC): merchants get no automated email, webhook or push when a storefront order is created or its payment is confirmed. The merchant dashboard has no notification settings (no email, webhook or alert options in Storefront Settings, Merchant Information or Account). Orders are only under Storefront -> View orders, so the merchant owner has to check that list manually. Screenshot: /workspace/gsapp/sticker/storefront-orders.png.",
         "status": "Gap verified: manual check only"
+      },
+      {
+        "what": "Floating cart bar on storefront checkout (Guil, 56e21d4)",
+        "detail": "Commit 56e21d4 (\"Polish storefront checkout and show manual USDC payment details\"), Vercel production deploy dpl_619Pq6TNYnZVuL3nSHHJdQWVjnyS (READY Dec 18, 2026, about 7:42 PM CT). Guil reported the checkout fixes done at 7:41 PM CT. Live-verified PASS Dec 18, 2026: the floating cart bar still appears while browsing /storefront/gotsol (\"1 item in cart\" with Checkout button) and is removed on /storefront/gotsol/checkout. Screenshot: /workspace/gsapp/sticker/verify-v2-storefront.png.",
+        "status": "PASS live (56e21d4)"
+      },
+      {
+        "what": "Checkout and payment USDC amount formatting + Address line 2 (optional) (Guil, 56e21d4)",
+        "detail": "Commit 56e21d4, Vercel production deploy dpl_619Pq6TNYnZVuL3nSHHJdQWVjnyS (READY Dec 18, 2026, about 7:42 PM CT). Live-verified PASS Dec 18, 2026: checkout and payment amounts use one format, for example Subtotal $1.00 USDC, Shipping $1.00 USDC, Total $2.00 USDC on checkout and Amount $2.00 USDC on the payment screen, with no $2.000000 style amounts. The shipping form labels Address line 2 (optional) cleanly. Screenshots: /workspace/gsapp/sticker/verify-v2-checkout.png and /workspace/gsapp/sticker/verify-v2-payment.png.",
+        "status": "PASS live (56e21d4)"
+      },
+      {
+        "what": "Manual USDC payment details on storefront order payment screen (Guil, 56e21d4)",
+        "detail": "Commit 56e21d4, Vercel production deploy dpl_619Pq6TNYnZVuL3nSHHJdQWVjnyS (READY Dec 18, 2026, about 7:42 PM CT). Live-verified FAIL Dec 18, 2026 on test order #83505d56 (83505d56-44c5-4099-b8e9-9c4d2b374c27, Amount $2.00 USDC, Memo 'Storefront order #83505d56'): the \"Pay from another wallet\" section and the \"Show manual payment details\" button appear, but clicking the button returns \"Manual payment is unavailable for this order. Use the QR code or connect a wallet.\" No copyable recipient address, exact amount or memo is shown. Screenshot: /workspace/gsapp/sticker/verify-v2-payment.png.",
+        "status": "FAIL live (56e21d4): manual payment unavailable"
       }
     ]
   }
