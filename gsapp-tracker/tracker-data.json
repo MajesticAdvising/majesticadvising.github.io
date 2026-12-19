@@ -2,7 +2,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Dec 18, 2026 (4:45 PM CT): P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0), and shared N80 rate limiting (01961403 / dpl_7Qh1faEyuEXPDs3minmU2cicTL2B) all live-verified PASS. Single-IP burst test on /api/marketplace/search (70 requests in 13.76s) returned 60 HTTP 200 and 10 HTTP 429 (tripped on #61, Retry-After: 60, ratelimit-policy: \"ip\";q=60;w=60). 0 Open, 14 Reported Done, 0 Verified & Closed.",
+  "updated": "Dec 18, 2026 (7:28 PM CT): Edit Product description fix (bcfa11d / dpl_7BgQx4xeC1HAQBwNFQrWY671EVjW) live-verified PASS: reopening Edit Product on GotSOL Sticker GS-STICKER-3IN pre-fills the saved description. Gap verified: merchants get no automated email, webhook or push for storefront orders; they must check Storefront -> View orders. Earlier today (4:45 PM CT): P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0), and shared N80 rate limiting (01961403 / dpl_7Qh1faEyuEXPDs3minmU2cicTL2B) all live-verified PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -473,6 +473,16 @@
         "what": "P3 N80: /api/marketplace/search has no rate limit (WBS 2.12.1)",
         "detail": "Fixed in commit 01961403 (deploy dpl_7Qh1faEyuEXPDs3minmU2cicTL2B, 4:35 PM CT) using a shared atomic Postgres counter across Vercel instances. Live-verified PASS Dec 18, 4:45 PM CT (authorized by Ryan): 70 keep-alive requests from a single IP to GET https://gotsol.app/api/marketplace/search?q=keepalivecheck in 13.76s returned 60 HTTP 200 and 10 HTTP 429 (tripped on request #61 with Retry-After: 60, ratelimit-policy: \"ip\";q=60;w=60, and JSON error body). OpenAPI spec matches (60 requests per 60 seconds per IP across server instances).",
         "status": "PASS live (01961403)"
+      },
+      {
+        "what": "Edit Product description fix (Guil, bcfa11d)",
+        "detail": "Commit bcfa11d (\"Preserve saved product descriptions in inventory edits\"), Vercel production deploy dpl_7BgQx4xeC1HAQBwNFQrWY671EVjW (READY Dec 18, 2026, 7:11 PM CT). Guil reported the fix at 7:10 PM CT (all 173 tests passed). Live-verified PASS Dec 18, 2026: reopening Edit Product on GotSOL Sticker (GS-STICKER-3IN) pre-fills the saved description cleanly (\"3-inch die-cut matte vinyl GotSOL sticker. Also included free with every GotSOL shirt order.\"). Screenshot: /workspace/gsapp/sticker/edit-product-verified.png.",
+        "status": "PASS live (bcfa11d)"
+      },
+      {
+        "what": "Merchant order notifications (gap, not a tracker item)",
+        "detail": "Checked Dec 18, 2026 evening while placing test order #f60b11c9 (GotSOL Sticker, $2.00 USDC): merchants get no automated email, webhook or push when a storefront order is created or its payment is confirmed. The merchant dashboard has no notification settings (no email, webhook or alert options in Storefront Settings, Merchant Information or Account). Orders are only under Storefront -> View orders, so the merchant owner has to check that list manually. Screenshot: /workspace/gsapp/sticker/storefront-orders.png.",
+        "status": "Gap verified: manual check only"
       }
     ]
   }
