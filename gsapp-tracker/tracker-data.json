@@ -2,7 +2,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Sun Dec 20, 2026 (8:55 PM CT): Chuck and team reviewed the open points from the 8:35 PM CT recheck against GotSOL-internal main 1b2c82f1 (read-only; no wallet connected, no payment, no order, no merchant setting changed). Added 4 Open items for Guil: the POS receipt 5gZvjQh2... still returns 404 (P1); an invalid product image id still returns 500 (P2); the footer X link still reads @GotSOLpay instead of @GotSOLapp (P2); and the footer links on the public pages are drawn black on the dark background, so they cannot be seen (P2). Not Guil code items: the agent catalog 404 for gotsol and the empty marketplace come from merchant opt-in switches that are off by default (\"Show products and payment links to agents\", \"Show this store in the marketplace\" and \"Show in the marketplace\"); turning them on is a merchant dashboard setting. MCP tools/call without a key returning 401 is intended: the MCP route says every tools/call requires the key, and item 2.11.4 requires that it still returns 401. The homepage line \"Agent-to-Agent Payments (A2A) are in testing\" stays as written. Direct manual USDC transfer on the gotsol store stays blocked until the merchant has a mainnet USDC receiving account; enabling it in Dashboard, Donation, USDC needs the merchant owner wallet to sign a transaction, so it waits for owner approval. 4 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:35 PM CT): Chuck and team rechecked GotSOL.app live (read-only; no wallet connected, no payment, no new order created). Production is still deploy dpl_DYjwETiULz9HX1mrrJCxYcti254S (GotSOL-internal main 1b2c82f1); main has not moved since Dec 19, 8:34 AM CT, CI on main is green, and Guil has sent no new fix notice since Dec 19. All public pages, health, discovery files, pay links, the x402 demo (402 with extra.feePayer), receipts, donation-link handling, withdraw metadata and the non-owner withdraw refusal (403), and MCP initialize and tools/list (17 tools) match the Dec 19 tracker. Still open as before: MCP tool calls without a key return 401 'Sign in to GotSOL.app.' (authenticated MCP reads not re-run, no API key used); the agent catalog API returns 404 'Store not available'; the marketplace is still empty; the POS receipt still returns 404; a made-up product image id still returns 500; A2A is still described as in testing. The Dec 19 manual-payment test orders #1f59ea57 and #83505d56 now read expired, so that screen was not reopened. No status changes. 0 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Dec 19, 2026 (8:42 AM CT): Guil manual-payment update (1b2c82f1 / dpl_DYjwETiULz9HX1mrrJCxYcti254S) retested live on fresh unpaid test order #1f59ea57: UI and messaging fix PASS (button contrast fixed, \"Copy Solana Pay link\" present, \"Show manual payment details\" now explains the merchant has not set up a USDC receiving account yet); direct manual USDC transfer (recipient address, exact amount, memo) blocked on merchant setup, not a code bug: the GotSOL merchant has no mainnet USDC receiving account yet, and the merchant owner enables it in Dashboard -> Donation -> USDC -> Enable USDC donations. No regressions. Earlier (Dec 18, 8:20 PM CT): checkout polish 56e21d4: cart bar PASS, amount formatting PASS, manual USDC payment details FAIL; Edit Product fix (bcfa11d) PASS. Dec 18, 4:45 PM CT: P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0) and N80 rate limiting (01961403) PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
+  "updated": "Mon Dec 21, 2026 (5:12-5:20 PM CT): Guil emailed Workbook P2 (4:56 PM CT) and Workbook P1 (5:06 PM CT). Chuck checked all 4 open items live on production deploy dpl_iAXa6L2fdRA3WT6FgziyfeMUQgFb (read-only; no wallet connected, no payment, no order). Verified & Closed: the invalid product image id now returns 400 instead of 500 (P2); the footer X link now reads @GotSOLapp (P2); the footer links are now white on the dark background (P2). Reported Done, not closed: the Dec 15 POS receipt 5gZvjQh2... now returns 200 with the payer on both receipt APIs (P1), but a fresh POS payment after the fix has not been made. Still showing the old contact email Ryan@GotSOLpay.com: the gotsol.app pages, llms.txt, openapi.json and security.txt. 0 Open, 15 Reported Done, 3 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:55 PM CT): Chuck and team reviewed the open points from the 8:35 PM CT recheck against GotSOL-internal main 1b2c82f1 (read-only; no wallet connected, no payment, no order, no merchant setting changed). Added 4 Open items for Guil: the POS receipt 5gZvjQh2... still returns 404 (P1); an invalid product image id still returns 500 (P2); the footer X link still reads @GotSOLpay instead of @GotSOLapp (P2); and the footer links on the public pages are drawn black on the dark background, so they cannot be seen (P2). Not Guil code items: the agent catalog 404 for gotsol and the empty marketplace come from merchant opt-in switches that are off by default (\"Show products and payment links to agents\", \"Show this store in the marketplace\" and \"Show in the marketplace\"); turning them on is a merchant dashboard setting. MCP tools/call without a key returning 401 is intended: the MCP route says every tools/call requires the key, and item 2.11.4 requires that it still returns 401. The homepage line \"Agent-to-Agent Payments (A2A) are in testing\" stays as written. Direct manual USDC transfer on the gotsol store stays blocked until the merchant has a mainnet USDC receiving account; enabling it in Dashboard, Donation, USDC needs the merchant owner wallet to sign a transaction, so it waits for owner approval. 4 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:35 PM CT): Chuck and team rechecked GotSOL.app live (read-only; no wallet connected, no payment, no new order created). Production is still deploy dpl_DYjwETiULz9HX1mrrJCxYcti254S (GotSOL-internal main 1b2c82f1); main has not moved since Dec 19, 8:34 AM CT, CI on main is green, and Guil has sent no new fix notice since Dec 19. All public pages, health, discovery files, pay links, the x402 demo (402 with extra.feePayer), receipts, donation-link handling, withdraw metadata and the non-owner withdraw refusal (403), and MCP initialize and tools/list (17 tools) match the Dec 19 tracker. Still open as before: MCP tool calls without a key return 401 'Sign in to GotSOL.app.' (authenticated MCP reads not re-run, no API key used); the agent catalog API returns 404 'Store not available'; the marketplace is still empty; the POS receipt still returns 404; a made-up product image id still returns 500; A2A is still described as in testing. The Dec 19 manual-payment test orders #1f59ea57 and #83505d56 now read expired, so that screen was not reopened. No status changes. 0 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Dec 19, 2026 (8:42 AM CT): Guil manual-payment update (1b2c82f1 / dpl_DYjwETiULz9HX1mrrJCxYcti254S) retested live on fresh unpaid test order #1f59ea57: UI and messaging fix PASS (button contrast fixed, \"Copy Solana Pay link\" present, \"Show manual payment details\" now explains the merchant has not set up a USDC receiving account yet); direct manual USDC transfer (recipient address, exact amount, memo) blocked on merchant setup, not a code bug: the GotSOL merchant has no mainnet USDC receiving account yet, and the merchant owner enables it in Dashboard -> Donation -> USDC -> Enable USDC donations. No regressions. Earlier (Dec 18, 8:20 PM CT): checkout polish 56e21d4: cart bar PASS, amount formatting PASS, manual USDC payment details FAIL; Edit Product fix (bcfa11d) PASS. Dec 18, 4:45 PM CT: P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0) and N80 rate limiting (01961403) PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -407,9 +407,9 @@
     {
       "wbs": "2.7.5, 2.7.6",
       "priority": "P1",
-      "status": "Open",
+      "status": "Reported Done",
       "title": "Receipt for the settled GotSOL.app POS payment returns 404",
-      "summary": "The Dec 15 POS payment 5gZvjQh2... settled on chain (0.05 USDC to the chuck-test merchant), but its receipt still returns 404.",
+      "summary": "The Dec 15 POS payment 5gZvjQh2... settled on chain (0.05 USDC to the chuck-test merchant) but had no saved payment row. Since Guil's Dec 21 fix, its receipt loads live on both receipt APIs.",
       "criteria": [
         "GET https://gotsol.app/api/receipts/{signature} for the POS payment 5gZvjQh2... returns 200 with the receipt (payer, recipient, amount, signature), or Guil records why a POS payment settled before the fix cannot get a receipt.",
         "A fresh POS payment made after the fix gets a receipt that loads.",
@@ -417,20 +417,20 @@
         "Breakage check: pay-link, store-order and x402 demo receipts still return 200."
       ],
       "verifier": "Chuck, Toly",
-      "currentStatus": "Open: POS receipt returns 404 (rechecked Sun Dec 20, 2026, 8:54 PM CT)",
-      "verifiedLive": "Live, Sun Dec 20, 2026, 8:54 PM CT (read-only): GET /api/receipts/5gZvjQh2MLoJyuM873ucMKcqAuvKe7P4mHTe1SjF4Sc4tL2egMoLYApdcUknYRNfGH6ewMVeqArwnMdmHu5SjZ4y returns 404 {\"error\":\"Receipt not found\"}, and GET /api/payment/receipt?signature=5gZvjQh2... returns 404 {\"error\":\"Payment not found\"}. On chain the payment succeeded on Dec 15, 2026, 7:17 PM CT: 0.05 USDC from AD7hwf3v... to the chuck-test merchant AtNiCo..., memo \"GotSOL Payment\" with Merchant: AtNiCo.... Code at main 1b2c82f1: src/lib/payment-receipt-lookup.ts lines 68-69 returns a checkout receipt only when the payments table has a row for the signature with a merchantPubkey, and it never reads the chain. The 404 from /api/payment/receipt?signature= means no payments row exists for this signature, so the POS sale was not recorded. The POS screen saves a sale by calling POST /api/payment/save or /api/payment/save-with-cart from the signed-in merchant browser, and a failed save is not retried.",
+      "currentStatus": "Reported Done by Guil Dec 21 (Workbook P1): the Dec 15 POS receipt now loads live on both receipt APIs; a fresh POS payment after the fix is not yet tested",
+      "verifiedLive": "Live, Mon Dec 21, 2026, 5:12-5:20 PM CT (read-only; no wallet connected, no payment, no order): GET /api/receipts/5gZvjQh2MLoJyuM873ucMKcqAuvKe7P4mHTe1SjF4Sc4tL2egMoLYApdcUknYRNfGH6ewMVeqArwnMdmHu5SjZ4y returns 200 with paid true, amount 0.05 USDC, payer AD7hwf3v..., payTo the chuck-test merchant AtNiCoZGQM..., and the signature. GET /api/payment/receipt?signature=5gZvjQh2... returns 200 with amount 0.05, payer AD7hwf3v..., payTo AtNiCoZGQM... (id null, so the receipt is built from the settled on-chain payment rather than a saved payments row). Breakage check, GET /api/receipts/{signature}: pay-link 4LnFcML9... 200 (payer AD7hwf3v...), store-order 2zdkZkSM... 200 (payer AD7hwf3v...), x402 demo 273zT9Mr... 200 (payer still null, as before). Production deploy dpl_iAXa6L2fdRA3WT6FgziyfeMUQgFb. Earlier: Live, Sun Dec 20, 2026, 8:54 PM CT (read-only): GET /api/receipts/5gZvjQh2MLoJyuM873ucMKcqAuvKe7P4mHTe1SjF4Sc4tL2egMoLYApdcUknYRNfGH6ewMVeqArwnMdmHu5SjZ4y returns 404 {\"error\":\"Receipt not found\"}, and GET /api/payment/receipt?signature=5gZvjQh2... returns 404 {\"error\":\"Payment not found\"}. On chain the payment succeeded on Dec 15, 2026, 7:17 PM CT: 0.05 USDC from AD7hwf3v... to the chuck-test merchant AtNiCo..., memo \"GotSOL Payment\" with Merchant: AtNiCo.... Code at main 1b2c82f1: src/lib/payment-receipt-lookup.ts lines 68-69 returns a checkout receipt only when the payments table has a row for the signature with a merchantPubkey, and it never reads the chain. The 404 from /api/payment/receipt?signature= means no payments row exists for this signature, so the POS sale was not recorded. The POS screen saves a sale by calling POST /api/payment/save or /api/payment/save-with-cart from the signed-in merchant browser, and a failed save is not retried.",
       "evidence": [
         "Reproduce: open https://gotsol.app/api/receipts/5gZvjQh2MLoJyuM873ucMKcqAuvKe7P4mHTe1SjF4Sc4tL2egMoLYApdcUknYRNfGH6ewMVeqArwnMdmHu5SjZ4y and read the 404.",
         "Related: item 2.7.5 (Reported Done) still lists the POS receipt as not verified."
       ],
-      "remaining": "Guil: find why the POS sale was not saved to payments, and either record POS sales reliably or build the POS receipt from the settled on-chain payment. Then report the commit."
+      "remaining": "Make one fresh POS payment after the fix and confirm its receipt loads (needs a live penny payment; penny tests are on hold). Keep at Reported Done until then."
     },
     {
       "wbs": "2.2.2",
       "priority": "P2",
-      "status": "Open",
+      "status": "Verified & Closed",
       "title": "Product image route returns 500 for an invalid product id",
-      "summary": "GET /api/products/notreal/image returns HTTP 500 with an empty body instead of 400 or 404.",
+      "summary": "GET /api/products/notreal/image used to return HTTP 500 with an empty body. Since Guil's Dec 21 fix, it returns 400 {\"error\":\"Invalid product ID\"} live.",
       "criteria": [
         "GET https://gotsol.app/api/products/notreal/image returns 400 or 404 with a JSON error, not 500.",
         "A well-formed but unknown product id still returns 404 {\"error\":\"Product image not found\"}.",
@@ -438,19 +438,19 @@
         "Evidence: HTTP status and response body."
       ],
       "verifier": "Chuck, Toly",
-      "currentStatus": "Open: invalid product image id returns 500 (rechecked Sun Dec 20, 2026, 8:54 PM CT)",
-      "verifiedLive": "Live, Sun Dec 20, 2026, 8:54 PM CT (read-only): GET /api/products/notreal/image returns HTTP 500 with an empty body. GET /api/products/00000000-0000-4000-8000-000000000000/image returns 404 {\"error\":\"Product image not found\"}. Code at main 1b2c82f1: src/app/api/products/[id]/image/route.ts lines 19-25 passes the id straight to the database lookup, products.id is a uuid column (src/lib/db/inventory-schema.ts), and the GET handler has no id-format check and no try/catch, so the database error for a non-uuid id becomes a 500.",
+      "currentStatus": "Verified & Closed: invalid product image id returns 400 live (checked Mon Dec 21, 2026, 5:12-5:20 PM CT)",
+      "verifiedLive": "Live, Mon Dec 21, 2026, 5:12-5:20 PM CT (read-only): GET /api/products/notreal/image returns 400 {\"error\":\"Invalid product ID\"}. GET /api/products/00000000-0000-4000-8000-000000000000/image returns 404 {\"error\":\"Product image not found\"}. GET /api/products/a3181842-46d4-4885-b2d0-741ef3d1b1f9/image returns 200 image/webp. Production deploy dpl_iAXa6L2fdRA3WT6FgziyfeMUQgFb. Earlier: Live, Sun Dec 20, 2026, 8:54 PM CT (read-only): GET /api/products/notreal/image returns HTTP 500 with an empty body. GET /api/products/00000000-0000-4000-8000-000000000000/image returns 404 {\"error\":\"Product image not found\"}. Code at main 1b2c82f1: src/app/api/products/[id]/image/route.ts lines 19-25 passes the id straight to the database lookup, products.id is a uuid column (src/lib/db/inventory-schema.ts), and the GET handler has no id-format check and no try/catch, so the database error for a non-uuid id becomes a 500.",
       "evidence": [
         "Reproduce: open https://gotsol.app/api/products/notreal/image and read the 500."
       ],
-      "remaining": "Guil: check that the id is a UUID before the lookup and return 400 or 404 for anything else. Then report the commit."
+      "remaining": "None. All acceptance criteria pass live."
     },
     {
       "wbs": "2.12.1",
       "priority": "P2",
-      "status": "Open",
+      "status": "Verified & Closed",
       "title": "Update the gotsol.app footer X link from @GotSOLpay to @GotSOLapp",
-      "summary": "The footer on the gotsol.app public pages still links to @GotSOLpay (https://x.com/gotsolpay). Since Dec 18, 2026 the GotSOL X handle is @GotSOLapp.",
+      "summary": "The footer on the gotsol.app public pages used to link to @GotSOLpay. Since Dec 18, 2026 the GotSOL X handle is @GotSOLapp, and since Guil's Dec 21 fix the footer links to @GotSOLapp.",
       "criteria": [
         "The footer X link on https://gotsol.app/ and the other public pages reads @GotSOLapp and opens https://x.com/GotSOLapp.",
         "The structured data sameAs on the home page lists the @GotSOLapp profile.",
@@ -458,20 +458,20 @@
         "Breakage check: the other footer links still open their pages."
       ],
       "verifier": "Chuck",
-      "currentStatus": "Open: footer X link still @GotSOLpay (checked Sun Dec 20, 2026, 8:51 PM CT)",
-      "verifiedLive": "Live, Sun Dec 20, 2026, 8:51 PM CT (read-only): the footer on /, /marketplace, /pricing, /about and /contact contains <a href=\"https://x.com/gotsolpay\">@GotSOLpay</a>. Code at main 1b2c82f1: src/components/marketing/site-frame.tsx lines 74-76 (link and label). Related: src/lib/site.ts line 9 lists https://x.com/gotsolpay in SAME_AS, which the home page structured data publishes.",
+      "currentStatus": "Verified & Closed: footer X link reads @GotSOLapp and opens https://x.com/GotSOLapp (checked Mon Dec 21, 2026, 5:12-5:20 PM CT)",
+      "verifiedLive": "Live, Mon Dec 21, 2026, 5:12-5:20 PM CT: the footer on https://gotsol.app/, /about, /pricing, /agents and /contact links to https://x.com/GotSOLapp with the label @GotSOLapp, and no footer link points to x.com/GotSOLpay. The home page structured data sameAs lists https://x.com/GotSOLapp. Breakage check: all 16 footer links return 200. Screenshot: footer-white-1221.png. Earlier: Live, Sun Dec 20, 2026, 8:51 PM CT (read-only): the footer on /, /marketplace, /pricing, /about and /contact contains <a href=\"https://x.com/gotsolpay\">@GotSOLpay</a>. Code at main 1b2c82f1: src/components/marketing/site-frame.tsx lines 74-76 (link and label). Related: src/lib/site.ts line 9 lists https://x.com/gotsolpay in SAME_AS, which the home page structured data publishes.",
       "evidence": [
         "Reproduce: open https://gotsol.app/, view the page source, and search for @GotSOLpay.",
         "Screenshot: footer with the @GotSOLpay link marked."
       ],
-      "remaining": "Guil: change the footer link and label to @GotSOLapp, and update SAME_AS. Then report the commit."
+      "remaining": "None. All acceptance criteria pass live. Separate from this item: the contact email in the footer and structured data still reads Ryan@GotSOLpay.com; that change was requested from Guil on Dec 21 and is tracked in the email migration."
     },
     {
       "wbs": "2.12.1",
       "priority": "P2",
-      "status": "Open",
+      "status": "Verified & Closed",
       "title": "Footer links on the gotsol.app public pages are not visible (black text on dark background)",
-      "summary": "Every link in the footer of the gotsol.app public pages, including @GotSOLpay, is drawn in black on the dark page background, so visitors cannot see the footer links.",
+      "summary": "The footer links on the public pages used to be drawn black on the dark background. Since Guil's Dec 21 fix, they are white and readable.",
       "criteria": [
         "Footer links on https://gotsol.app/, /marketplace and the other public pages are clearly visible against the dark background.",
         "The footer links still open their pages.",
@@ -479,19 +479,19 @@
         "Breakage check: dashboard footers keep their current look."
       ],
       "verifier": "Chuck",
-      "currentStatus": "Open: footer links render black on #070b10 (found Sun Dec 20, 2026, 8:51 PM CT)",
-      "verifiedLive": "Live, Sun Dec 20, 2026, 8:51 PM CT (headless Chromium, light and dark system settings): all 18 footer links on https://gotsol.app/ have computed color rgb(0, 0, 0) on the #070b10 background. The page sets no data-theme, so the dark-theme rule never applies. Code at main 1b2c82f1: src/app/globals.css lines 1390-1397 force footer a, footer button and footer svg to #000000 with !important; lines 1399-1404 only switch them to white under [data-theme='dark']. The marketing footer in src/components/marketing/site-frame.tsx does not use the landing-footer override at lines 1411-1417.",
+      "currentStatus": "Verified & Closed: footer links render white on the dark #070b10 background (checked Mon Dec 21, 2026, 5:12-5:20 PM CT)",
+      "verifiedLive": "Live, Mon Dec 21, 2026, 5:12-5:20 PM CT (headless Chromium, light and dark system settings): all 18 footer links and icons on https://gotsol.app/, /marketplace, /about and /pricing have computed color rgb(255, 255, 255) on background rgb(7, 11, 16). The footer uses the landing-footer class, whose links are set to white. Breakage check: the general footer rule that draws other footers black is unchanged; the signed-out /account and /settings pages show no footer, so a signed-in dashboard footer was not viewed. Screenshot: footer-white-1221.png. Earlier: Live, Sun Dec 20, 2026, 8:51 PM CT (headless Chromium, light and dark system settings): all 18 footer links on https://gotsol.app/ have computed color rgb(0, 0, 0) on the #070b10 background. The page sets no data-theme, so the dark-theme rule never applies. Code at main 1b2c82f1: src/app/globals.css lines 1390-1397 force footer a, footer button and footer svg to #000000 with !important; lines 1399-1404 only switch them to white under [data-theme='dark']. The marketing footer in src/components/marketing/site-frame.tsx does not use the landing-footer override at lines 1411-1417.",
       "evidence": [
-        "Reproduce: open https://gotsol.app/ and scroll to the bottom; only \"Payments cannot be reversed by GotSOL.app.\" and \"\u00a9 2026 GotSOL.app\" are readable."
+        "Reproduce: open https://gotsol.app/ and scroll to the bottom; only \"Payments cannot be reversed by GotSOL.app.\" and \"© 2026 GotSOL.app\" are readable."
       ],
-      "remaining": "Guil: make the marketing footer links light, for example by adding the landing-footer class or a dark-background rule. Then report the commit."
+      "remaining": "None for the public pages. Dashboard footer not viewed (needs sign-in)."
     }
   ],
   "trackerCounts": {
     "total": 18,
-    "Open": 4,
-    "Reported Done": 14,
-    "Verified & Closed": 0
+    "Open": 0,
+    "Reported Done": 15,
+    "Verified & Closed": 3
   },
   "liveCheckFindings": {
     "title": "Additional Live-Check Findings (Dec 17 Evening, plus Dec 18 Guil P0 check and Dec 18 minor-bug recheck)",
@@ -595,6 +595,11 @@
         "what": "Open items added for Guil (Sun Dec 20, 2026, 8:55 PM CT)",
         "detail": "Review of the open points from the 8:35 PM CT recheck, against main 1b2c82f1, read-only. Added as Open: POS receipt 5gZvjQh2... returns 404 (no payments row for the signature; lookup at src/lib/payment-receipt-lookup.ts lines 68-69); /api/products/notreal/image returns 500 (no UUID check before the lookup, src/app/api/products/[id]/image/route.ts lines 19-25); footer X link @GotSOLpay (src/components/marketing/site-frame.tsx lines 74-76); footer links black on dark background (src/app/globals.css lines 1390-1397). Merchant settings, not code: /api/storefront/catalog?subdomain=gotsol 404 because agent_catalog_enabled is off (src/lib/storefront-catalog.ts line 27); marketplace empty because no store has marketplace_enabled on with listed products (src/lib/marketplace.ts lines 53-58). By design: MCP tools/call without a key 401 (src/lib/mcp-catalog-access.ts lines 1-6).",
         "status": "4 Open, 14 Reported Done, 0 Verified & Closed"
+      },
+      {
+        "what": "Guil Workbook P1 and P2 live check (Mon Dec 21, 2026 evening)",
+        "detail": "Mon Dec 21, 2026 (5:12-5:20 PM CT): Guil emailed Workbook P2 (4:56 PM CT) and Workbook P1 (5:06 PM CT). Chuck checked all 4 open items live on production deploy dpl_iAXa6L2fdRA3WT6FgziyfeMUQgFb (read-only; no wallet connected, no payment, no order). Verified & Closed: the invalid product image id now returns 400 instead of 500 (P2); the footer X link now reads @GotSOLapp (P2); the footer links are now white on the dark background (P2). Reported Done, not closed: the Dec 15 POS receipt 5gZvjQh2... now returns 200 with the payer on both receipt APIs (P1), but a fresh POS payment after the fix has not been made. Still showing the old contact email Ryan@GotSOLpay.com: the gotsol.app pages, llms.txt, openapi.json and security.txt. 0 Open, 15 Reported Done, 3 Verified & Closed.",
+        "status": "0 Open, 15 Reported Done, 3 Verified & Closed"
       }
     ]
   }
