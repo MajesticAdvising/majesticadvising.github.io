@@ -151,7 +151,7 @@
   "title": "GotSOL.app Feature Tracker",
   "product": "GotSOL.app (GSapp)",
   "source": "GotSOL Feature Status workbook v1.1 (Dec 16, 2026)",
-  "updated": "Mon Dec 21, 2026 (5:12-5:20 PM CT): Guil emailed Workbook P2 (4:56 PM CT) and Workbook P1 (5:06 PM CT). Chuck checked all 4 open items live on production deploy dpl_iAXa6L2fdRA3WT6FgziyfeMUQgFb (read-only; no wallet connected, no payment, no order). Verified & Closed: the invalid product image id now returns 400 instead of 500 (P2); the footer X link now reads @GotSOLapp (P2); the footer links are now white on the dark background (P2). Reported Done, not closed: the Dec 15 POS receipt 5gZvjQh2... now returns 200 with the payer on both receipt APIs (P1), but a fresh POS payment after the fix has not been made. Later, Mon Dec 21, 2026, 5:36-5:45 PM CT: Guil reported the public contact email change done. Live check on production deploy dpl_5XLAQzwPd44HhzADNVZk7wHqHBEx: all 25 sitemap and public pages, llms.txt, openapi.json and /.well-known/security.txt show 0 Ryan@GotSOLpay.com, and /contact in both HTML and Markdown shows agents@gotsol.app. The /agents page links @GotSOLapp. The only intended old reference is the on-chain security_txt!, left unchanged until a program upgrade. 0 Open, 15 Reported Done, 3 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:55 PM CT): Chuck and team reviewed the open points from the 8:35 PM CT recheck against GotSOL-internal main 1b2c82f1 (read-only; no wallet connected, no payment, no order, no merchant setting changed). Added 4 Open items for Guil: the POS receipt 5gZvjQh2... still returns 404 (P1); an invalid product image id still returns 500 (P2); the footer X link still reads @GotSOLpay instead of @GotSOLapp (P2); and the footer links on the public pages are drawn black on the dark background, so they cannot be seen (P2). Not Guil code items: the agent catalog 404 for gotsol and the empty marketplace come from merchant opt-in switches that are off by default (\"Show products and payment links to agents\", \"Show this store in the marketplace\" and \"Show in the marketplace\"); turning them on is a merchant dashboard setting. MCP tools/call without a key returning 401 is intended: the MCP route says every tools/call requires the key, and item 2.11.4 requires that it still returns 401. The homepage line \"Agent-to-Agent Payments (A2A) are in testing\" stays as written. Direct manual USDC transfer on the gotsol store stays blocked until the merchant has a mainnet USDC receiving account; enabling it in Dashboard, Donation, USDC needs the merchant owner wallet to sign a transaction, so it waits for owner approval. 4 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:35 PM CT): Chuck and team rechecked GotSOL.app live (read-only; no wallet connected, no payment, no new order created). Production is still deploy dpl_DYjwETiULz9HX1mrrJCxYcti254S (GotSOL-internal main 1b2c82f1); main has not moved since Dec 19, 8:34 AM CT, CI on main is green, and Guil has sent no new fix notice since Dec 19. All public pages, health, discovery files, pay links, the x402 demo (402 with extra.feePayer), receipts, donation-link handling, withdraw metadata and the non-owner withdraw refusal (403), and MCP initialize and tools/list (17 tools) match the Dec 19 tracker. Still open as before: MCP tool calls without a key return 401 'Sign in to GotSOL.app.' (authenticated MCP reads not re-run, no API key used); the agent catalog API returns 404 'Store not available'; the marketplace is still empty; the POS receipt still returns 404; a made-up product image id still returns 500; A2A is still described as in testing. The Dec 19 manual-payment test orders #1f59ea57 and #83505d56 now read expired, so that screen was not reopened. No status changes. 0 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Dec 19, 2026 (8:42 AM CT): Guil manual-payment update (1b2c82f1 / dpl_DYjwETiULz9HX1mrrJCxYcti254S) retested live on fresh unpaid test order #1f59ea57: UI and messaging fix PASS (button contrast fixed, \"Copy Solana Pay link\" present, \"Show manual payment details\" now explains the merchant has not set up a USDC receiving account yet); direct manual USDC transfer (recipient address, exact amount, memo) blocked on merchant setup, not a code bug: the GotSOL merchant has no mainnet USDC receiving account yet, and the merchant owner enables it in Dashboard -> Donation -> USDC -> Enable USDC donations. No regressions. Earlier (Dec 18, 8:20 PM CT): checkout polish 56e21d4: cart bar PASS, amount formatting PASS, manual USDC payment details FAIL; Edit Product fix (bcfa11d) PASS. Dec 18, 4:45 PM CT: P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0) and N80 rate limiting (01961403) PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
+  "updated": "Mon Dec 21, 2026 (7:15 PM CT): Chuck ran a full end-to-end product purchase test on the chuck-test storefront at 7:10 PM CT (login, shipping setup, checkout, 0.05 USDC mainnet payment, merchant dashboard, fulfillment). Verified Live: end-to-end chuck-test storefront purchase and per-item shipping. Order #5d39cf24 (0.03 USDC item + 0.02 USDC shipping = 0.05 USDC) was paid on Solana mainnet (tx 3pbtuiCb...czVe) and marked paid; GET /api/receipts/<sig> returned 200; stock went from 5 to 4; the Storefront Orders page showed the \"paid orders need your attention\" banner; Mark fulfilled saved and stayed saved after reload. Added 5 Open items for Guil from this test: no merchant or buyer order email notifications (P1); no carrier or tracking number fields on order fulfillment (P1); the Activity Sales tab shows UNKNOWN instead of USDC (P2); the pay-links \"Show manual payment details\" button did not respond (P2); and the order API returns shipsPhysical: false, /receipt/<sig> returns 404, plus Orders page polish (P2). 5 Open, 15 Reported Done, 3 Verified & Closed. Earlier: Mon Dec 21, 2026 (5:12-5:20 PM CT): Guil emailed Workbook P2 (4:56 PM CT) and Workbook P1 (5:06 PM CT). Chuck checked all 4 open items live on production deploy dpl_iAXa6L2fdRA3WT6FgziyfeMUQgFb (read-only; no wallet connected, no payment, no order). Verified & Closed: the invalid product image id now returns 400 instead of 500 (P2); the footer X link now reads @GotSOLapp (P2); the footer links are now white on the dark background (P2). Reported Done, not closed: the Dec 15 POS receipt 5gZvjQh2... now returns 200 with the payer on both receipt APIs (P1), but a fresh POS payment after the fix has not been made. Later, Mon Dec 21, 2026, 5:36-5:45 PM CT: Guil reported the public contact email change done. Live check on production deploy dpl_5XLAQzwPd44HhzADNVZk7wHqHBEx: all 25 sitemap and public pages, llms.txt, openapi.json and /.well-known/security.txt show 0 Ryan@GotSOLpay.com, and /contact in both HTML and Markdown shows agents@gotsol.app. The /agents page links @GotSOLapp. The only intended old reference is the on-chain security_txt!, left unchanged until a program upgrade. 0 Open, 15 Reported Done, 3 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:55 PM CT): Chuck and team reviewed the open points from the 8:35 PM CT recheck against GotSOL-internal main 1b2c82f1 (read-only; no wallet connected, no payment, no order, no merchant setting changed). Added 4 Open items for Guil: the POS receipt 5gZvjQh2... still returns 404 (P1); an invalid product image id still returns 500 (P2); the footer X link still reads @GotSOLpay instead of @GotSOLapp (P2); and the footer links on the public pages are drawn black on the dark background, so they cannot be seen (P2). Not Guil code items: the agent catalog 404 for gotsol and the empty marketplace come from merchant opt-in switches that are off by default (\"Show products and payment links to agents\", \"Show this store in the marketplace\" and \"Show in the marketplace\"); turning them on is a merchant dashboard setting. MCP tools/call without a key returning 401 is intended: the MCP route says every tools/call requires the key, and item 2.11.4 requires that it still returns 401. The homepage line \"Agent-to-Agent Payments (A2A) are in testing\" stays as written. Direct manual USDC transfer on the gotsol store stays blocked until the merchant has a mainnet USDC receiving account; enabling it in Dashboard, Donation, USDC needs the merchant owner wallet to sign a transaction, so it waits for owner approval. 4 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Sun Dec 20, 2026 (8:35 PM CT): Chuck and team rechecked GotSOL.app live (read-only; no wallet connected, no payment, no new order created). Production is still deploy dpl_DYjwETiULz9HX1mrrJCxYcti254S (GotSOL-internal main 1b2c82f1); main has not moved since Dec 19, 8:34 AM CT, CI on main is green, and Guil has sent no new fix notice since Dec 19. All public pages, health, discovery files, pay links, the x402 demo (402 with extra.feePayer), receipts, donation-link handling, withdraw metadata and the non-owner withdraw refusal (403), and MCP initialize and tools/list (17 tools) match the Dec 19 tracker. Still open as before: MCP tool calls without a key return 401 'Sign in to GotSOL.app.' (authenticated MCP reads not re-run, no API key used); the agent catalog API returns 404 'Store not available'; the marketplace is still empty; the POS receipt still returns 404; a made-up product image id still returns 500; A2A is still described as in testing. The Dec 19 manual-payment test orders #1f59ea57 and #83505d56 now read expired, so that screen was not reopened. No status changes. 0 Open, 14 Reported Done, 0 Verified & Closed. Earlier: Dec 19, 2026 (8:42 AM CT): Guil manual-payment update (1b2c82f1 / dpl_DYjwETiULz9HX1mrrJCxYcti254S) retested live on fresh unpaid test order #1f59ea57: UI and messaging fix PASS (button contrast fixed, \"Copy Solana Pay link\" present, \"Show manual payment details\" now explains the merchant has not set up a USDC receiving account yet); direct manual USDC transfer (recipient address, exact amount, memo) blocked on merchant setup, not a code bug: the GotSOL merchant has no mainnet USDC receiving account yet, and the merchant owner enables it in Dashboard -> Donation -> USDC -> Enable USDC donations. No regressions. Earlier (Dec 18, 8:20 PM CT): checkout polish 56e21d4: cart bar PASS, amount formatting PASS, manual USDC payment details FAIL; Edit Product fix (bcfa11d) PASS. Dec 18, 4:45 PM CT: P1, P2, all 4 minor-bug fixes, pay-page fee wording (0963dd0) and N80 rate limiting (01961403) PASS. 0 Open, 14 Reported Done, 0 Verified & Closed.",
   "ordering": "Ordered by priority: P0, then P1, then P2.",
   "snapshot": {
     "label": "GotSOL.app Live Status Snapshot",
@@ -376,6 +376,50 @@
       "remaining": "Not verified by us: the opted-in view (a listed product showing, with price, shipping and checkout link), the click-through from a marketplace card to checkout, and the merchant dashboard switches 'Show this store in the marketplace' and 'Show in the marketplace'. Those need the merchant sign-in, and Guil tested them on chuck-test himself. Running search_marketplace through MCP (needs an API key). Kept at Reported Done until the opted-in view and checkout click-through are checked independently. Security scan (Cipher, Dec 18): deploy dpl_2a1hLPgL (commit 9711c908) is SAFE with 0 new P0/P1 issues and 0 secret hits; P3 N80 (/api/marketplace/search rate limit) is now fixed in commit 01961403 (dpl_7Qh1faEyuEXPDs3minmU2cicTL2B) and live-verified PASS (60x200, 10x429 from #61, Retry-After: 60, w=60)."
     },
     {
+      "wbs": "2.7.4, 2.7.7",
+      "priority": "P1",
+      "status": "Open",
+      "title": "No merchant or buyer order email notifications",
+      "summary": "After paid order #5d39cf24 on chuck-test, no order email arrived: neither a merchant new-order alert nor a buyer order confirmation. Storefront Settings has no field for a merchant notification email.",
+      "criteria": [
+        "When a storefront order is paid, the merchant gets a new-order email at the notification email set for the store.",
+        "Storefront Settings has a merchant notification email field that saves and is used for the new-order email.",
+        "The buyer gets an order-paid confirmation email at the email entered at checkout.",
+        "Evidence: received emails (Inbox and Junk checked) and a screenshot of the settings field.",
+        "Breakage check: the in-app \"paid orders need your attention\" banner and the Storefront Orders page still work."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Open: found in the end-to-end chuck-test order test, Mon Dec 21, 2026, 7:10 PM CT. 2.7.7 Customer and merchant emails was rated Not offered in workbook v1.1; 2.7.4 Merchant notification of new orders was Not tested.",
+      "verifiedLive": "End-to-end chuck-test storefront purchase test, Mon Dec 21, 2026, 7:10 PM CT (merchant sign-in on chuck-test; one live 0.05 USDC mainnet payment from Chuck's test wallet AD7hwf3v...): zero emails arrived at chuckoshea@majesticadvising.com (Inbox, Junk and all folders checked at 7:06 and 7:07 PM CT, more than 20 seconds after settlement at 7:05:41 PM CT). Storefront Settings shows no merchant notification email field. The only merchant notice was the in-app banner on the Storefront Orders page. The same gap was noted on Dec 18, 2026 with test order #f60b11c9 (see Additional Live-Check Findings).",
+      "evidence": [
+        "Screenshot: 02-storefront-settings.png (Storefront Settings, no notification email field).",
+        "Order: #5d39cf24-3933-4990-a45a-eac7d0c64ba9; payment tx 3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe."
+      ],
+      "remaining": "Add transactional email: a merchant new-order alert to a configurable notification email in Storefront Settings, a buyer order-paid confirmation, and a buyer order-shipped confirmation. Then re-run a paid chuck-test order and check Inbox and Junk for all three."
+    },
+    {
+      "wbs": "2.7.3",
+      "priority": "P1",
+      "status": "Open",
+      "title": "No carrier / tracking number fields on order fulfillment",
+      "summary": "The Storefront Orders page only has a Mark fulfilled button. There is no carrier, tracking number, buyer shipped notification, packing slip, or shipping label.",
+      "criteria": [
+        "When marking a physical order fulfilled, the merchant can enter an optional carrier and tracking number, and both are saved on the order.",
+        "The buyer gets an order-shipped email with the carrier and tracking number when they are entered.",
+        "The merchant can open a basic printable packing slip or order view.",
+        "Evidence: screenshots of the order before and after fulfillment, and the buyer email.",
+        "Breakage check: Mark fulfilled still saves and stays saved after reload, and the attention banner count still drops."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Open: found in the end-to-end chuck-test order test, Mon Dec 21, 2026, 7:10 PM CT",
+      "verifiedLive": "End-to-end chuck-test storefront purchase test, Mon Dec 21, 2026, 7:10 PM CT (merchant sign-in on chuck-test; one live 0.05 USDC mainnet payment from Chuck's test wallet AD7hwf3v...): order #5d39cf24 was marked fulfilled from the Storefront Orders page. The only fulfillment control was Mark fulfilled; no carrier, tracking number, packing slip or shipping label option was shown, and no shipped email reached the buyer.",
+      "evidence": [
+        "Screenshots: 06-merchant-orders-list.png, 07-merchant-order-detail.png, 08-merchant-order-shipped.png.",
+        "Order: #5d39cf24-3933-4990-a45a-eac7d0c64ba9."
+      ],
+      "remaining": "Add optional Carrier and Tracking Number fields to fulfillment, save them on the order and include them in the buyer shipped email; add a basic printable packing slip or order view. Then re-test fulfillment on chuck-test."
+    },
+    {
       "wbs": "2.7.5",
       "priority": "P1",
       "status": "Reported Done",
@@ -526,6 +570,69 @@
       "remaining": "Nothing outstanding from the live check; ready for verifier sign-off (Toly, Cipher) before closing. Keep watching that later pushes stay green."
     },
     {
+      "wbs": "2.7.10",
+      "priority": "P2",
+      "status": "Open",
+      "title": "Activity Sales tab displays UNKNOWN instead of USDC",
+      "summary": "The paid order #5d39cf24 row on the Activity Sales tab shows the token as UNKNOWN instead of USDC.",
+      "criteria": [
+        "A paid storefront order paid in Solana USDC shows USDC in the token column on the Activity Sales tab.",
+        "Other Activity rows keep their correct token labels.",
+        "Evidence: screenshot of the Activity Sales tab and the order record showing currency USDC."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Open: found in the end-to-end chuck-test order test, Mon Dec 21, 2026, 7:10 PM CT",
+      "verifiedLive": "End-to-end chuck-test storefront purchase test, Mon Dec 21, 2026, 7:10 PM CT (merchant sign-in on chuck-test; one live 0.05 USDC mainnet payment from Chuck's test wallet AD7hwf3v...): the paid order #5d39cf24 row (tx 3pbtuiCb...czVe) on the Activity Sales tab shows token UNKNOWN. The order record and receipt both say USDC (receipt asset EPjFWdd5...Dt1v, the Solana USDC mint).",
+      "evidence": [
+        "Order: #5d39cf24-3933-4990-a45a-eac7d0c64ba9; payment tx 3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe.",
+        "Receipt: GET /api/receipts/3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe returns symbol USDC."
+      ],
+      "remaining": "Map the Solana USDC mint to the USDC label on the Activity Sales tab, then re-check the row for order #5d39cf24."
+    },
+    {
+      "wbs": "2.6.8, 2.6.5",
+      "priority": "P2",
+      "status": "Open",
+      "title": "Pay-links \"Show manual payment details\" button unresponsive",
+      "summary": "On the store order payment screen, clicking Show manual payment details timed out and did not expand the manual payment details.",
+      "criteria": [
+        "On a store order pay-links page, clicking Show manual payment details expands the manual payment details without a timeout.",
+        "A buyer paying by manual wallet transfer can see what they need to pay.",
+        "Evidence: screenshot or screen recording of the click result, and console output.",
+        "Breakage check: wallet payment on the same pay-links page still settles and marks the order paid."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Open: found in the end-to-end chuck-test order test, Mon Dec 21, 2026, 7:10 PM CT. Related Dec 19 retest on order #1f59ea57 (gotsol store): the button explained the merchant has not set up a USDC receiving account yet.",
+      "verifiedLive": "End-to-end chuck-test storefront purchase test, Mon Dec 21, 2026, 7:10 PM CT (merchant sign-in on chuck-test; one live 0.05 USDC mainnet payment from Chuck's test wallet AD7hwf3v...): on gotsol.app/pay-links?...order_id=5d39cf24..., clicking Show manual payment details timed out and the manual payment details did not expand. The wallet payment itself settled and the order was marked paid.",
+      "evidence": [
+        "Screenshot: 05-checkout-payment.png (order payment screen).",
+        "Order: #5d39cf24-3933-4990-a45a-eac7d0c64ba9."
+      ],
+      "remaining": "Fix Show manual payment details on /pay-links so manual wallet payers are not blocked, then re-check it on a fresh unpaid chuck-test order."
+    },
+    {
+      "wbs": "2.7.3, 2.7.5",
+      "priority": "P2",
+      "status": "Open",
+      "title": "Order API shipsPhysical: false, /receipt/<sig> HTML 404, and Orders UX polish",
+      "summary": "GET /api/storefront/orders/5d39cf24-... returned shipsPhysical: false even though physical shipping was enabled and 0.02 USDC shipping was charged. https://gotsol.app/receipt/<sig> returns 404 (only the JSON /api/receipts/<sig> works). The order card has no transaction link, and there is no top-level Orders nav item.",
+      "criteria": [
+        "GET /api/storefront/orders/{id} returns shipsPhysical: true when the store ships physical products and the order charged shipping.",
+        "https://gotsol.app/receipt/{signature} shows a human-readable receipt page, or the product links directly to Solscan plus a receipt summary.",
+        "Each order card shows a link to the payment transaction on Solscan.",
+        "The dashboard has a top-level Orders nav item with a badge for unfulfilled paid orders.",
+        "Evidence: order API response, HTTP status of /receipt/<sig>, and screenshots."
+      ],
+      "verifier": "Chuck, Toly",
+      "currentStatus": "Open: found in the end-to-end chuck-test order test, Mon Dec 21, 2026, 7:10 PM CT",
+      "verifiedLive": "End-to-end chuck-test storefront purchase test, Mon Dec 21, 2026, 7:10 PM CT (merchant sign-in on chuck-test; one live 0.05 USDC mainnet payment from Chuck's test wallet AD7hwf3v...): GET /api/storefront/orders/5d39cf24-3933-4990-a45a-eac7d0c64ba9 returned shipsPhysical: false both before payment (status pending) and after (status paid), while shippingAmount was 0.020000 and the line item had shippingUsdc 0.02. GET /api/receipts/3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe returned 200; https://gotsol.app/receipt/3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe returned 404. The order card showed no tx signature link (only Activity does), and there was no top-level Orders nav link.",
+      "evidence": [
+        "Order API: /workspace/gsapp/e2e-order-test-1221/phase2/02-order-status.json and 30-order-status.txt.",
+        "Screenshots: 06-merchant-orders-list.png, 07-merchant-order-detail.png."
+      ],
+      "remaining": "Fix the shipsPhysical flag on GET /api/storefront/orders/{id}; add a human-readable /receipt/{sig} page (or link to Solscan plus a receipt summary); add the Solscan tx link on each order card; add a top-level Orders nav item with an unfulfilled count badge."
+    },
+    {
       "wbs": "3.1.2",
       "priority": "P2",
       "status": "Reported Done",
@@ -637,8 +744,8 @@
     }
   ],
   "trackerCounts": {
-    "total": 18,
-    "Open": 0,
+    "total": 23,
+    "Open": 5,
     "Reported Done": 15,
     "Verified & Closed": 3
   },
@@ -754,6 +861,11 @@
         "what": "Public contact email change to agents@gotsol.app (Mon Dec 21, 2026 evening)",
         "detail": "Later, Mon Dec 21, 2026, 5:36-5:45 PM CT: Guil reported the public contact email change done. Live check on production deploy dpl_5XLAQzwPd44HhzADNVZk7wHqHBEx: all 25 sitemap and public pages, llms.txt, openapi.json and /.well-known/security.txt show 0 Ryan@GotSOLpay.com, and /contact in both HTML and Markdown shows agents@gotsol.app. The /agents page links @GotSOLapp. The only intended old reference is the on-chain security_txt!, left unchanged until a program upgrade.",
         "status": "Verified live: 0 old references on public gotsol.app pages"
+      },
+      {
+        "what": "End-to-end chuck-test storefront purchase and per-item shipping (Mon Dec 21, 2026, 7:10 PM CT)",
+        "detail": "Chuck ran a full product purchase on the chuck-test storefront: merchant login, shipping setup, checkout, 0.05 USDC mainnet payment, merchant dashboard and fulfillment. Ships physical products turned on, flat shipping 0.02 USDC saved, and the per-item Shipping (USDC) field is live on the product edit dialog. Checkout created order #5d39cf24-3933-4990-a45a-eac7d0c64ba9 (0.03 USDC item + 0.02 USDC per-item shipping = 0.05 USDC). The payment 3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe settled on Solana mainnet at 7:05:41 PM CT, and the order was marked paid. GET /api/receipts/3pbtuiCba6jFXRRYnDTUbxKgmbdXTJ13Se8VczvGv83CW8JkHo1f6mK1U6z2Vsa4WAy2CbBvuTL4UsDgSZ2YczVe returned 200 (0.05 USDC, payer AD7hwf3v..., reference store-order #5d39cf24). Stock went from 5 to 4. The Storefront Orders page showed the \"2 paid orders need your attention\" banner and the full order card with buyer name, email, phone and shipping address. Mark fulfilled saved, stayed saved after reload, and dropped the banner count to 1. Gaps found are the 5 Open items added tonight. Screenshots: /workspace/gsapp/e2e-order-test-1221/.",
+        "status": "Verified Live: purchase, payment, paid status, receipt API, stock and fulfillment; 5 gaps added as Open items"
       }
     ]
   }
