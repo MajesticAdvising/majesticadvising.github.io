@@ -1,7 +1,25 @@
 {
-  "fetched_at": "2026-12-21T01:03:40.275Z",
+  "fetched_at": "2026-12-22T03:11:25.822Z",
   "topics": {
     "overview": [
+      {
+        "t": "Mizuho Trims Fourth - Quarter Outlooks for Robinhood, Coinbase and Circle",
+        "u": "https://econotimes.com/Mizuho-Trims-Fourth-Quarter-Outlooks-for-Robinhood-Coinbase-and-Circle-1788631",
+        "d": "econotimes.com",
+        "s": "20261222T011500Z"
+      },
+      {
+        "t": "Coinbase CEO Says Most Tokens Were  Noise and Speculation  After Operating a Crypto Casino for a Decade",
+        "u": "https://www.aol.com/articles/coinbase-ceo-says-most-tokens-220046000.html",
+        "d": "aol.com",
+        "s": "20261221T231500Z"
+      },
+      {
+        "t": "How OKX Shield stopped a live stablecoin account hijack",
+        "u": "https://cointelegraph.com/commissioned/inside-an-endpoint-hijack-how-okx-shield-kept-stolen-fundsfrom-leaving-the-exchange",
+        "d": "cointelegraph.com",
+        "s": "20261221T131500Z"
+      },
       {
         "t": "Oobit expands bank deposits for US dollar stablecoins",
         "u": "https://cfotech.news/story/oobit-expands-bank-deposits-for-us-dollar-stablecoins",
@@ -91,27 +109,15 @@
         "u": "https://econotimes.com/Bitcoin-Rebound-Has-Yet-to-Confirm-a-Broader-Trend-Reversal-Cloud-Says-1782420",
         "d": "econotimes.com",
         "s": "20261202T033000Z"
-      },
-      {
-        "t": "Binance plans cross - border transfers in select African markets – Ghanamma . com",
-        "u": "https://www.ghanamma.com/2026/12/01/binance-plans-cross-border-transfers-in-select-african-markets/",
-        "d": "ghanamma.com",
-        "s": "20261201T223000Z"
-      },
-      {
-        "t": "Fed Bowman Says Final Big - Bank Capital Rules Are Due by Year - End, Though No Vote Date Is Set",
-        "u": "https://www.latintimes.com/fed-basel-iii-gsib-surcharge-proposals-finalization-602058",
-        "d": "latintimes.com",
-        "s": "20261201T213000Z"
-      },
-      {
-        "t": "World Liberty crypto token plummets, investor losses hit $1 . 8 billion",
-        "u": "https://www.jamestownsun.com/news/national/world-liberty-crypto-token-plummets-investor-losses-hit-1-8-billion",
-        "d": "jamestownsun.com",
-        "s": "20261201T063000Z"
       }
     ],
     "banks": [
+      {
+        "t": "Coinbase CEO Says Most Tokens Were  Noise and Speculation  After Operating a Crypto Casino for a Decade",
+        "u": "https://www.aol.com/articles/coinbase-ceo-says-most-tokens-220046000.html",
+        "d": "aol.com",
+        "s": "20261221T231500Z"
+      },
       {
         "t": "Oobit expands bank deposits for US dollar stablecoins",
         "u": "https://cfotech.news/story/oobit-expands-bank-deposits-for-us-dollar-stablecoins",
