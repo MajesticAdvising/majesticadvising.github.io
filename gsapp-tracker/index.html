@@ -994,7 +994,7 @@
     var tc = DATA.trackerCounts;
     var prog = document.getElementById("progress");
     if (tc && prog) {
-      var cells = [["total", "Items"], ["Verified & Closed", "Verified & Closed"], ["Reported Done", "Reported Done"], ["Open", "Open"]];
+      var cells = [["total", "Items"], ["Open", "Open"], ["Reported Done", "Reported Done"], ["Verified & Closed", "Verified & Closed"]];
       prog.innerHTML = cells.map(function (c) {
         return '<div class="cell"><span class="num">' + esc(tc[c[0]]) + '</span><span class="lbl">' + esc(c[1]) + '</span></div>';
       }).join("");
