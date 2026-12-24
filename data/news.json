@@ -1,7 +1,13 @@
 {
-  "fetched_at": "2026-12-24T02:21:43.364Z",
+  "fetched_at": "2026-12-24T17:09:46.419Z",
   "topics": {
     "overview": [
+      {
+        "t": "Latest Dispatches",
+        "u": "https://newsroomamerica.com/?before=133449",
+        "d": "newsroomamerica.com",
+        "s": "20261224T160000Z"
+      },
       {
         "t": "Coinbase Global vs . Morningstar : Which Company Is Seeing the Better Revenue Trend ? ",
         "u": "https://www.fool.com/coverage/charts/2026/12/22/coinbase-global-vs-morningstar-which-company-is-seeing-the-better-revenue-trend/?source=iedfolrf0000001",
@@ -259,6 +265,12 @@
     ],
     "policy": [
       {
+        "t": "Latest Dispatches",
+        "u": "https://newsroomamerica.com/?before=133449",
+        "d": "newsroomamerica.com",
+        "s": "20261224T160000Z"
+      },
+      {
         "t": "Stablecoin Issuer Circle Plans Brazil Office",
         "u": "https://www.riotimesonline.com/circle-usdc-brazil-office-central-bank-licence-tax-warning/",
         "d": "riotimesonline.com",
@@ -377,15 +389,15 @@
         "u": "https://www.rawstory.com/trump-crypto-2678557319/",
         "d": "rawstory.com",
         "s": "20261128T181500Z"
-      },
-      {
-        "t": "Trump - Linked WLFI Crashes 50 % As Justin Sun Demands  Prompt Action  From Regulators",
-        "u": "http://www.zerohedge.com/crypto/trump-linked-wlfi-crashes-50-justin-sun-demands-prompt-action-regulators",
-        "d": "zerohedge.com",
-        "s": "20261128T173000Z"
       }
     ],
     "public": [
+      {
+        "t": "Latest Dispatches",
+        "u": "https://newsroomamerica.com/?before=133449",
+        "d": "newsroomamerica.com",
+        "s": "20261224T160000Z"
+      },
       {
         "t": "Triple - A receives full VARA licence for Broker - Dealer Services in Dubai",
         "u": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
@@ -487,12 +499,6 @@
         "u": "http://www.laosnews.net/news/279470560/binance-pay-dk-bank-and-tether-sign-mou-to-expand-stablecoin-payments-to-merchants-across-bhutan-starting-with-usd",
         "d": "laosnews.net",
         "s": "20261128T103000Z"
-      },
-      {
-        "t": "Bitcoin Rises 1 . 63 % to US$61, 482 as Stocks Rally",
-        "u": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-november-27-2026/",
-        "d": "riotimesonline.com",
-        "s": "20261128T014500Z"
       }
     ]
   }
