@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-26T02:09:34.530Z",
+  "fetched_at": "2026-12-26T16:10:00.133Z",
   "topics": {
     "overview": [
       {
@@ -124,6 +124,12 @@
       }
     ],
     "banks": [
+      {
+        "t": "Coinbase confirms corporate cash stolen via platform bug",
+        "u": "https://www.forexcrunch.com/blog/2026/12/26/coinbase-corporate-cash-stolen-platform-bug/",
+        "d": "forexcrunch.com",
+        "s": "20261226T063000Z"
+      },
       {
         "t": "Coinbase CEO Says Most Tokens Were  Noise and Speculation  After Operating a Crypto Casino for a Decade",
         "u": "https://www.aol.com/articles/coinbase-ceo-says-most-tokens-220046000.html",
@@ -255,12 +261,6 @@
         "u": "http://www.zerohedge.com/markets/biggest-money-world-quietly-buying-gold-crash",
         "d": "zerohedge.com",
         "s": "20261129T133000Z"
-      },
-      {
-        "t": "How North Korea built the world best army of hackers - LocalNews8 . com",
-        "u": "https://localnews8.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
-        "d": "localnews8.com",
-        "s": "20261129T123000Z"
       }
     ],
     "policy": [
