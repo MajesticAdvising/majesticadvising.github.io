@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T02:02:29.827Z",
+  "fetched_at": "2026-12-28T20:43:15.125Z",
   "topics": {
     "overview": [
       {
@@ -131,6 +131,54 @@
     ],
     "banks": [
       {
+        "t": "Before Coinbase Theft, a Trail of Tiny Withdrawals",
+        "u": "https://www.bankinfosecurity.com/before-coinbase-theft-trail-tiny-withdrawals-a-33823",
+        "d": "bankinfosecurity.com",
+        "s": "20261228T191500Z"
+      },
+      {
+        "t": "Top five crypto casinos for international players in 2026",
+        "u": "https://timesofmalta.com/article/top-five-crypto-casinos-international-players-2026-a2.1139163",
+        "d": "timesofmalta.com",
+        "s": "20261228T180000Z"
+      },
+      {
+        "t": "South Korea Plans Quantum - Risk Checks For Crypto Listings In 2027",
+        "u": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027",
+        "d": "cointelegraph.com",
+        "s": "20261228T160000Z"
+      },
+      {
+        "t": "A New Architecture For Cross - Border Payments - Opportunities For African Business",
+        "u": "https://allafrica.com/stories/202612280257.html",
+        "d": "allafrica.com",
+        "s": "20261228T150000Z"
+      },
+      {
+        "t": "Coinbase discloses cyberattack, losses estimated at $86 million - News Today",
+        "u": "https://newstodaynet.com/2026/12/28/coinbase-discloses-cyberattack-losses-estimated-at-86-million/",
+        "d": "newstodaynet.com",
+        "s": "20261228T064500Z"
+      },
+      {
+        "t": "Stock Market Today Live : Sensex down 180 pts, Nifty trades at 25, 220 . 70 as markets remain cautious amid FII outflows",
+        "u": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-28-december-2026/article71861759.ece",
+        "d": "thehindubusinessline.com",
+        "s": "20261228T054500Z"
+      },
+      {
+        "t": "Coinbase Exploit : Trackers Count $80 Million Out Through Deposit Bug ; Company Calls Loss  Small  ",
+        "u": "https://www.techtimes.com/articles/333016/20261227/coinbase-exploit-trackers-count-80-million-out-through-deposit-bug-company-calls-loss-small.htm",
+        "d": "techtimes.com",
+        "s": "20261228T041500Z"
+      },
+      {
+        "t": "SBI Yen Stablecoin JPYSC to Circulate on Ethereum Jan 6",
+        "u": "https://insidebitcoins.com/news/sbi-jpysc-ethereum-launch-january-6",
+        "d": "insidebitcoins.com",
+        "s": "20261227T064500Z"
+      },
+      {
         "t": "Coinbase confirms corporate cash stolen via platform bug",
         "u": "https://www.forexcrunch.com/blog/2026/12/26/coinbase-corporate-cash-stolen-platform-bug/",
         "d": "forexcrunch.com",
@@ -213,63 +261,33 @@
         "u": "https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time",
         "d": "cointelegraph.com",
         "s": "20261201T033000Z"
-      },
-      {
-        "t": "Bitcoin Hit $58K On  AI Broke Encryption  Panic ; Then Anthropic Released The Papers : Nothing Was Broken",
-        "u": "http://www.zerohedge.com/crypto/bitcoin-hit-58k-ai-broke-encryption-panic-then-anthropic-released-papers-nothing-was-broken",
-        "d": "zerohedge.com",
-        "s": "20261201T033000Z"
-      },
-      {
-        "t": "PYMNTS | USD1 Slide Shows Stablecoins Can Cost Corporate Treasurers",
-        "u": "https://www.pymnts.com/cryptocurrency/2026/usd1s-slide-to-94-cents-shows-what-stablecoins-can-cost-corporate-treasurers/",
-        "d": "pymnts.com",
-        "s": "20261130T213000Z"
-      },
-      {
-        "t": "Crypto $2 trillion question : What comes after the hype ? ",
-        "u": "https://www.thenationalnews.com/future/technology/2026/11/30/cryptos-2-trillion-question-what-comes-after-the-hype/",
-        "d": "thenationalnews.com",
-        "s": "20261130T054500Z"
-      },
-      {
-        "t": "Toss Bank, Zodia Markets complete cross - border stablecoin transfer trial",
-        "u": "https://www.koreaherald.com/article/10953776",
-        "d": "koreaherald.com",
-        "s": "20261130T024500Z"
-      },
-      {
-        "t": "Why Alex and Kristen Foxen Arent Bringing Cash to WSOP Paradise",
-        "u": "https://www.pokernews.com/news/2026/11/alex-and-kristen-foxen-cashless-at-wsop-paradise-52916.htm",
-        "d": "pokernews.com",
-        "s": "20261130T014500Z"
-      },
-      {
-        "t": "OPINION : In Trump America, everything has a price",
-        "u": "https://www.juneauempire.com/2026/11/29/opinion-in-trumps-america-everything-has-a-price/",
-        "d": "juneauempire.com",
-        "s": "20261130T004500Z"
-      },
-      {
-        "t": "Iran Weighs Force to Break Blockade, Rial Hits Record Low",
-        "u": "https://www.hngn.com/articles/273992/20261129/iran-weighs-force-break-blockade-rial-hits-record-low.htm",
-        "d": "hngn.com",
-        "s": "20261129T211500Z"
-      },
-      {
-        "t": "How North Korea built the world best army of hackers",
-        "u": "https://kesq.com/news/national-world/cnn-world/2026/11/28/how-north-korea-built-the-worlds-best-army-of-hackers/",
-        "d": "kesq.com",
-        "s": "20261129T134500Z"
-      },
-      {
-        "t": "The Biggest Money In The World Is Quietly Buying The Gold Crash",
-        "u": "http://www.zerohedge.com/markets/biggest-money-world-quietly-buying-gold-crash",
-        "d": "zerohedge.com",
-        "s": "20261129T133000Z"
       }
     ],
     "policy": [
+      {
+        "t": "Bitcoin 2026 Sell - Off Explained in 6 Charts",
+        "u": "https://www.dailyforex.com/forex-technical-analysis/2026/12/bitcoin-forecast-28-december-2026/253234",
+        "d": "dailyforex.com",
+        "s": "20261228T153000Z"
+      },
+      {
+        "t": "Carrefour Completes First International Payment In Stablecoins",
+        "u": "https://www.esmmagazine.com/retail/carrefour-completes-first-international-payment-using-blockchain-based-stablecoin-329262",
+        "d": "esmmagazine.com",
+        "s": "20261228T101500Z"
+      },
+      {
+        "t": "Stock Market Today Live : Sensex down 180 pts, Nifty trades at 25, 220 . 70 as markets remain cautious amid FII outflows",
+        "u": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-28-december-2026/article71861759.ece",
+        "d": "thehindubusinessline.com",
+        "s": "20261228T054500Z"
+      },
+      {
+        "t": "Coinbase Exploit : Trackers Count $80 Million Out Through Deposit Bug ; Company Calls Loss  Small  ",
+        "u": "https://www.techtimes.com/articles/333016/20261227/coinbase-exploit-trackers-count-80-million-out-through-deposit-bug-company-calls-loss-small.htm",
+        "d": "techtimes.com",
+        "s": "20261228T041500Z"
+      },
       {
         "t": "Latest Dispatches",
         "u": "https://newsroomamerica.com/?before=133449",
@@ -377,27 +395,21 @@
         "u": "https://thearabianpost.com/trump-crypto-venture-faces-sell-off-and-investor-revolt/",
         "d": "thearabianpost.com",
         "s": "20261129T101500Z"
-      },
-      {
-        "t": "Tether buys $10 million of Bitdeer shares, lifting stake to 17 . 9 % ",
-        "u": "https://www.valuewalk.com/tether-buys-10-million-bitdeer-shares-stake-17-9/",
-        "d": "valuewalk.com",
-        "s": "20261129T091500Z"
-      },
-      {
-        "t": "KuCoin delists Monero : XMR liquidity drain reaches top venue",
-        "u": "https://www.forexcrunch.com/blog/2026/11/29/kucoin-delists-monero-xmr-liquidity-drain-nov-2026/",
-        "d": "forexcrunch.com",
-        "s": "20261129T041500Z"
-      },
-      {
-        "t": "  Mass - deleting  evidence ? Trump crypto dream turns nightmare as ex - backer cries  fraud  ",
-        "u": "https://www.rawstory.com/trump-crypto-2678557319/",
-        "d": "rawstory.com",
-        "s": "20261128T181500Z"
       }
     ],
     "public": [
+      {
+        "t": "A New Architecture For Cross - Border Payments - Opportunities For African Business",
+        "u": "https://allafrica.com/stories/202612280257.html",
+        "d": "allafrica.com",
+        "s": "20261228T150000Z"
+      },
+      {
+        "t": "Stock Market Today Live : Sensex down 180 pts, Nifty trades at 25, 220 . 70 as markets remain cautious amid FII outflows",
+        "u": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-28-december-2026/article71861759.ece",
+        "d": "thehindubusinessline.com",
+        "s": "20261228T054500Z"
+      },
       {
         "t": "Latest Dispatches",
         "u": "https://newsroomamerica.com/?before=133449",
@@ -499,12 +511,6 @@
         "u": "https://www.presstv.co.uk/Detail/2026/11/28/781775/how-has-trumps-presidency-become-a-source-of-personal-enrichment",
         "d": "presstv.co.uk",
         "s": "20261128T124500Z"
-      },
-      {
-        "t": "Binance Pay, DK Bank and Tether Sign MOU to Expand Stablecoin Payments to Merchants Across Bhutan, Starting with USD",
-        "u": "http://www.laosnews.net/news/279470560/binance-pay-dk-bank-and-tether-sign-mou-to-expand-stablecoin-payments-to-merchants-across-bhutan-starting-with-usd",
-        "d": "laosnews.net",
-        "s": "20261128T103000Z"
       }
     ]
   }
